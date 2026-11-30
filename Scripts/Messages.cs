@@ -8,7 +8,7 @@ namespace LOK2239
         
         public static List<string> Add(string message)
         {
-            message = string.Format($"{AbsenceRules.Timestamp()}> {message}");
+            message = string.Join(AbsenceRules.Timestamp(), "> ", message);
             List.Add(message);
             return List;
         }

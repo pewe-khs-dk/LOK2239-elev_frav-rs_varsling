@@ -37,6 +37,10 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
+    <InvokeMethod DisplayName="Append second-pass violation snapshot" MethodName="RecordViolation" TargetType="l:AbsenceRules" sap2010:WorkflowViewState.IdRef="InvokeMethod_1">
+      <InArgument x:TypeArguments="l:ClassStudent">[in_Student]</InArgument>
+    </InvokeMethod>
+    <ui:WriteTextFile xmlns:ui="http://schemas.uipath.com/workflow/activities" DisplayName="Save student violation history before handling" FileName="[in_StudentFile]" Text="[LOK2239.AbsenceRules.ToJson(in_Student)]" sap2010:WorkflowViewState.IdRef="WriteTextFile_1" />
     <Switch x:TypeArguments="l:StudentState" Expression="[in_Student.State]" DisplayName="Dispatch student by state" sap2010:WorkflowViewState.IdRef="Switch`1_1" xmlns:ui="http://schemas.uipath.com/workflow/activities">
       <Sequence x:Key="NoRemarks" DisplayName="Process NoRemarks student" sap2010:WorkflowViewState.IdRef="Sequence_2">
         <ui:InvokeWorkflowFile DisplayName="Process student in NoRemarks state" WorkflowFileName="ProcessStudents_SecondPass\ProcessStudent_Second_Pass_NoRemarks.xaml" UnSafe="False" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1">

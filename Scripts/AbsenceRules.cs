@@ -77,7 +77,27 @@ namespace LOK2239
             return folderName;
         }
 
-        /// <summary>Serializes student JSON using the configured null and default value handling.</summary>
+        /// <summary>Appends a snapshot before second-pass handling changes the student's state.</summary>
+        public static void RecordViolation(ClassStudent student)
+        {
+            if (student == null)
+                throw new ArgumentNullException(nameof(student));
+
+            var loggedAt = DateTimeOffset.Now;
+            var violation = new ViolationData
+            {
+                StateAtTimeOfViolation = student.State,
+                PeriodFirstDay = student.DateLatestLetter?.AddDays(1),
+                PeriodLastDay = DateOnly.FromDateTime(loggedAt.LocalDateTime),
+                LoggedAtUtc = loggedAt.UtcDateTime,
+                AbsencePercentage = student.CurrentPercentage,
+                ModuleCount = student.ModuleCountSincePeriodStart,
+            };
+            student.Violations ??= new System.Collections.Generic.List<ViolationData>();
+            student.Violations.Add(violation);
+        }
+
+        /// <summary>Converts a student and its violation history to JSON.</summary>
         public static string ToJson(ClassStudent student)
             => JsonConvert.SerializeObject(student, Formatting.Indented, new JsonSerializerSettings
             {

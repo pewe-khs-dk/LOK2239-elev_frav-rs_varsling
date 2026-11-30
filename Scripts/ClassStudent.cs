@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace LOK2239
 {
@@ -14,5 +15,6 @@ namespace LOK2239
         [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
         public StudentState State { get; set; } = StudentState.NoRemarks;
         public bool ViolationHandlingPending { get; set; } // Will be set in first pass (ProcessNewStudent and ProcessStudentWithHistory) and reset after violation is handled
+        public List<ViolationData> Violations { get; set; } = [];
     }
 }

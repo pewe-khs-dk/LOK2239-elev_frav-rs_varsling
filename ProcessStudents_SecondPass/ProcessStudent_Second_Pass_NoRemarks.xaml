@@ -37,5 +37,6 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage xmlns:ui="http://schemas.uipath.com/workflow/activities" DisplayName="Log new violation and current state" Level="Info" Message="[&quot;(second pass) Student &quot; &amp; in_Student.Name &amp; &quot; (&quot; &amp; in_Student.Id &amp; &quot;) with current state &quot; &amp; in_Student.State.ToString() &amp; &quot; has a new violation.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_1" />
   </Sequence>
 </Activity>

@@ -8,8 +8,10 @@
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
     <sco:Collection x:TypeArguments="AssemblyReference">
-      <AssemblyReference>System.Private.CoreLib</AssemblyReference><AssemblyReference>System.Runtime</AssemblyReference><AssemblyReference>System.Collections</AssemblyReference><AssemblyReference>System.Activities</AssemblyReference><AssemblyReference>LOK2239 elev_fraværs_varsling.Core</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference><AssemblyReference>System.Runtime</AssemblyReference><AssemblyReference>System.Collections</AssemblyReference><AssemblyReference>System.Activities</AssemblyReference><AssemblyReference>LOK2239 elev_fraværs_varsling.Core</AssemblyReference><AssemblyReference>UiPath.System.Activities</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Second pass: Letter3Sent" sap2010:Annotation.AnnotationText="TODO: Implement handling of pending violations for students in Letter3Sent state." sap2010:WorkflowViewState.IdRef="Sequence_1" />
+  <Sequence DisplayName="Second pass: Letter3Sent" sap2010:Annotation.AnnotationText="TODO: Implement handling of pending violations for students in Letter3Sent state." sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <ui:LogMessage xmlns:ui="http://schemas.uipath.com/workflow/activities" DisplayName="Log new violation and current state" Level="Info" Message="[&quot;(second pass) Student &quot; &amp; in_Student.Name &amp; &quot; (&quot; &amp; in_Student.Id &amp; &quot;) with current state &quot; &amp; in_Student.State.ToString() &amp; &quot; has a new violation.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_1" />
+  </Sequence>
 </Activity>
