@@ -18,6 +18,8 @@
       <x:String>System.Linq</x:String>
       <x:String>UiPath.Core</x:String>
       <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -34,9 +36,22 @@
       <AssemblyReference>LOK2239 elev_fraværs_varsling.Core</AssemblyReference>
       <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
       <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Process one student and module from the full extract" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Process one student and module from the full extract" sap:VirtualizedContainerService.HintSize="1777,2601" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="l:ClassStudent" Name="student" />
       <Variable x:TypeArguments="x:String" Name="studentFilePath" />
@@ -52,7 +67,7 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:MultipleAssign DisplayName="Read student identity and module totals" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+    <ui:MultipleAssign DisplayName="Read student identity and module totals" sap:VirtualizedContainerService.HintSize="550,273" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
       <ui:MultipleAssign.AssignOperations>
         <scg:List x:TypeArguments="ui:AssignOperation" Capacity="8">
           <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
@@ -98,11 +113,22 @@
         </scg:List>
       </ui:MultipleAssign.AssignOperations>
     </ui:MultipleAssign>
-    <If Condition="[hadSavedJson]" DisplayName="Student already has saved JSON for this module?" sap2010:WorkflowViewState.IdRef="If_1">
+    <If sap2010:Annotation.AnnotationText="If class/student has saved json there is a previous violation." Condition="[hadSavedJson]" DisplayName="Student already has saved JSON for this module?" sap:VirtualizedContainerService.HintSize="550,1748" sap2010:WorkflowViewState.IdRef="If_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
       <If.Then>
-        <Sequence DisplayName="Load and evaluate saved student" sap2010:WorkflowViewState.IdRef="Sequence_2">
-          <ui:ReadTextFile File="{x:Null}" Content="[studentJson]" DisplayName="Read saved student JSON" FileName="[studentFilePath]" sap2010:WorkflowViewState.IdRef="ReadTextFile_1" />
-          <Assign DisplayName="Deserialize saved ClassStudent" sap2010:WorkflowViewState.IdRef="Assign_1">
+        <Sequence sap2010:Annotation.AnnotationText="This class/student already has a saved JSON file and thus a previous violation." DisplayName="Load and evaluate class/student with previous violation" sap:VirtualizedContainerService.HintSize="548,895" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:ReadTextFile File="{x:Null}" Content="[studentJson]" DisplayName="Read saved student JSON" FileName="[studentFilePath]" sap:VirtualizedContainerService.HintSize="514,124" sap2010:WorkflowViewState.IdRef="ReadTextFile_1" />
+          <Assign DisplayName="Deserialize saved ClassStudent" sap:VirtualizedContainerService.HintSize="514,175" sap2010:WorkflowViewState.IdRef="Assign_1">
             <Assign.To>
               <OutArgument x:TypeArguments="l:ClassStudent">[student]</OutArgument>
             </Assign.To>
@@ -110,14 +136,19 @@
               <InArgument x:TypeArguments="l:ClassStudent">[LOK2239.StudentPersistence.FromJson(studentJson)]</InArgument>
             </Assign.Value>
           </Assign>
-          <If Condition="[student.StudentCpr &lt;&gt; Convert.ToString(in_Row(1)) OrElse student.ClassName &lt;&gt; Convert.ToString(in_Row(6))]" DisplayName="Saved JSON identity differs from the extract?" sap2010:WorkflowViewState.IdRef="If_2">
+          <If Condition="[student.StudentCpr &lt;&gt; Convert.ToString(in_Row(1)) OrElse student.ClassName &lt;&gt; Convert.ToString(in_Row(6))]" DisplayName="Saved JSON identity differs from the extract?" sap:VirtualizedContainerService.HintSize="514,337" sap2010:WorkflowViewState.IdRef="If_2">
             <If.Then>
-              <Sequence DisplayName="Reject mismatched saved identity" sap2010:WorkflowViewState.IdRef="Sequence_3">
-                <Throw DisplayName="Report mismatched student JSON" Exception="[New InvalidOperationException(&quot;Saved student JSON does not match the student and module in the extract.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_1" />
+              <Sequence DisplayName="Reject mismatched saved identity" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Throw DisplayName="Report mismatched student JSON" Exception="[New InvalidOperationException(&quot;Saved student JSON does not match the student and module in the extract. CPR number mismatch.&quot;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_1" />
               </Sequence>
             </If.Then>
           </If>
-          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Evaluate absence since last sanction" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Main\EvaluateSavedStudent.xaml">
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Evaluate absence since last sanction" sap:VirtualizedContainerService.HintSize="514,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="StudentProcessing\EvaluateSavedStudent.xaml">
             <ui:InvokeWorkflowFile.Arguments>
               <InArgument x:TypeArguments="l:ClassStudent" x:Key="in_Student">[student]</InArgument>
               <InArgument x:TypeArguments="x:Decimal" x:Key="in_HeldModules">[heldModules]</InArgument>
@@ -129,8 +160,14 @@
         </Sequence>
       </If.Then>
       <If.Else>
-        <Sequence DisplayName="Check the first violation using column O" sap2010:WorkflowViewState.IdRef="Sequence_4">
-          <Assign DisplayName="Read first-violation percentage from column O" sap2010:WorkflowViewState.IdRef="Assign_2">
+        <Sequence sap2010:Annotation.AnnotationText="No previous violation. Check from school year start." DisplayName="Check the first violation using column O" sap:VirtualizedContainerService.HintSize="548,651" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign DisplayName="Read first-violation percentage from column O" sap:VirtualizedContainerService.HintSize="514,175" sap2010:WorkflowViewState.IdRef="Assign_2">
             <Assign.To>
               <OutArgument x:TypeArguments="x:Decimal">[absencePercentage]</OutArgument>
             </Assign.To>
@@ -138,10 +175,15 @@
               <InArgument x:TypeArguments="x:Decimal">[LOK2239.StudentPersistence.ReadNumber(in_Row(14))]</InArgument>
             </Assign.Value>
           </Assign>
-          <If Condition="[absencePercentage &gt; 25D]" DisplayName="New student has absence above 25 percent?" sap2010:WorkflowViewState.IdRef="If_3">
+          <If Condition="[absencePercentage &gt; 25D]" DisplayName="No-violation student has absence above 25 percent?" sap:VirtualizedContainerService.HintSize="514,385" sap2010:WorkflowViewState.IdRef="If_3">
             <If.Then>
-              <Sequence DisplayName="Prepare the first pending sanction" sap2010:WorkflowViewState.IdRef="Sequence_5">
-                <ui:MultipleAssign DisplayName="Set first letter pending and request persistence" sap2010:WorkflowViewState.IdRef="MultipleAssign_2">
+              <Sequence DisplayName="Prepare the first pending sanction" sap:VirtualizedContainerService.HintSize="512,231" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:MultipleAssign DisplayName="Set first letter pending and request persistence" sap:VirtualizedContainerService.HintSize="478,171" sap2010:WorkflowViewState.IdRef="MultipleAssign_2">
                   <ui:MultipleAssign.AssignOperations>
                     <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
                       <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_6">
@@ -169,10 +211,15 @@
         </Sequence>
       </If.Else>
     </If>
-    <If Condition="[shouldSave]" DisplayName="Save a new pending sanction?" sap2010:WorkflowViewState.IdRef="If_4">
+    <If Condition="[shouldSave]" DisplayName="Save a new pending sanction?" sap:VirtualizedContainerService.HintSize="550,557" sap2010:WorkflowViewState.IdRef="If_4">
       <If.Then>
-        <Sequence DisplayName="Persist the pending sanction before processing the next student" sap2010:WorkflowViewState.IdRef="Sequence_6">
-          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Save student JSON and sanction totals" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Main\SaveStudentState.xaml">
+        <Sequence DisplayName="Persist the pending sanction before processing the next student" sap:VirtualizedContainerService.HintSize="451,403" sap2010:WorkflowViewState.IdRef="Sequence_6">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Save student JSON and sanction totals" sap:VirtualizedContainerService.HintSize="417,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="StudentProcessing\SaveStudentState.xaml">
             <ui:InvokeWorkflowFile.Arguments>
               <InArgument x:TypeArguments="l:ClassStudent" x:Key="in_Student">[student]</InArgument>
               <InArgument x:TypeArguments="x:String" x:Key="in_FilePath">[studentFilePath]</InArgument>
@@ -181,7 +228,7 @@
               <InArgument x:TypeArguments="x:Decimal" x:Key="in_AbsencePercentage">[absencePercentage]</InArgument>
             </ui:InvokeWorkflowFile.Arguments>
           </ui:InvokeWorkflowFile>
-          <ui:LogMessage DisplayName="Log saved student violation and pending state" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;[&quot; &amp; student.ClassName &amp; &quot;] &quot; &amp; If(hadSavedJson, &quot;Student (&quot; &amp; student.StudentName &amp; &quot;) had a new violation with absence &gt; 25%, saving JSON with state &quot;, &quot;Found new student (&quot; &amp; student.StudentName &amp; &quot;) in violation with absence &gt; 25%, saving JSON with state &quot;) &amp; student.State.ToString()]" />
+          <ui:LogMessage DisplayName="Log saved student violation and pending state" sap:VirtualizedContainerService.HintSize="417,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;[&quot; &amp; student.ClassName &amp; &quot;] &quot; &amp; If(hadSavedJson, &quot;Student (&quot; &amp; student.StudentName &amp; &quot;) had a new violation with absence &gt; 25%, saving JSON with state &quot;, &quot;Found new student (&quot; &amp; student.StudentName &amp; &quot;) in violation with absence &gt; 25%, saving JSON with state &quot;) &amp; student.State.ToString()]" />
         </Sequence>
       </If.Then>
     </If>
