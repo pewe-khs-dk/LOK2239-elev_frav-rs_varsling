@@ -1,0 +1,189 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Main_ProcessFullExtractStudent" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:l="clr-namespace:LOK2239;assembly=LOK2239 elev_fraværs_varsling.Core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Row" Type="InArgument(sd:DataRow)" />
+    <x:Property Name="in_PersistenceFolder" Type="InArgument(x:String)" />
+  </x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>LOK2239</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>LOK2239 elev_fraværs_varsling.Core</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Process one student and module from the full extract" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="l:ClassStudent" Name="student" />
+      <Variable x:TypeArguments="x:String" Name="studentFilePath" />
+      <Variable x:TypeArguments="x:String" Name="studentJson" />
+      <Variable x:TypeArguments="x:Decimal" Name="heldModules" />
+      <Variable x:TypeArguments="x:Decimal" Name="absenceModules" />
+      <Variable x:TypeArguments="x:Decimal" Name="absencePercentage" />
+      <Variable x:TypeArguments="x:Boolean" Name="hadSavedJson" />
+      <Variable x:TypeArguments="x:Boolean" Default="False" Name="shouldSave" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:MultipleAssign DisplayName="Read student identity and module totals" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+      <ui:MultipleAssign.AssignOperations>
+        <scg:List x:TypeArguments="ui:AssignOperation" Capacity="8">
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="l:ClassStudent">[student]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="l:ClassStudent">[New LOK2239.ClassStudent With {.StudentName = Convert.ToString(in_Row(0)), .StudentCpr = Convert.ToString(in_Row(1)), .ClassName = Convert.ToString(in_Row(6))}]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[studentFilePath]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[LOK2239.StudentPersistence.GetFilePath(in_PersistenceFolder, student.ClassName, student.StudentName, student.StudentCpr)]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_3">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:Decimal">[heldModules]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:Decimal">[LOK2239.StudentPersistence.ReadNumber(in_Row(10))]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_4">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:Decimal">[absenceModules]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:Decimal">[LOK2239.StudentPersistence.ReadNumber(in_Row(11))]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_5">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:Boolean">[hadSavedJson]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:Boolean">[System.IO.File.Exists(studentFilePath)]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+        </scg:List>
+      </ui:MultipleAssign.AssignOperations>
+    </ui:MultipleAssign>
+    <If Condition="[hadSavedJson]" DisplayName="Student already has saved JSON for this module?" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence DisplayName="Load and evaluate saved student" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <ui:ReadTextFile File="{x:Null}" Content="[studentJson]" DisplayName="Read saved student JSON" FileName="[studentFilePath]" sap2010:WorkflowViewState.IdRef="ReadTextFile_1" />
+          <Assign DisplayName="Deserialize saved ClassStudent" sap2010:WorkflowViewState.IdRef="Assign_1">
+            <Assign.To>
+              <OutArgument x:TypeArguments="l:ClassStudent">[student]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="l:ClassStudent">[LOK2239.StudentPersistence.FromJson(studentJson)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <If Condition="[student.StudentCpr &lt;&gt; Convert.ToString(in_Row(1)) OrElse student.ClassName &lt;&gt; Convert.ToString(in_Row(6))]" DisplayName="Saved JSON identity differs from the extract?" sap2010:WorkflowViewState.IdRef="If_2">
+            <If.Then>
+              <Sequence DisplayName="Reject mismatched saved identity" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                <Throw DisplayName="Report mismatched student JSON" Exception="[New InvalidOperationException(&quot;Saved student JSON does not match the student and module in the extract.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_1" />
+              </Sequence>
+            </If.Then>
+          </If>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Evaluate absence since last sanction" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Main\EvaluateSavedStudent.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="l:ClassStudent" x:Key="in_Student">[student]</InArgument>
+              <InArgument x:TypeArguments="x:Decimal" x:Key="in_HeldModules">[heldModules]</InArgument>
+              <InArgument x:TypeArguments="x:Decimal" x:Key="in_AbsenceModules">[absenceModules]</InArgument>
+              <OutArgument x:TypeArguments="x:Boolean" x:Key="out_ShouldSave">[shouldSave]</OutArgument>
+              <OutArgument x:TypeArguments="x:Decimal" x:Key="out_AbsencePercentage">[absencePercentage]</OutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Check the first violation using column O" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <Assign DisplayName="Read first-violation percentage from column O" sap2010:WorkflowViewState.IdRef="Assign_2">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Decimal">[absencePercentage]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Decimal">[LOK2239.StudentPersistence.ReadNumber(in_Row(14))]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <If Condition="[absencePercentage &gt; 25D]" DisplayName="New student has absence above 25 percent?" sap2010:WorkflowViewState.IdRef="If_3">
+            <If.Then>
+              <Sequence DisplayName="Prepare the first pending sanction" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                <ui:MultipleAssign DisplayName="Set first letter pending and request persistence" sap2010:WorkflowViewState.IdRef="MultipleAssign_2">
+                  <ui:MultipleAssign.AssignOperations>
+                    <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+                      <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_6">
+                        <ui:AssignOperation.To>
+                          <OutArgument x:TypeArguments="l:StudentState">[student.State]</OutArgument>
+                        </ui:AssignOperation.To>
+                        <ui:AssignOperation.Value>
+                          <InArgument x:TypeArguments="l:StudentState">[LOK2239.StudentState.Letter1Pending]</InArgument>
+                        </ui:AssignOperation.Value>
+                      </ui:AssignOperation>
+                      <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_7">
+                        <ui:AssignOperation.To>
+                          <OutArgument x:TypeArguments="x:Boolean">[shouldSave]</OutArgument>
+                        </ui:AssignOperation.To>
+                        <ui:AssignOperation.Value>
+                          <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                        </ui:AssignOperation.Value>
+                      </ui:AssignOperation>
+                    </scg:List>
+                  </ui:MultipleAssign.AssignOperations>
+                </ui:MultipleAssign>
+              </Sequence>
+            </If.Then>
+          </If>
+        </Sequence>
+      </If.Else>
+    </If>
+    <If Condition="[shouldSave]" DisplayName="Save a new pending sanction?" sap2010:WorkflowViewState.IdRef="If_4">
+      <If.Then>
+        <Sequence DisplayName="Persist the pending sanction before processing the next student" sap2010:WorkflowViewState.IdRef="Sequence_6">
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Save student JSON and sanction totals" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Main\SaveStudentState.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="l:ClassStudent" x:Key="in_Student">[student]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_FilePath">[studentFilePath]</InArgument>
+              <InArgument x:TypeArguments="x:Decimal" x:Key="in_HeldModules">[heldModules]</InArgument>
+              <InArgument x:TypeArguments="x:Decimal" x:Key="in_AbsenceModules">[absenceModules]</InArgument>
+              <InArgument x:TypeArguments="x:Decimal" x:Key="in_AbsencePercentage">[absencePercentage]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:LogMessage DisplayName="Log saved student violation and pending state" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;[&quot; &amp; student.ClassName &amp; &quot;] &quot; &amp; If(hadSavedJson, &quot;Student (&quot; &amp; student.StudentName &amp; &quot;) had a new violation with absence &gt; 25%, saving JSON with state &quot;, &quot;Found new student (&quot; &amp; student.StudentName &amp; &quot;) in violation with absence &gt; 25%, saving JSON with state &quot;) &amp; student.State.ToString()]" />
+        </Sequence>
+      </If.Then>
+    </If>
+  </Sequence>
+</Activity>

@@ -50,6 +50,7 @@
       <AssemblyReference>SDBF-Statistik</AssemblyReference>
       <AssemblyReference>System</AssemblyReference>
       <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
       <AssemblyReference>System.Collections</AssemblyReference>
       <AssemblyReference>System.Collections.Immutable</AssemblyReference>
       <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
@@ -129,7 +130,7 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <If Condition="[LOK2239.Messages.List.Count = 0]" sap:VirtualizedContainerService.HintSize="452,479" sap2010:WorkflowViewState.IdRef="If_1">
+    <If Condition="[LOK2239.Errors.List.Count = 0]" sap:VirtualizedContainerService.HintSize="452,479" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Then>
         <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,283" sap2010:WorkflowViewState.IdRef="Sequence_2">
           <sap:WorkflowViewStateService.ViewState>
@@ -151,16 +152,16 @@
         </Sequence>
       </If.Else>
     </If>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Warn" Message="[LOK2239.Messages.List.Count &amp; &quot; errors logged, sending error mail&quot;]" />
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Warn" Message="[LOK2239.Errors.List.Count &amp; &quot; errors logged, sending error mail&quot;]" />
     <Assign sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_1">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[EmailSubject]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:String">["LOK2239 elev_fraværs_varsling, " &amp; LOK2239.Messages.List.Count &amp; " errors"]</InArgument>
+        <InArgument x:TypeArguments="x:String">["LOK2239 elev_fraværs_varsling, " &amp; LOK2239.Errors.List.Count &amp; " errors"]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:InvokeCode ContinueOnError="{x:Null}" Code="out_EmailBody =&#xA;&#x9;&quot;The following errors were logged, see job log for details:&lt;br&gt;&lt;br&gt;&quot; &amp;&#xA;&#x9;String.Join(&quot;&lt;br&gt;&lt;br&gt;&quot;, LOK2239.Messages.List)&#xA;&#x9;" DisplayName="Building mail body" sap:VirtualizedContainerService.HintSize="452,403" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="out_EmailBody =&#xA;&#x9;&quot;The following errors were logged, see job log for details:&lt;br&gt;&lt;br&gt;&quot; &amp;&#xA;&#x9;String.Join(&quot;&lt;br&gt;&lt;br&gt;&quot;, LOK2239.Errors.List)&#xA;&#x9;" DisplayName="Building mail body" sap:VirtualizedContainerService.HintSize="452,403" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
       <ui:InvokeCode.Arguments>
         <OutArgument x:TypeArguments="x:String" x:Key="out_EmailBody">[EmailBody]</OutArgument>
       </ui:InvokeCode.Arguments>

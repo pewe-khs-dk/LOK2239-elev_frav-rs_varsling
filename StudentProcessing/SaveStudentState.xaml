@@ -1,0 +1,24 @@
+<Activity x:Class="Main_SaveStudentState" mc:Ignorable="sap sap2010" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:l="clr-namespace:LOK2239;assembly=LOK2239 elev_fraværs_varsling.Core" xmlns:ui="http://schemas.uipath.com/workflow/activities">
+  <x:Members>
+    <x:Property Name="in_Student" Type="InArgument(l:ClassStudent)" />
+    <x:Property Name="in_FilePath" Type="InArgument(x:String)" />
+    <x:Property Name="in_HeldModules" Type="InArgument(s:Decimal)" />
+    <x:Property Name="in_AbsenceModules" Type="InArgument(s:Decimal)" />
+    <x:Property Name="in_AbsencePercentage" Type="InArgument(s:Decimal)" />
+  </x:Members>
+  <TextExpression.NamespacesForImplementation><sco:Collection x:TypeArguments="x:String"><x:String>System</x:String><x:String>System.IO</x:String><x:String>LOK2239</x:String><x:String>Microsoft.VisualBasic</x:String></sco:Collection></TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation><sco:Collection x:TypeArguments="AssemblyReference"><AssemblyReference>System.Private.CoreLib</AssemblyReference><AssemblyReference>System.Runtime</AssemblyReference><AssemblyReference>System.Activities</AssemblyReference><AssemblyReference>System.Collections</AssemblyReference><AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference><AssemblyReference>System.ObjectModel</AssemblyReference><AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference><AssemblyReference>UiPath.System.Activities</AssemblyReference><AssemblyReference>LOK2239 elev_fraværs_varsling.Core</AssemblyReference></sco:Collection></TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Save pending sanction and current absence snapshot" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <ui:MultipleAssign DisplayName="Record current totals and informational sanction date" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+      <ui:MultipleAssign.AssignOperations><scg:List x:TypeArguments="ui:AssignOperation">
+        <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1"><ui:AssignOperation.To><OutArgument x:TypeArguments="s:Decimal">[in_Student.LastSanctionHeldModuleCount]</OutArgument></ui:AssignOperation.To><ui:AssignOperation.Value><InArgument x:TypeArguments="s:Decimal">[in_HeldModules]</InArgument></ui:AssignOperation.Value></ui:AssignOperation>
+        <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2"><ui:AssignOperation.To><OutArgument x:TypeArguments="s:Decimal">[in_Student.LastSanctionAbsenceModuleCount]</OutArgument></ui:AssignOperation.To><ui:AssignOperation.Value><InArgument x:TypeArguments="s:Decimal">[in_AbsenceModules]</InArgument></ui:AssignOperation.Value></ui:AssignOperation>
+        <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_3"><ui:AssignOperation.To><OutArgument x:TypeArguments="s:Decimal">[in_Student.LastSanctionAbsencePercentage]</OutArgument></ui:AssignOperation.To><ui:AssignOperation.Value><InArgument x:TypeArguments="s:Decimal">[in_AbsencePercentage]</InArgument></ui:AssignOperation.Value></ui:AssignOperation>
+        <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_4"><ui:AssignOperation.To><OutArgument x:TypeArguments="s:Nullable(s:DateOnly)">[in_Student.LastSanctionDate]</OutArgument></ui:AssignOperation.To><ui:AssignOperation.Value><InArgument x:TypeArguments="s:Nullable(s:DateOnly)">[System.DateOnly.FromDateTime(DateTime.Today)]</InArgument></ui:AssignOperation.Value></ui:AssignOperation>
+      </scg:List></ui:MultipleAssign.AssignOperations>
+    </ui:MultipleAssign>
+    <ui:CreateDirectory DisplayName="Ensure class persistence folder exists" Path="[System.IO.Path.GetDirectoryName(in_FilePath)]" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" />
+    <ui:WriteTextFile DisplayName="Write complete student JSON to temporary file" FileName="[in_FilePath &amp; &quot;.tmp&quot;]" Text="[LOK2239.StudentPersistence.ToJson(in_Student)]" sap2010:WorkflowViewState.IdRef="WriteTextFile_1" />
+    <ui:MoveFile DisplayName="Commit saved student JSON" Path="[in_FilePath &amp; &quot;.tmp&quot;]" Destination="[in_FilePath]" Overwrite="True" sap2010:WorkflowViewState.IdRef="MoveFile_1" />
+  </Sequence>
+</Activity>

@@ -1,0 +1,48 @@
+<Activity x:Class="Main_EvaluateSavedStudent" mc:Ignorable="sap sap2010" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:l="clr-namespace:LOK2239;assembly=LOK2239 elev_fraværs_varsling.Core" xmlns:ui="http://schemas.uipath.com/workflow/activities">
+  <x:Members>
+    <x:Property Name="in_Student" Type="InArgument(l:ClassStudent)" />
+    <x:Property Name="in_HeldModules" Type="InArgument(s:Decimal)" />
+    <x:Property Name="in_AbsenceModules" Type="InArgument(s:Decimal)" />
+    <x:Property Name="out_ShouldSave" Type="OutArgument(x:Boolean)" />
+    <x:Property Name="out_AbsencePercentage" Type="OutArgument(s:Decimal)" />
+  </x:Members>
+  <TextExpression.NamespacesForImplementation><sco:Collection x:TypeArguments="x:String"><x:String>System</x:String><x:String>LOK2239</x:String><x:String>Microsoft.VisualBasic</x:String></sco:Collection></TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation><sco:Collection x:TypeArguments="AssemblyReference"><AssemblyReference>System.Private.CoreLib</AssemblyReference><AssemblyReference>System.Runtime</AssemblyReference><AssemblyReference>System.Activities</AssemblyReference><AssemblyReference>System.Collections</AssemblyReference><AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference><AssemblyReference>System.ObjectModel</AssemblyReference><AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference><AssemblyReference>UiPath.System.Activities</AssemblyReference><AssemblyReference>LOK2239 elev_fraværs_varsling.Core</AssemblyReference></sco:Collection></TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Evaluate absence since the last sanction snapshot" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables><Variable x:TypeArguments="x:String" Name="pendingMessage" /></Sequence.Variables>
+    <Assign DisplayName="Default to no saved changes" sap2010:WorkflowViewState.IdRef="Assign_1"><Assign.To><OutArgument x:TypeArguments="x:Boolean">[out_ShouldSave]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Boolean">[False]</InArgument></Assign.Value></Assign>
+    <If Condition="[in_Student.State.ToString().EndsWith(&quot;Pending&quot;, StringComparison.Ordinal)]" DisplayName="Previous sanction still pending?" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence DisplayName="Report unresolved sanction and leave saved student unchanged" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Assign DisplayName="Describe unresolved sanction" sap2010:WorkflowViewState.IdRef="Assign_2"><Assign.To><OutArgument x:TypeArguments="x:String">[pendingMessage]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">["[" &amp; in_Student.ClassName &amp; "] Student (" &amp; in_Student.StudentName &amp; ") still has state " &amp; in_Student.State.ToString() &amp; ". The sanction should have been handled on the previous run; it may have failed or been interrupted. Skipping student."]</InArgument></Assign.Value></Assign>
+          <ui:LogMessage DisplayName="Warn about previously pending sanction" Level="Warn" Message="[pendingMessage]" sap2010:WorkflowViewState.IdRef="LogMessage_1" />
+          <InvokeMethod DisplayName="Add pending sanction warning to Errors" MethodName="Add" TargetType="{x:Type l:Errors}" sap2010:WorkflowViewState.IdRef="InvokeMethod_1"><InArgument x:TypeArguments="x:String">[pendingMessage]</InArgument></InvokeMethod>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Evaluate students who can receive another sanction" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <If Condition="[in_Student.State &lt;&gt; LOK2239.StudentState.StudievejlederMailSent AndAlso in_HeldModules &gt; in_Student.LastSanctionHeldModuleCount]" DisplayName="Further sanctions allowed and more held modules?" sap2010:WorkflowViewState.IdRef="If_2">
+            <If.Then>
+              <Sequence DisplayName="Calculate absence using differences in module totals" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                <Assign DisplayName="Calculate percentage since saved sanction totals" sap2010:WorkflowViewState.IdRef="Assign_3"><Assign.To><OutArgument x:TypeArguments="s:Decimal">[out_AbsencePercentage]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="s:Decimal">[(in_AbsenceModules - in_Student.LastSanctionAbsenceModuleCount) / (in_HeldModules - in_Student.LastSanctionHeldModuleCount) * 100D]</InArgument></Assign.Value></Assign>
+                <If Condition="[out_AbsencePercentage &gt; 25D]" DisplayName="New absence violation above 25 percent?" sap2010:WorkflowViewState.IdRef="If_3">
+                  <If.Then>
+                    <Sequence DisplayName="Advance a sent sanction to the next pending state" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                      <Switch x:TypeArguments="x:String" Expression="[in_Student.State.ToString()]" DisplayName="Advance from the last sent state" sap2010:WorkflowViewState.IdRef="Switch`1_1">
+                        <Sequence x:Key="Letter1Sent" DisplayName="Prepare second letter" sap2010:WorkflowViewState.IdRef="Sequence_6"><Assign DisplayName="Set Letter2Pending" sap2010:WorkflowViewState.IdRef="Assign_4"><Assign.To><OutArgument x:TypeArguments="l:StudentState">[in_Student.State]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="l:StudentState">[LOK2239.StudentState.Letter2Pending]</InArgument></Assign.Value></Assign></Sequence>
+                        <Sequence x:Key="Letter2Sent" DisplayName="Prepare third letter" sap2010:WorkflowViewState.IdRef="Sequence_7"><Assign DisplayName="Set Letter3Pending" sap2010:WorkflowViewState.IdRef="Assign_5"><Assign.To><OutArgument x:TypeArguments="l:StudentState">[in_Student.State]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="l:StudentState">[LOK2239.StudentState.Letter3Pending]</InArgument></Assign.Value></Assign></Sequence>
+                        <Sequence x:Key="Letter3Sent" DisplayName="Prepare study adviser mail" sap2010:WorkflowViewState.IdRef="Sequence_8"><Assign DisplayName="Set StudievejlederMailPending" sap2010:WorkflowViewState.IdRef="Assign_6"><Assign.To><OutArgument x:TypeArguments="l:StudentState">[in_Student.State]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="l:StudentState">[LOK2239.StudentState.StudievejlederMailPending]</InArgument></Assign.Value></Assign></Sequence>
+                        <Switch.Default><Sequence DisplayName="Reject a saved state without a sent sanction" sap2010:WorkflowViewState.IdRef="Sequence_9"><Throw DisplayName="Report unsupported saved student state" Exception="[New InvalidOperationException(&quot;Cannot advance saved student from state &quot; &amp; in_Student.State.ToString() &amp; &quot;; expected a sent sanction.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_1" /></Sequence></Switch.Default>
+                      </Switch>
+                      <Assign DisplayName="Request saving the new pending sanction" sap2010:WorkflowViewState.IdRef="Assign_7"><Assign.To><OutArgument x:TypeArguments="x:Boolean">[out_ShouldSave]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Boolean">[True]</InArgument></Assign.Value></Assign>
+                    </Sequence>
+                  </If.Then>
+                </If>
+              </Sequence>
+            </If.Then>
+          </If>
+        </Sequence>
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>

@@ -1,0 +1,212 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Main_AddFullExtractPercentages" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_ExtractFilePath" Type="InArgument(x:String)" />
+    <x:Property Name="out_ProcessedFilePath" Type="OutArgument(x:String)" />
+  </x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Collections</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Add calculated columns to the full absence extract" sap:VirtualizedContainerService.HintSize="1777,4189" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="extractRows" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtFilteredRows" />
+      <Variable x:TypeArguments="x:Int32" Name="lastRow" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Assign DisplayName="Set workbook path with percentages" sap:VirtualizedContainerService.HintSize="684,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_ProcessedFilePath]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(System.IO.Path.GetDirectoryName(in_ExtractFilePath), System.IO.Path.GetFileNameWithoutExtension(in_ExtractFilePath) &amp; "_filtered_with_percentages.xlsx")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:CopyFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" sap2010:Annotation.AnnotationText="Makes a copy of original Excel into the path of the one to be updated." Destination="[out_ProcessedFilePath]" DisplayName="Copy full extract before adding calculated columns" sap:VirtualizedContainerService.HintSize="684,269" sap2010:WorkflowViewState.IdRef="CopyFile_1" Overwrite="True" Path="[in_ExtractFilePath]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:CopyFile>
+    <ui:ExcelApplicationScope SensitivityLabel="{x:Null}" sap2010:Annotation.AnnotationText="Open Excel to the updated." CreateNewFile="False" DisplayName="Add percentage formulas to the copied workbook" sap:VirtualizedContainerService.HintSize="684,3556" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_1" InstanceCachePeriod="3000" SensitivityOperation="None" Visible="False" WorkbookPath="[out_ProcessedFilePath]">
+      <ui:ExcelApplicationScope.Body>
+        <ActivityAction x:TypeArguments="ui:WorkbookApplication">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
+          </ActivityAction.Argument>
+          <Sequence sap2010:Annotation.AnnotationText="We add new columns to be used for absence checks. But first we filter out rows where absence or module count is 0." DisplayName="Fill in the extra columns we add (using formulas)." sap:VirtualizedContainerService.HintSize="650,3428" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:ExcelReadRange AddHeaders="True" DataTable="[extractRows]" DisplayName="Read source rows to determine formula range" sap:VirtualizedContainerService.HintSize="616,92" sap2010:WorkflowViewState.IdRef="ExcelReadRange_1" Range="[String.Empty]" SheetName="Ark1" />
+            <ui:FilterDataTable SelectColumns="{x:Null}" DataTable="[extractRows]" DisplayName="Remove rows where H or I is zero" FilterRowsMode="Remove" sap:VirtualizedContainerService.HintSize="616,195" sap2010:WorkflowViewState.IdRef="FilterDataTable_1" OutputDataTable="[dtFilteredRows]" SelectColumnsMode="Remove">
+              <ui:FilterDataTable.Filters>
+                <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
+                  <ui:FilterOperationArgument BooleanOperator="And" Operator="EQ">
+                    <ui:FilterOperationArgument.Column>
+                      <InArgument x:TypeArguments="x:Int32">[7]</InArgument>
+                    </ui:FilterOperationArgument.Column>
+                    <ui:FilterOperationArgument.Operand>
+                      <InArgument x:TypeArguments="x:Double">[0]</InArgument>
+                    </ui:FilterOperationArgument.Operand>
+                  </ui:FilterOperationArgument>
+                  <ui:FilterOperationArgument BooleanOperator="Or" Operator="EQ">
+                    <ui:FilterOperationArgument.Column>
+                      <InArgument x:TypeArguments="x:Int32">[8]</InArgument>
+                    </ui:FilterOperationArgument.Column>
+                    <ui:FilterOperationArgument.Operand>
+                      <InArgument x:TypeArguments="x:Double">[0]</InArgument>
+                    </ui:FilterOperationArgument.Operand>
+                  </ui:FilterOperationArgument>
+                </scg:List>
+              </ui:FilterDataTable.Filters>
+            </ui:FilterDataTable>
+            <If Condition="[dtFilteredRows.Rows.Count &lt; extractRows.Rows.Count]" DisplayName="Any zero-minute rows removed?" sap:VirtualizedContainerService.HintSize="616,715" sap2010:WorkflowViewState.IdRef="If_3">
+              <If.Then>
+                <Sequence DisplayName="Replace source data with retained rows" sap:VirtualizedContainerService.HintSize="486,552" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:ExcelDeleteRange DisplayName="Clear original data rows while preserving headers" sap:VirtualizedContainerService.HintSize="452,167" sap2010:WorkflowViewState.IdRef="ExcelDeleteRange_1" Range="[&quot;A2:J&quot; &amp; (extractRows.Rows.Count + 1).ToString(System.Globalization.CultureInfo.InvariantCulture)]" SheetName="Ark1" ShiftCells="False" ShiftOption="ShiftUp" />
+                  <If Condition="[dtFilteredRows.Rows.Count &gt; 0]" DisplayName="Any rows remain after filtering?" sap:VirtualizedContainerService.HintSize="452,325" sap2010:WorkflowViewState.IdRef="If_4">
+                    <If.Then>
+                      <Sequence DisplayName="Write remaining student rows" sap:VirtualizedContainerService.HintSize="450,171" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:ExcelWriteRange AddHeaders="False" DataTable="[dtFilteredRows]" DisplayName="Write filtered source data before adding columns" sap:VirtualizedContainerService.HintSize="416,111" sap2010:WorkflowViewState.IdRef="ExcelWriteRange_1" SheetName="Ark1" StartingCell="A2" />
+                      </Sequence>
+                    </If.Then>
+                  </If>
+                </Sequence>
+              </If.Then>
+            </If>
+            <ui:LogMessage DisplayName="Log zero-minute rows removed" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Removed &quot; &amp; (extractRows.Rows.Count - dtFilteredRows.Rows.Count).ToString() &amp; &quot; absence extract rows where H or I is zero; retained &quot; &amp; dtFilteredRows.Rows.Count.ToString() &amp; &quot; rows.&quot;]" />
+            <Assign DisplayName="Use retained rows for calculated columns" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_3">
+              <Assign.To>
+                <OutArgument x:TypeArguments="sd:DataTable">[extractRows]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="sd:DataTable">[dtFilteredRows]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Determine last data row" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_2">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Int32">[lastRow]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Int32">[extractRows.Rows.Count + 1]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:ExcelWriteCell Cell="K1" DisplayName="Write Moduler der er afviklet header" sap:VirtualizedContainerService.HintSize="616,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_1" SheetName="Ark1" Text="Moduler der er afviklet" />
+            <ui:ExcelWriteCell Cell="L1" DisplayName="Write Fraværs-moduler header" sap:VirtualizedContainerService.HintSize="616,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_2" SheetName="Ark1" Text="Fraværs-moduler" />
+            <ui:ExcelWriteCell Cell="M1" DisplayName="Write Moduler for året header" sap:VirtualizedContainerService.HintSize="616,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_3" SheetName="Ark1" Text="Moduler for året" />
+            <ui:ExcelWriteCell Cell="N1" DisplayName="Write Procent header" sap:VirtualizedContainerService.HintSize="616,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_4" SheetName="Ark1" Text="Procent" />
+            <ui:ExcelWriteCell Cell="O1" DisplayName="Write Fravær flet header" sap:VirtualizedContainerService.HintSize="616,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_5" SheetName="Ark1" Text="Fravær flet" />
+            <If Condition="[extractRows.Rows.Count &gt; 0]" DisplayName="Extract contains student rows?" sap:VirtualizedContainerService.HintSize="616,1148" sap2010:WorkflowViewState.IdRef="If_1">
+              <If.Then>
+                <Sequence DisplayName="Write and extend the calculated columns" sap:VirtualizedContainerService.HintSize="486,985" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:ExcelWriteCell Cell="K2" DisplayName="Calculate modules completed from Elevminutter" sap:VirtualizedContainerService.HintSize="452,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_6" SheetName="Ark1" Text="=SUM(H2/90)" />
+                  <ui:ExcelWriteCell Cell="L2" DisplayName="Calculate absence modules" sap:VirtualizedContainerService.HintSize="452,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_7" SheetName="Ark1" Text="=SUM(I2/90)" />
+                  <ui:ExcelWriteCell Cell="M2" DisplayName="Calculate modules for the year" sap:VirtualizedContainerService.HintSize="452,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_8" SheetName="Ark1" Text="=SUM(J2/90)" />
+                  <ui:ExcelWriteCell Cell="N2" DisplayName="Calculate absence percentage" sap:VirtualizedContainerService.HintSize="452,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_9" SheetName="Ark1" Text="=SUM(L2/K2*100)" />
+                  <ui:ExcelWriteCell sap2010:Annotation.AnnotationText="Excel automation uses the invariant function name TEXT for the Danish TEKST formula." Cell="O2" DisplayName="Format percentage for mail merge" sap:VirtualizedContainerService.HintSize="452,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_10" SheetName="Ark1" Text="[&quot;=TEXT(N2,&quot;&quot;0,00&quot;&quot;)&quot;]" />
+                  <If Condition="[extractRows.Rows.Count &gt; 1]" DisplayName="More than one student row?" sap:VirtualizedContainerService.HintSize="452,325" sap2010:WorkflowViewState.IdRef="If_2">
+                    <If.Then>
+                      <Sequence DisplayName="Fill formulas to the last student row" sap:VirtualizedContainerService.HintSize="450,171" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:ExcelAutoFillRange DisplayName="Fill all five formulas down every data row" FillRange="[&quot;K2:O&quot; &amp; lastRow.ToString(System.Globalization.CultureInfo.InvariantCulture)]" sap:VirtualizedContainerService.HintSize="416,111" sap2010:WorkflowViewState.IdRef="ExcelAutoFillRange_1" SheetName="Ark1" SourceRange="K2:O2" />
+                      </Sequence>
+                    </If.Then>
+                  </If>
+                </Sequence>
+              </If.Then>
+            </If>
+            <ui:ExcelSaveWorkbook DisplayName="Save workbook with percentages" sap:VirtualizedContainerService.HintSize="616,48" sap2010:WorkflowViewState.IdRef="ExcelSaveWorkbook_1" />
+          </Sequence>
+        </ActivityAction>
+      </ui:ExcelApplicationScope.Body>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:ExcelApplicationScope>
+    <ui:LogMessage DisplayName="Log workbook with percentages saved" sap:VirtualizedContainerService.HintSize="684,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Saved full absence extract with percentages for &quot; &amp; extractRows.Rows.Count.ToString() &amp; &quot; rows: &quot; &amp; out_ProcessedFilePath]" />
+  </Sequence>
+</Activity>
