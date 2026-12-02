@@ -13,6 +13,7 @@ namespace LOK2239
         public string EmailAddressSME;
         public string EmailAddressOnError;
         public string EmailAddressOnDryRun;
+        public string EmailAddressForStudentActionsDebug;
         public string PersistenceFolder;
     }
     
@@ -45,6 +46,7 @@ namespace LOK2239
             if (string.IsNullOrEmpty(Values.EmailAddressSME)) throw new System.Exception($"Missing value {nameof(Values.EmailAddressSME)} from config JSON");
             if (string.IsNullOrEmpty(Values.EmailAddressOnError)) throw new System.Exception($"Missing value {nameof(Values.EmailAddressOnError)} from config JSON");
             if (string.IsNullOrEmpty(Values.EmailAddressOnDryRun)) throw new System.Exception($"Missing value {nameof(Values.EmailAddressOnDryRun)} from config JSON");
+            if (string.IsNullOrEmpty(Values.EmailAddressForStudentActionsDebug)) throw new System.Exception($"Missing value {nameof(Values.EmailAddressForStudentActionsDebug)} from config JSON");
             if (string.IsNullOrEmpty(Values.PersistenceFolder)) throw new System.Exception($"Missing value {nameof(Values.PersistenceFolder)} from config JSON");
         }
     }
