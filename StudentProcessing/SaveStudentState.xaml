@@ -81,8 +81,11 @@
         </scg:List>
       </ui:MultipleAssign.AssignOperations>
     </ui:MultipleAssign>
-    <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Ensure class persistence folder exists" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Path="[System.IO.Path.GetDirectoryName(in_FilePath)]" />
-    <ui:WriteTextFile File="{x:Null}" Output="{x:Null}" DisplayName="Write complete student JSON to temporary file" FileName="[in_FilePath &amp; &quot;.tmp&quot;]" sap2010:WorkflowViewState.IdRef="WriteTextFile_1" Text="[LOK2239.StudentPersistence.ToJson(in_Student)]" />
-    <ui:MoveFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[in_FilePath]" DisplayName="Commit saved student JSON" sap2010:WorkflowViewState.IdRef="MoveFile_1" Overwrite="True" Path="[in_FilePath &amp; &quot;.tmp&quot;]" />
+    <ui:InvokeWorkflowFile DisplayName="Write student JSON with the updated sanction snapshot" WorkflowFileName="StudentProcessing\WriteStudentJson.xaml" UnSafe="False" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="l:ClassStudent" x:Key="in_Student">[in_Student]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_FilePath">[in_FilePath]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
   </Sequence>
 </Activity>

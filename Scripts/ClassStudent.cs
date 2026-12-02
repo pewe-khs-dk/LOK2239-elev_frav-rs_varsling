@@ -7,10 +7,15 @@ namespace LOK2239
         public string StudentName { get; set; }
         public string StudentCpr { get; set; }
         public string ClassName { get; set; }
+        public StudentState State { get; set; }
+
         public DateOnly? LastSanctionDate { get; set; }
         public decimal LastSanctionHeldModuleCount { get; set; }
         public decimal LastSanctionAbsenceModuleCount { get; set; }
         public decimal LastSanctionAbsencePercentage { get; set; }
-        public StudentState State { get; set; }
+        
+        public DateOnly? LastCheckDate { get; set; }
+        public decimal LastCheckModuleCount { get; set; }
+        public decimal LastCheckAbsencePercentage { get; set; }
     }
 }

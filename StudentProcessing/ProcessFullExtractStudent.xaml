@@ -61,6 +61,7 @@
       <Variable x:TypeArguments="x:Decimal" Name="absencePercentage" />
       <Variable x:TypeArguments="x:Boolean" Name="hadSavedJson" />
       <Variable x:TypeArguments="x:Boolean" Default="False" Name="shouldSave" />
+      <Variable x:TypeArguments="x:Boolean" Default="False" Name="wasChecked" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -154,6 +155,7 @@
               <InArgument x:TypeArguments="x:Decimal" x:Key="in_HeldModules">[heldModules]</InArgument>
               <InArgument x:TypeArguments="x:Decimal" x:Key="in_AbsenceModules">[absenceModules]</InArgument>
               <OutArgument x:TypeArguments="x:Boolean" x:Key="out_ShouldSave">[shouldSave]</OutArgument>
+              <OutArgument x:TypeArguments="x:Boolean" x:Key="out_WasChecked">[wasChecked]</OutArgument>
               <OutArgument x:TypeArguments="x:Decimal" x:Key="out_AbsencePercentage">[absencePercentage]</OutArgument>
             </ui:InvokeWorkflowFile.Arguments>
           </ui:InvokeWorkflowFile>
@@ -192,6 +194,14 @@
                     <InArgument x:TypeArguments="x:Decimal">[LOK2239.StudentPersistence.ReadNumber(in_Row(14))]</InArgument>
                   </Assign.Value>
                 </Assign>
+                <ui:InvokeWorkflowFile DisplayName="Record diagnostic values for the first check" WorkflowFileName="StudentProcessing\RecordStudentCheck.xaml" UnSafe="False" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="l:ClassStudent" x:Key="in_Student">[student]</InArgument>
+                    <InArgument x:TypeArguments="x:Decimal" x:Key="in_ModuleCount">[heldModules]</InArgument>
+                    <InArgument x:TypeArguments="x:Decimal" x:Key="in_AbsencePercentage">[absencePercentage]</InArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+                <Assign DisplayName="Mark the first absence check as completed" sap2010:WorkflowViewState.IdRef="Assign_3"><Assign.To><OutArgument x:TypeArguments="x:Boolean">[wasChecked]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Boolean">[True]</InArgument></Assign.Value></Assign>
                 <If Condition="[absencePercentage &gt; 25D]" DisplayName="No-violation student has absence above 25 percent?" sap:VirtualizedContainerService.HintSize="514,385" sap2010:WorkflowViewState.IdRef="If_3">
                   <If.Then>
                     <Sequence DisplayName="Prepare the first pending sanction" sap:VirtualizedContainerService.HintSize="512,231" sap2010:WorkflowViewState.IdRef="Sequence_5">
@@ -251,6 +261,22 @@
           <ui:LogMessage DisplayName="Log saved student violation and pending state" sap:VirtualizedContainerService.HintSize="417,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;[&quot; &amp; student.ClassName &amp; &quot;] &quot; &amp; If(hadSavedJson, &quot;Student (&quot; &amp; student.StudentName &amp; &quot;) had a new violation with absence &gt; 25%, saving JSON with state &quot;, &quot;Found new student (&quot; &amp; student.StudentName &amp; &quot;) in violation with absence &gt; 25%, saving JSON with state &quot;) &amp; student.State.ToString()]" />
         </Sequence>
       </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Save completed checks for students already being watched" sap2010:WorkflowViewState.IdRef="Sequence_9">
+          <If Condition="[hadSavedJson AndAlso wasChecked]" DisplayName="Existing student completed a check without a new sanction?" sap2010:WorkflowViewState.IdRef="If_6">
+            <If.Then>
+              <Sequence DisplayName="Persist debug values with the existing sanction baseline" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                <ui:InvokeWorkflowFile DisplayName="Save last-check values without changing the sanction snapshot" WorkflowFileName="StudentProcessing\WriteStudentJson.xaml" UnSafe="False" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="l:ClassStudent" x:Key="in_Student">[student]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_FilePath">[studentFilePath]</InArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+              </Sequence>
+            </If.Then>
+          </If>
+        </Sequence>
+      </If.Else>
     </If>
   </Sequence>
 </Activity>
