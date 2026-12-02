@@ -167,6 +167,14 @@
               <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
+          <If Condition="[heldModules &lt; 5D OrElse absenceModules &lt; 5D]" DisplayName="Too few modules to check the first violation?" sap2010:WorkflowViewState.IdRef="If_5">
+            <If.Then>
+              <Sequence DisplayName="Skip first-violation check with too little data" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                <ui:LogMessage DisplayName="Log first-violation check skipped for insufficient data" Level="Info" Message="[&quot;[&quot; &amp; student.ClassName &amp; &quot;] Student (&quot; &amp; student.StudentName &amp; &quot;) skipped: too little data to check absence; held modules: &quot; &amp; heldModules.ToString() &amp; &quot;, absence modules: &quot; &amp; absenceModules.ToString() &amp; &quot;. Both counts must be at least 5.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_2" />
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="Check first violation with sufficient module data" sap2010:WorkflowViewState.IdRef="Sequence_8">
           <Assign DisplayName="Read first-violation percentage from column O" sap:VirtualizedContainerService.HintSize="514,175" sap2010:WorkflowViewState.IdRef="Assign_2">
             <Assign.To>
               <OutArgument x:TypeArguments="x:Decimal">[absencePercentage]</OutArgument>
@@ -207,6 +215,9 @@
                 </ui:MultipleAssign>
               </Sequence>
             </If.Then>
+          </If>
+              </Sequence>
+            </If.Else>
           </If>
         </Sequence>
       </If.Else>

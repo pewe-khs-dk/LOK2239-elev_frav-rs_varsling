@@ -24,9 +24,9 @@ namespace LOK2239
         {
             Values = Newtonsoft.Json.JsonConvert.DeserializeObject<Values>(configJson) ?? throw new System.Exception($"Could not parse config JSON: {configJson}");
 
-            // There is no simple way to check if we run locally from Studio, so create this path on C:\ and that will automatically be used.
-            // If we don't create it we will get a path not found error, since the Orchestrator asset points to a UNC path that is known by
-            // our process runners but not by our own PC, where we run studio.
+            // There is no simple way to check if we run locally from Studio, or from Orchestrator. If you run locally, MANUALLY create the path in 'const localPath'
+            // as seen below. If this path exists on disk, that will be used instead of the path from the Orchestrator asset. If it doesn't exist, the path from
+            // asset in Orchestrator will be used. This enables us to run locally, while still using the correct path from the asset when running from Orchestrator.
             string localPath = @"C:\RPA\2239";
             bool isRunningLocally = Directory.Exists(localPath);
             if (isRunningLocally)

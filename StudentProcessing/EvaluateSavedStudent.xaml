@@ -21,9 +21,17 @@
       </If.Then>
       <If.Else>
         <Sequence DisplayName="Evaluate students who can receive another sanction" sap2010:WorkflowViewState.IdRef="Sequence_3">
-          <If Condition="[in_Student.State &lt;&gt; LOK2239.StudentState.StudievejlederMailSent AndAlso in_HeldModules &gt; in_Student.LastSanctionHeldModuleCount]" DisplayName="Further sanctions allowed and more held modules?" sap2010:WorkflowViewState.IdRef="If_2">
+          <If Condition="[in_Student.State &lt;&gt; LOK2239.StudentState.StudievejlederMailSent]" DisplayName="Further sanctions allowed?" sap2010:WorkflowViewState.IdRef="If_2">
             <If.Then>
               <Sequence DisplayName="Calculate absence using differences in module totals" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                <If Condition="[in_HeldModules - in_Student.LastSanctionHeldModuleCount &lt; 5D OrElse in_AbsenceModules - in_Student.LastSanctionAbsenceModuleCount &lt; 5D]" DisplayName="Too few modules since the last sanction?" sap2010:WorkflowViewState.IdRef="If_4">
+                  <If.Then>
+                    <Sequence DisplayName="Skip subsequent violation check with too little data" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                      <ui:LogMessage DisplayName="Log saved-student check skipped for insufficient data" Level="Info" Message="[&quot;[&quot; &amp; in_Student.ClassName &amp; &quot;] Student (&quot; &amp; in_Student.StudentName &amp; &quot;) skipped: too little data since the last sanction to check absence; held modules: &quot; &amp; (in_HeldModules - in_Student.LastSanctionHeldModuleCount).ToString() &amp; &quot;, absence modules: &quot; &amp; (in_AbsenceModules - in_Student.LastSanctionAbsenceModuleCount).ToString() &amp; &quot;. Both counts must be at least 5.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_2" />
+                    </Sequence>
+                  </If.Then>
+                  <If.Else>
+                    <Sequence DisplayName="Check subsequent violation with sufficient module data" sap2010:WorkflowViewState.IdRef="Sequence_11">
                 <Assign DisplayName="Calculate percentage since saved sanction totals" sap2010:WorkflowViewState.IdRef="Assign_3"><Assign.To><OutArgument x:TypeArguments="s:Decimal">[out_AbsencePercentage]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="s:Decimal">[(in_AbsenceModules - in_Student.LastSanctionAbsenceModuleCount) / (in_HeldModules - in_Student.LastSanctionHeldModuleCount) * 100D]</InArgument></Assign.Value></Assign>
                 <If Condition="[out_AbsencePercentage &gt; 25D]" DisplayName="New absence violation above 25 percent?" sap2010:WorkflowViewState.IdRef="If_3">
                   <If.Then>
@@ -37,6 +45,9 @@
                       <Assign DisplayName="Request saving the new pending sanction" sap2010:WorkflowViewState.IdRef="Assign_7"><Assign.To><OutArgument x:TypeArguments="x:Boolean">[out_ShouldSave]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Boolean">[True]</InArgument></Assign.Value></Assign>
                     </Sequence>
                   </If.Then>
+                </If>
+                    </Sequence>
+                  </If.Else>
                 </If>
               </Sequence>
             </If.Then>
