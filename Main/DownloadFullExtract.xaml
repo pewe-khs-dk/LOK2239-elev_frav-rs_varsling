@@ -35,7 +35,7 @@
       <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Download the full Lectio absence extract" sap:VirtualizedContainerService.HintSize="1752,2348" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Download the full Lectio absence extract" sap:VirtualizedContainerService.HintSize="1777,2425" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="downloadFolder" />
       <Variable x:TypeArguments="si:FileInfo" Name="downloadedFile" />
@@ -45,13 +45,18 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Assign DisplayName="Resolve current user's Downloads folder" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+    <Assign sap2010:Annotation.AnnotationText="This is verified as a correct Windows way to get download folder. An alternative is SHGetKnownFolderPath but that required P/Invoke." DisplayName="Resolve current user's Downloads folder" sap:VirtualizedContainerService.HintSize="488,252" sap2010:WorkflowViewState.IdRef="Assign_1">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[downloadFolder]</OutArgument>
       </Assign.To>
       <Assign.Value>
         <InArgument x:TypeArguments="x:String">[System.Environment.ExpandEnvironmentVariables(CStr(Microsoft.Win32.Registry.GetValue("HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders", "{374DE290-123F-4565-9164-39C4925E467B}", System.IO.Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.UserProfile), "Downloads"))))]</InArgument>
       </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
     </Assign>
     <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Ensure Downloads folder exists" sap:VirtualizedContainerService.HintSize="488,123" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Path="[downloadFolder]" />
     <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Clear earlier matching report downloads" sap:VirtualizedContainerService.HintSize="488,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Main\ClearReportDownloads.xaml">
