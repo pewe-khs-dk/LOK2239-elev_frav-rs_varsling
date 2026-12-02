@@ -4,6 +4,7 @@ Type: Process · Target: Windows · Expressions: VisualBasic · Studio: 26.0.204
 
 ## Working here
 
+- Always build Lectio URLs using `LOK2239.Config.Values.InstitutionId`; never hardcode an institution ID.
 - Load the `uipath-rpa` skill for anything touching a workflow file. For other `uip` areas use the
   matching skill, or `uip <cmd> --help` — not this file.
 - `.xaml`, `.cs` and `project.json` are strict-schema files Studio must be able to reopen. Edit them
@@ -100,7 +101,7 @@ Scripts/
 - Resolves the Windows Downloads known folder through User Shell Folders registry, with user-profile Downloads fallback.
 - Invokes ClearReportDownloads before clicking the report.
 - Cleanup deletes only top-directory files matching Fravær opgjort pr hold til bekymringsskrivelser*.xlsx.
-- Navigates to the supplied institution-131 reporting URL using Go To URL in the attached Lectio browser.
+- Builds the reporting URL using Config.Values.InstitutionId and navigates to it using Go To URL in the attached Lectio browser.
 - Clicks the captured report template label in the Rapportskabelon column using Object Repository targeting.
 - Wait for Download allows up to 300 seconds and returns the downloaded file.
 - Verifies the report filename, then Move File with Overwrite=True stores FullExtract_yyyy-MM-dd.xlsx under the persistence folder.

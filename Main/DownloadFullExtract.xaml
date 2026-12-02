@@ -72,7 +72,7 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <uix:NGoToUrl DisplayName="Open Lectio report templates" sap:VirtualizedContainerService.HintSize="452,123" sap2010:WorkflowViewState.IdRef="NGoToUrl_1" ScopeIdentifier="afc9b0ff-a4dd-41f3-aaf8-5221d5c0340d" Url="https://www.lectio.dk/lectio/131/Reporting/Rapporter.aspx?prevurl=stamdata%2fstamdata_rediger.aspx#" Version="V5" />
+            <uix:NGoToUrl DisplayName="Open Lectio report templates" sap:VirtualizedContainerService.HintSize="452,123" sap2010:WorkflowViewState.IdRef="NGoToUrl_1" ScopeIdentifier="afc9b0ff-a4dd-41f3-aaf8-5221d5c0340d" Url="[&quot;https://www.lectio.dk/lectio/&quot; &amp; LOK2239.Config.Values.InstitutionId &amp; &quot;/Reporting/Rapporter.aspx?prevurl=stamdata%2fstamdata_rediger.aspx#&quot;]" Version="V5" />
             <ui:GetLastDownloadedFile FileResource="{x:Null}" DisplayName="Wait for full report download to finish" DownloadFolder="[downloadFolder]" File="[downloadedFile]" sap:VirtualizedContainerService.HintSize="452,367" sap2010:WorkflowViewState.IdRef="GetLastDownloadedFile_1" IgnoreFiles="tmp,crdownload,partial,part,opdownload,dwn" Timeout="300">
               <ui:GetLastDownloadedFile.Body>
                 <ActivityAction>
@@ -102,7 +102,7 @@
         </ActivityFunc>
       </uix:NApplicationCard.OCREngine>
       <uix:NApplicationCard.TargetApp>
-        <uix:TargetApp Area="5109, -11, 1942, 1150" BrowserType="Chrome" ContentHash="shFJKcwhwU6nFd5quT9Gug" InformativeScreenshot="2b022d38648cb717019cdebccab96c94.jpg" Reference="WA5AsL_o2kScslpZlc7Txw/qBG8gzvGfUuNvanhrPwPAA" Selector="&lt;html app='chrome.exe' title='*Køge Handelsskole*' url='https://www.lectio.dk/lectio*' idx='*' /&gt;" Url="https://www.lectio.dk/lectio/131/Reporting/Rapporter.aspx?prevurl=stamdata%2fstamdata_rediger.aspx#" Version="V3" />
+        <uix:TargetApp Area="5109, -11, 1942, 1150" BrowserType="Chrome" ContentHash="shFJKcwhwU6nFd5quT9Gug" InformativeScreenshot="2b022d38648cb717019cdebccab96c94.jpg" Reference="WA5AsL_o2kScslpZlc7Txw/qBG8gzvGfUuNvanhrPwPAA" Selector="&lt;html app='chrome.exe' title='*Køge Handelsskole*' url='https://www.lectio.dk/lectio*' idx='*' /&gt;" Url="[&quot;https://www.lectio.dk/lectio/&quot; &amp; LOK2239.Config.Values.InstitutionId &amp; &quot;/Reporting/Rapporter.aspx?prevurl=stamdata%2fstamdata_rediger.aspx#&quot;]" Version="V3" />
       </uix:NApplicationCard.TargetApp>
     </uix:NApplicationCard>
     <If Condition="[downloadedFile Is Nothing OrElse Not downloadedFile.Name.Equals(&quot;Fravær opgjort pr hold til bekymringsskrivelser.xlsx&quot;, System.StringComparison.OrdinalIgnoreCase)]" DisplayName="Downloaded file is the requested report?" sap:VirtualizedContainerService.HintSize="488,337" sap2010:WorkflowViewState.IdRef="If_1">

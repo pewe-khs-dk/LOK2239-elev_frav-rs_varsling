@@ -59,7 +59,7 @@ Scripts/
 - Resolves the Windows Downloads known folder through User Shell Folders registry, with user-profile Downloads fallback.
 - Invokes ClearReportDownloads before clicking the report.
 - Cleanup deletes only top-directory files matching Fravær opgjort pr hold til bekymringsskrivelser*.xlsx.
-- Navigates to the supplied institution-131 reporting URL using Go To URL in the attached Lectio browser.
+- Builds the reporting URL using Config.Values.InstitutionId and navigates to it using Go To URL in the attached Lectio browser. All Lectio URLs must use the configured institution ID.
 - Clicks the captured report template label in the Rapportskabelon column using Object Repository targeting.
 - Wait for Download allows up to 300 seconds and returns the downloaded file.
 - Verifies the report filename, then Move File with Overwrite=True stores FullExtract_yyyy-MM-dd.xlsx under the persistence folder.

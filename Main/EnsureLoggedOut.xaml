@@ -202,7 +202,7 @@
         </Sequence>
       </uix:NCheckState.IfNotExists>
       <uix:NCheckState.Target>
-        <uix:TargetAnchorable BrowserURL="lectio.dk/lectio/138/login.aspx" ContentHash="CluEXgtpaU219y5hPizGHQ" DesignTimeRectangle="647, 320, 325, 199" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='SECTION' /&gt;" Guid="194deeed-a6e8-4f70-aaf6-7af18b99405d" InformativeScreenshot="24241a1fcb5514ef029408731e4bf002.jpg" Reference="NUbU06k9zkCovTu0v1CPmA/YjUnq1Erf0KjXv1w9leZ_A" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Log ind - Lectio - Køge Handelsskole' /&gt;" SearchSteps="Selector" Version="V6" />
+        <uix:TargetAnchorable ContentHash="CluEXgtpaU219y5hPizGHQ" DesignTimeRectangle="647, 320, 325, 199" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='SECTION' /&gt;" Guid="194deeed-a6e8-4f70-aaf6-7af18b99405d" InformativeScreenshot="24241a1fcb5514ef029408731e4bf002.jpg" Reference="NUbU06k9zkCovTu0v1CPmA/YjUnq1Erf0KjXv1w9leZ_A" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Log ind - Lectio - Køge Handelsskole' /&gt;" SearchSteps="Selector" Version="V6" />
       </uix:NCheckState.Target>
     </uix:NCheckState>
   </Sequence>
