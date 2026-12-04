@@ -1,0 +1,120 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="StudentProcessing_MarkPendingSanctionSent" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:l="clr-namespace:LOK2239;assembly=LOK2239 elev_fraværs_varsling.Core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Row" Type="InArgument(sd:DataRow)" />
+    <x:Property Name="in_PendingState" Type="InArgument(x:String)" />
+    <x:Property Name="in_PersistenceFolder" Type="InArgument(x:String)" />
+  </x:Members>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>LOK2239</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>LOK2239 elev_fraværs_varsling.Core</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Mark one sent sanction on the saved student" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="studentFilePath" />
+      <Variable x:TypeArguments="x:String" Name="studentJson" />
+      <Variable x:TypeArguments="l:ClassStudent" Name="student" />
+      <Variable x:TypeArguments="l:StudentState" Name="sentState" />
+      <Variable x:TypeArguments="x:String" Name="stateChangedMessage" />
+    </Sequence.Variables>
+    <Assign DisplayName="Find the saved student JSON for the exported row" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[studentFilePath]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[LOK2239.StudentPersistence.GetFilePath(in_PersistenceFolder, Convert.ToString(in_Row(6)), Convert.ToString(in_Row(0)), Convert.ToString(in_Row(1)))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:ReadTextFile File="{x:Null}" Content="[studentJson]" DisplayName="Read saved student JSON" FileName="[studentFilePath]" sap2010:WorkflowViewState.IdRef="ReadTextFile_1" />
+    <Assign DisplayName="Deserialize saved student" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="l:ClassStudent">[student]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="l:ClassStudent">[LOK2239.StudentPersistence.FromJson(studentJson)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <If Condition="[student.State.ToString() &lt;&gt; in_PendingState]" DisplayName="Saved state differs from the exported pending state?" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence DisplayName="Reject a student whose state changed after export" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Throw DisplayName="Report unexpected saved state" Exception="[New InvalidOperationException(&quot;[&quot; &amp; student.ClassName &amp; &quot;] [&quot; &amp; student.StudentName &amp; &quot;] Saved state is &quot; &amp; student.State.ToString() &amp; &quot;, expected &quot; &amp; in_PendingState &amp; &quot;. State not updated.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_1" />
+        </Sequence>
+      </If.Then>
+    </If>
+    <ui:MultipleAssign DisplayName="Determine the sent state and the debug message" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+      <ui:MultipleAssign.AssignOperations>
+        <scg:List x:TypeArguments="ui:AssignOperation" Capacity="2">
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="l:StudentState">[sentState]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="l:StudentState">[LOK2239.PendingSanctionDelivery.SentState(student.State)]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[stateChangedMessage]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[LOK2239.PendingSanctionDelivery.StateChangedMessage(student.ClassName, student.StudentName, student.State, LOK2239.PendingSanctionDelivery.SentState(student.State))]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+        </scg:List>
+      </ui:MultipleAssign.AssignOperations>
+    </ui:MultipleAssign>
+    <If Condition="[LOK2239.Config.Values.DryRun.GetValueOrDefault(True)]" DisplayName="DryRun enabled?" sap2010:WorkflowViewState.IdRef="If_2">
+      <If.Then>
+        <Sequence DisplayName="Leave the saved state unchanged in DryRun" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <ui:LogMessage DisplayName="Log state change skipped by DryRun" Level="Info" Message="[&quot;[DryRun, not saved] &quot; &amp; stateChangedMessage]" sap2010:WorkflowViewState.IdRef="LogMessage_1" />
+          <InvokeMethod DisplayName="Add skipped state change to student action debug" MethodName="Add" TargetType="l:StudentActionDebug" sap2010:WorkflowViewState.IdRef="InvokeMethod_1">
+            <InArgument x:TypeArguments="x:String">["[DryRun, not saved] " &amp; stateChangedMessage]</InArgument>
+          </InvokeMethod>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Save the sent state" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <Assign DisplayName="Set the sent state" sap2010:WorkflowViewState.IdRef="Assign_3">
+            <Assign.To>
+              <OutArgument x:TypeArguments="l:StudentState">[student.State]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="l:StudentState">[sentState]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:InvokeWorkflowFile DisplayName="Write student JSON with the sent state" WorkflowFileName="StudentProcessing\WriteStudentJson.xaml" UnSafe="False" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="l:ClassStudent" x:Key="in_Student">[student]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_FilePath">[studentFilePath]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:LogMessage DisplayName="Log saved state change" Level="Info" Message="[stateChangedMessage]" sap2010:WorkflowViewState.IdRef="LogMessage_2" />
+          <InvokeMethod DisplayName="Add state change to student action debug" MethodName="Add" TargetType="l:StudentActionDebug" sap2010:WorkflowViewState.IdRef="InvokeMethod_2">
+            <InArgument x:TypeArguments="x:String">[stateChangedMessage]</InArgument>
+          </InvokeMethod>
+        </Sequence>
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>

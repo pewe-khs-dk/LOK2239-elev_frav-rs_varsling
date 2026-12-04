@@ -1,0 +1,161 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="StudentProcessing_SendPendingSanctionWorkbook" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:l="clr-namespace:LOK2239;assembly=LOK2239 elev_fraværs_varsling.Core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_PendingState" Type="InArgument(x:String)" />
+    <x:Property Name="in_WorkbookPath" Type="InArgument(x:String)" />
+    <x:Property Name="in_PersistenceFolder" Type="InArgument(x:String)" />
+  </x:Members>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>LOK2239</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>LOK2239 elev_fraværs_varsling.Core</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Merge and send one pending sanction workbook in IMS batches" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Students" />
+      <Variable x:TypeArguments="scg:List(sd:DataRow[])" Name="imsBatches" />
+      <Variable x:TypeArguments="x:Int32" Name="batchIndex" />
+    </Sequence.Variables>
+    <ui:ExcelApplicationScope SensitivityLabel="{x:Null}" AutoSave="False" CreateNewFile="False" DisplayName="Read the pending sanction workbook" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_1" InstanceCachePeriod="3000" SensitivityOperation="None" Visible="False" WorkbookPath="[in_WorkbookPath]">
+      <ui:ExcelApplicationScope.Body>
+        <ActivityAction x:TypeArguments="ui:WorkbookApplication">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Read pending students" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <ui:ExcelReadRange AddHeaders="True" DataTable="[dt_Students]" DisplayName="Read pending student rows" sap2010:WorkflowViewState.IdRef="ExcelReadRange_1" Range="[String.Empty]" SheetName="Ark1" />
+          </Sequence>
+        </ActivityAction>
+      </ui:ExcelApplicationScope.Body>
+    </ui:ExcelApplicationScope>
+    <If Condition="[dt_Students.Rows.Count = 0]" DisplayName="Workbook has no pending students?" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence DisplayName="Nothing to merge or send" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <ui:LogMessage DisplayName="Log empty pending state" Level="Info" Message="[in_PendingState &amp; &quot;: no students, nothing to merge or send.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_1" />
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Merge, send and mark students in IMS-sized batches" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <Assign DisplayName="Split students into IMS batches" sap2010:WorkflowViewState.IdRef="Assign_1">
+            <Assign.To>
+              <OutArgument x:TypeArguments="scg:List(sd:DataRow[])">[imsBatches]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="scg:List(sd:DataRow[])">[LOK2239.PendingSanctionDelivery.Batches(dt_Students, LOK2239.PendingSanctionDelivery.ImsBatchSize)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:LogMessage DisplayName="Log batch plan" Level="Info" Message="[in_PendingState &amp; &quot;: &quot; &amp; dt_Students.Rows.Count.ToString() &amp; &quot; students in &quot; &amp; imsBatches.Count.ToString() &amp; &quot; IMS batch(es) of at most &quot; &amp; LOK2239.PendingSanctionDelivery.ImsBatchSize.ToString() &amp; &quot;.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_2" />
+          <ui:ForEach x:TypeArguments="sd:DataRow[]" CurrentIndex="[batchIndex]" DisplayName="Process each IMS batch" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[imsBatches]">
+            <ui:ForEach.Body>
+              <ActivityAction x:TypeArguments="sd:DataRow[]">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="sd:DataRow[]" Name="batch" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Handle one IMS batch" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                  <TryCatch DisplayName="Skip state updates for a batch that was not sent" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+                    <TryCatch.Try>
+                      <Sequence DisplayName="Merge, send and mark one batch" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                        <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="Merge each student into a Word document" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[batch]">
+                          <ui:ForEach.Body>
+                            <ActivityAction x:TypeArguments="sd:DataRow">
+                              <ActivityAction.Argument>
+                                <DelegateInArgument x:TypeArguments="sd:DataRow" Name="mergeRow" />
+                              </ActivityAction.Argument>
+                              <Sequence DisplayName="Merge one student" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                                <ui:LogMessage sap2010:Annotation.AnnotationText="TODO: Implement Word mail merge of this row into the template for the pending state." DisplayName="TODO Merge row into Word document" Level="Info" Message="[&quot;[NOT IMPLEMENTED] Would merge &quot; &amp; in_PendingState &amp; &quot; Word document for [&quot; &amp; Convert.ToString(mergeRow(6)) &amp; &quot;] [&quot; &amp; Convert.ToString(mergeRow(0)) &amp; &quot;]&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_3" />
+                              </Sequence>
+                            </ActivityAction>
+                          </ui:ForEach.Body>
+                        </ui:ForEach>
+                        <ui:LogMessage sap2010:Annotation.AnnotationText="TODO: Implement sending the merged documents of this batch through IMS (max 100 per batch). A failure here must throw so the batch is not marked as sent." DisplayName="TODO Send batch through IMS" Level="Info" Message="[&quot;[NOT IMPLEMENTED] Would send IMS batch &quot; &amp; (batchIndex + 1).ToString() &amp; &quot;/&quot; &amp; imsBatches.Count.ToString() &amp; &quot; with &quot; &amp; batch.Length.ToString() &amp; &quot; &quot; &amp; in_PendingState &amp; &quot; document(s).&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_4" />
+                        <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="Mark each sent student" sap2010:WorkflowViewState.IdRef="ForEach`1_3" Values="[batch]">
+                          <ui:ForEach.Body>
+                            <ActivityAction x:TypeArguments="sd:DataRow">
+                              <ActivityAction.Argument>
+                                <DelegateInArgument x:TypeArguments="sd:DataRow" Name="sentRow" />
+                              </ActivityAction.Argument>
+                              <Sequence DisplayName="Mark one sent student" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                                <TryCatch DisplayName="Continue marking other students if one fails" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+                                  <TryCatch.Try>
+                                    <Sequence DisplayName="Update saved state" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                                      <ui:InvokeWorkflowFile DisplayName="Set the saved student to the sent state" WorkflowFileName="StudentProcessing\MarkPendingSanctionSent.xaml" UnSafe="False" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1">
+                                        <ui:InvokeWorkflowFile.Arguments>
+                                          <InArgument x:TypeArguments="sd:DataRow" x:Key="in_Row">[sentRow]</InArgument>
+                                          <InArgument x:TypeArguments="x:String" x:Key="in_PendingState">[in_PendingState]</InArgument>
+                                          <InArgument x:TypeArguments="x:String" x:Key="in_PersistenceFolder">[in_PersistenceFolder]</InArgument>
+                                        </ui:InvokeWorkflowFile.Arguments>
+                                      </ui:InvokeWorkflowFile>
+                                    </Sequence>
+                                  </TryCatch.Try>
+                                  <TryCatch.Catches>
+                                    <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                                      <ActivityAction x:TypeArguments="s:Exception">
+                                        <ActivityAction.Argument>
+                                          <DelegateInArgument x:TypeArguments="s:Exception" Name="studentException" />
+                                        </ActivityAction.Argument>
+                                        <Sequence DisplayName="Report failed state update" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                                          <ui:LogMessage DisplayName="Log failed state update" Level="Error" Message="[&quot;[&quot; &amp; Convert.ToString(sentRow(6)) &amp; &quot;] [&quot; &amp; Convert.ToString(sentRow(0)) &amp; &quot;] Could not set sent state after &quot; &amp; in_PendingState &amp; &quot;: &quot; &amp; studentException.ToString()]" sap2010:WorkflowViewState.IdRef="LogMessage_5" />
+                                          <InvokeMethod DisplayName="Add failed state update to Errors" MethodName="Add" TargetType="l:Errors" sap2010:WorkflowViewState.IdRef="InvokeMethod_1">
+                                            <InArgument x:TypeArguments="x:String">["[" &amp; Convert.ToString(sentRow(6)) &amp; "] [" &amp; Convert.ToString(sentRow(0)) &amp; "] Could not set sent state after " &amp; in_PendingState &amp; ": " &amp; studentException.Message]</InArgument>
+                                          </InvokeMethod>
+                                        </Sequence>
+                                      </ActivityAction>
+                                    </Catch>
+                                  </TryCatch.Catches>
+                                </TryCatch>
+                              </Sequence>
+                            </ActivityAction>
+                          </ui:ForEach.Body>
+                        </ui:ForEach>
+                      </Sequence>
+                    </TryCatch.Try>
+                    <TryCatch.Catches>
+                      <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+                        <ActivityAction x:TypeArguments="s:Exception">
+                          <ActivityAction.Argument>
+                            <DelegateInArgument x:TypeArguments="s:Exception" Name="batchException" />
+                          </ActivityAction.Argument>
+                          <Sequence DisplayName="Report failed IMS batch" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                            <ui:LogMessage DisplayName="Log failed IMS batch" Level="Error" Message="[in_PendingState &amp; &quot;: IMS batch &quot; &amp; (batchIndex + 1).ToString() &amp; &quot; failed, students keep their pending state: &quot; &amp; batchException.ToString()]" sap2010:WorkflowViewState.IdRef="LogMessage_6" />
+                            <InvokeMethod DisplayName="Add failed IMS batch to Errors" MethodName="Add" TargetType="l:Errors" sap2010:WorkflowViewState.IdRef="InvokeMethod_2">
+                              <InArgument x:TypeArguments="x:String">[in_PendingState &amp; ": IMS batch " &amp; (batchIndex + 1).ToString() &amp; " failed, students keep their pending state: " &amp; batchException.Message]</InArgument>
+                            </InvokeMethod>
+                          </Sequence>
+                        </ActivityAction>
+                      </Catch>
+                    </TryCatch.Catches>
+                  </TryCatch>
+                </Sequence>
+              </ActivityAction>
+            </ui:ForEach.Body>
+          </ui:ForEach>
+        </Sequence>
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>

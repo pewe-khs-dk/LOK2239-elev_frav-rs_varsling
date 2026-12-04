@@ -81,12 +81,12 @@
       <AssemblyReference>UiPath.Platform</AssemblyReference>
       <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
       <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
-      <AssemblyReference>LOK2239 elev_fraværs_varsling.Core</AssemblyReference>
       <AssemblyReference>System.Linq.Async</AssemblyReference>
       <AssemblyReference>NPOI.Core</AssemblyReference>
       <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
       <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
       <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>LOK2239 elev_fraværs_varsling.Core</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
   <Flowchart sap2010:Annotation.AnnotationText="Load configuration, log in to Lectio, then download the full absence report." DisplayName="MainFlowChart" sap:VirtualizedContainerService.HintSize="1783,843" sap2010:WorkflowViewState.IdRef="Flowchart_1">
@@ -298,7 +298,10 @@
                                       <av:PointCollection x:Key="ConnectorLocation">1015,610 1125,610</av:PointCollection>
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
-                                  <Sequence sap2010:Annotation.AnnotationText="Write an Excel file with all class/students for each pending sanction type.&#xD;&#xA;[Letter1Pending, Letter2Pending, Letter3Pending, StudieVejlederPending]" DisplayName="Process students and export pending sanctions" sap:VirtualizedContainerService.HintSize="650,543" sap2010:WorkflowViewState.IdRef="Sequence_26">
+                                  <Sequence sap2010:Annotation.AnnotationText="Write an Excel file with all class/students for each pending sanction type.&#xA;[Letter1Pending, Letter2Pending, Letter3Pending, StudieVejlederPending]" DisplayName="Write Excel for pending states" sap:VirtualizedContainerService.HintSize="650,527" sap2010:WorkflowViewState.IdRef="Sequence_26">
+                                    <Sequence.Variables>
+                                      <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="pendingWorkbookPaths" />
+                                    </Sequence.Variables>
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -319,6 +322,13 @@
                                     <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Export the four pending sanction workbooks" sap:VirtualizedContainerService.HintSize="616,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_11" UnSafe="False" WorkflowFileName="StudentProcessing\ExportPendingSanctions.xaml">
                                       <ui:InvokeWorkflowFile.Arguments>
                                         <InArgument x:TypeArguments="x:String" x:Key="in_ExtractFilePath">[fullExtractWithPercentagesPath]</InArgument>
+                                        <InArgument x:TypeArguments="x:String" x:Key="in_PersistenceFolder">[LOK2239.Config.Values.PersistenceFolder]</InArgument>
+                                        <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_WorkbookPaths">[pendingWorkbookPaths]</OutArgument>
+                                      </ui:InvokeWorkflowFile.Arguments>
+                                    </ui:InvokeWorkflowFile>
+                                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Skeleton: Word merge and IMS sending (batches of 100) are only logged. *Pending becomes *Sent only when DryRun is false." DisplayName="Merge and send pending sanctions" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_12" UnSafe="False" WorkflowFileName="StudentProcessing\SendPendingSanctions.xaml">
+                                      <ui:InvokeWorkflowFile.Arguments>
+                                        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_WorkbookPaths">[pendingWorkbookPaths]</InArgument>
                                         <InArgument x:TypeArguments="x:String" x:Key="in_PersistenceFolder">[LOK2239.Config.Values.PersistenceFolder]</InArgument>
                                       </ui:InvokeWorkflowFile.Arguments>
                                     </ui:InvokeWorkflowFile>
@@ -372,10 +382,10 @@
                                             <OutArgument x:TypeArguments="x:String">[EmailSubject]</OutArgument>
                                           </Assign.To>
                                           <Assign.Value>
-                                            <InArgument x:TypeArguments="x:String">["LOK2239 elev_fraværs_varsling, " &amp; LOK2239.StudentActionDebug.List.Count &amp; " class/student deebug messages"]</InArgument>
+                                            <InArgument x:TypeArguments="x:String">["LOK2239 elev_fraværs_varsling, " &amp; LOK2239.StudentActionDebug.List.Count &amp; " class/student debug messages"]</InArgument>
                                           </Assign.Value>
                                         </Assign>
-                                        <ui:InvokeCode ContinueOnError="{x:Null}" Code="out_EmailBody =&#xA;&#x9;&quot;The following actions for class/student were executed:&lt;br&gt;&lt;br&gt;&quot; &amp;&#xA;&#x9;String.Join(&quot;&lt;br&gt;&lt;br&gt;&quot;, LOK2239.StudentActionDebug.List)&#xA;&#x9;" DisplayName="Building mail body" sap:VirtualizedContainerService.HintSize="616,403" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
+                                        <ui:InvokeCode ContinueOnError="{x:Null}" Code="out_EmailBody =&#xA;&#x9;&quot;The following actions for class/student were executed:&lt;br&gt;&lt;br&gt;&quot; &amp;&#xA;&#x9;String.Join(&quot;&lt;br&gt;&quot;, LOK2239.StudentActionDebug.List)&#xA;&#x9;" DisplayName="Building mail body" sap:VirtualizedContainerService.HintSize="616,403" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
                                           <ui:InvokeCode.Arguments>
                                             <OutArgument x:TypeArguments="x:String" x:Key="out_EmailBody">[EmailBody]</OutArgument>
                                           </ui:InvokeCode.Arguments>

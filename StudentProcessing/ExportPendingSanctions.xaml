@@ -2,6 +2,7 @@
   <x:Members>
     <x:Property Name="in_ExtractFilePath" Type="InArgument(x:String)" />
     <x:Property Name="in_PersistenceFolder" Type="InArgument(x:String)" />
+    <x:Property Name="out_WorkbookPaths" Type="OutArgument(scg:Dictionary(x:String, x:String))" />
   </x:Members>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
@@ -70,6 +71,14 @@
               <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(in_PersistenceFolder, "_" &amp; exportDate.Replace("-", "_"), "PendingSanctions")]</InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_3">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[out_WorkbookPaths]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[New Dictionary(Of String, String)]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
         </scg:List>
       </ui:MultipleAssign.AssignOperations>
     </ui:MultipleAssign>
@@ -103,12 +112,30 @@
             <TryCatch DisplayName="Continue exporting other states if one workbook fails" sap2010:WorkflowViewState.IdRef="TryCatch_1">
               <TryCatch.Try>
                 <Sequence DisplayName="Save the dated state workbook" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <Sequence.Variables>
+                    <Variable x:TypeArguments="x:String" Name="workbookPath" />
+                  </Sequence.Variables>
+                  <Assign DisplayName="Set the dated state workbook path" sap2010:WorkflowViewState.IdRef="Assign_2">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[workbookPath]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(exportFolder, stateExport.Key &amp; "_" &amp; exportDate &amp; ".xlsx")]</InArgument>
+                    </Assign.Value>
+                  </Assign>
                   <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Write pending sanction workbook as values" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="StudentProcessing\WritePendingSanctionWorkbook.xaml">
                     <ui:InvokeWorkflowFile.Arguments>
                       <InArgument x:TypeArguments="sd:DataTable" x:Key="in_DataTable">[stateExport.Value]</InArgument>
-                      <InArgument x:TypeArguments="x:String" x:Key="in_FilePath">[System.IO.Path.Combine(exportFolder, stateExport.Key &amp; "_" &amp; exportDate &amp; ".xlsx")]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_FilePath">[workbookPath]</InArgument>
                     </ui:InvokeWorkflowFile.Arguments>
                   </ui:InvokeWorkflowFile>
+                  <InvokeMethod DisplayName="Remember the written workbook for sending" MethodName="Add" sap2010:WorkflowViewState.IdRef="InvokeMethod_2">
+                    <InvokeMethod.TargetObject>
+                      <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[out_WorkbookPaths]</InArgument>
+                    </InvokeMethod.TargetObject>
+                    <InArgument x:TypeArguments="x:String">[stateExport.Key]</InArgument>
+                    <InArgument x:TypeArguments="x:String">[workbookPath]</InArgument>
+                  </InvokeMethod>
                 </Sequence>
               </TryCatch.Try>
               <TryCatch.Catches>
