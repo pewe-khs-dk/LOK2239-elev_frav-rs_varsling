@@ -15,6 +15,10 @@ namespace LOK2239
         public string EmailAddressOnDryRun;
         public string EmailAddressForStudentActionsDebug;
         public string PersistenceFolder;
+        public string LetterFolder;
+        public string Letter1Name;
+        public string Letter2Name;
+        public string Letter3Name;
     }
     
     public static class Config
@@ -33,6 +37,7 @@ namespace LOK2239
             if (isRunningLocally)
             {
                 Values.PersistenceFolder = localPath;
+                Values.LetterFolder = @"C:\RPA\2239\LettersForLocalDevelopment";
             }
 
             // Add current school year (ex 2026-2027) to persistence path.
@@ -48,6 +53,10 @@ namespace LOK2239
             if (string.IsNullOrEmpty(Values.EmailAddressOnDryRun)) throw new System.Exception($"Missing value {nameof(Values.EmailAddressOnDryRun)} from config JSON");
             if (string.IsNullOrEmpty(Values.EmailAddressForStudentActionsDebug)) throw new System.Exception($"Missing value {nameof(Values.EmailAddressForStudentActionsDebug)} from config JSON");
             if (string.IsNullOrEmpty(Values.PersistenceFolder)) throw new System.Exception($"Missing value {nameof(Values.PersistenceFolder)} from config JSON");
+            if (string.IsNullOrEmpty(Values.LetterFolder)) throw new System.Exception($"Missing value {nameof(Values.LetterFolder)} from config JSON");
+            if (string.IsNullOrEmpty(Values.Letter1Name)) throw new System.Exception($"Missing value {nameof(Values.Letter1Name)} from config JSON");
+            if (string.IsNullOrEmpty(Values.Letter2Name)) throw new System.Exception($"Missing value {nameof(Values.Letter2Name)} from config JSON");
+            if (string.IsNullOrEmpty(Values.Letter3Name)) throw new System.Exception($"Missing value {nameof(Values.Letter3Name)} from config JSON");
         }
     }
 }
