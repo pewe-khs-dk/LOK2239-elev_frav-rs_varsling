@@ -81,13 +81,13 @@
       <AssemblyReference>UiPath.Platform</AssemblyReference>
       <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
       <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
-      <AssemblyReference>LOK2239 elev_fraværs_varsling.Core</AssemblyReference>
       <AssemblyReference>System.Linq.Async</AssemblyReference>
       <AssemblyReference>NPOI.Core</AssemblyReference>
       <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
       <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
       <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
       <AssemblyReference>GlobalVariablesEqf3TQP67r</AssemblyReference>
+      <AssemblyReference>LOK2239 elev_fraværs_varsling.Core</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
   <Flowchart sap2010:Annotation.AnnotationText="Load configuration, log in to Lectio, then download the full absence report." DisplayName="MainFlowChart" sap:VirtualizedContainerService.HintSize="1783,843" sap2010:WorkflowViewState.IdRef="Flowchart_1">
@@ -299,7 +299,7 @@
                                       <av:PointCollection x:Key="ConnectorLocation">1015,610 1125,610</av:PointCollection>
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
-                                  <Sequence sap2010:Annotation.AnnotationText="Write an Excel file with all class/students for each pending sanction type.&#xD;&#xA;[Letter1Pending, Letter2Pending, Letter3Pending, StudieVejlederPending]" DisplayName="Write Excel for pending states" sap:VirtualizedContainerService.HintSize="650,543" sap2010:WorkflowViewState.IdRef="Sequence_26">
+                                  <Sequence sap2010:Annotation.AnnotationText="Write an Excel file with all class/students for each pending sanction type.&#xD;&#xA;[Letter1Pending, Letter2Pending, Letter3Pending, StudieVejlederPending]" DisplayName="Write Excel for pending states" sap:VirtualizedContainerService.HintSize="650,527" sap2010:WorkflowViewState.IdRef="Sequence_26">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>

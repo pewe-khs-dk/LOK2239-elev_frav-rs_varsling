@@ -16,6 +16,8 @@ namespace LOK2239
         public decimal? SanctionPeriodHeldModuleCount { get; set; }
         public decimal? SanctionPeriodAbsenceModuleCount { get; set; }
         public decimal? SanctionYearModuleCount { get; set; }
+        // Date of the previous sanction, i.e. start of the period the current pending sanction covers. Null for Letter 1.
+        public DateOnly? SanctionPeriodStartDate { get; set; }
         
         public DateOnly? LastCheckDate { get; set; }
         public decimal LastCheckModuleCount { get; set; }

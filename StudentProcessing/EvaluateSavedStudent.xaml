@@ -125,7 +125,7 @@
                         </ui:InvokeWorkflowFile.Arguments>
                       </ui:InvokeWorkflowFile>
                       <Assign DisplayName="Mark the absence check as completed" sap2010:WorkflowViewState.IdRef="Assign_9"><Assign.To><OutArgument x:TypeArguments="x:Boolean">[out_WasChecked]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Boolean">[True]</InArgument></Assign.Value></Assign>
-                      <If Condition="[out_AbsencePercentage &gt; 25D]" DisplayName="New absence violation above 25 percent?" sap:VirtualizedContainerService.HintSize="488,717" sap2010:WorkflowViewState.IdRef="If_3">
+                      <If Condition="[out_AbsencePercentage &gt; 10D]" DisplayName="Repeat absence violation above 10 percent?" sap:VirtualizedContainerService.HintSize="488,717" sap2010:WorkflowViewState.IdRef="If_3">
                         <If.Then>
                           <Sequence DisplayName="Advance a sent sanction to the next pending state" sap:VirtualizedContainerService.HintSize="486,563" sap2010:WorkflowViewState.IdRef="Sequence_5">
                             <sap:WorkflowViewStateService.ViewState>
