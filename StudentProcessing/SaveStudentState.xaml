@@ -5,6 +5,7 @@
     <x:Property Name="in_HeldModules" Type="InArgument(x:Decimal)" />
     <x:Property Name="in_AbsenceModules" Type="InArgument(x:Decimal)" />
     <x:Property Name="in_AbsencePercentage" Type="InArgument(x:Decimal)" />
+    <x:Property Name="in_AnnualModules" Type="InArgument(x:Decimal)" />
   </x:Members>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
@@ -43,6 +44,13 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
+    <ui:MultipleAssign DisplayName="Capture sanction-period export values before resetting cumulative totals" sap2010:WorkflowViewState.IdRef="MultipleAssign_2">
+      <ui:MultipleAssign.AssignOperations><scg:List x:TypeArguments="ui:AssignOperation">
+        <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_5"><ui:AssignOperation.To><OutArgument x:TypeArguments="s:Nullable(s:Decimal)">[in_Student.SanctionPeriodHeldModuleCount]</OutArgument></ui:AssignOperation.To><ui:AssignOperation.Value><InArgument x:TypeArguments="s:Nullable(s:Decimal)">[If(in_Student.State = LOK2239.StudentState.Letter1Pending, in_HeldModules, in_HeldModules - in_Student.LastSanctionHeldModuleCount)]</InArgument></ui:AssignOperation.Value></ui:AssignOperation>
+        <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_6"><ui:AssignOperation.To><OutArgument x:TypeArguments="s:Nullable(s:Decimal)">[in_Student.SanctionPeriodAbsenceModuleCount]</OutArgument></ui:AssignOperation.To><ui:AssignOperation.Value><InArgument x:TypeArguments="s:Nullable(s:Decimal)">[If(in_Student.State = LOK2239.StudentState.Letter1Pending, in_AbsenceModules, in_AbsenceModules - in_Student.LastSanctionAbsenceModuleCount)]</InArgument></ui:AssignOperation.Value></ui:AssignOperation>
+        <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_7"><ui:AssignOperation.To><OutArgument x:TypeArguments="s:Nullable(s:Decimal)">[in_Student.SanctionYearModuleCount]</OutArgument></ui:AssignOperation.To><ui:AssignOperation.Value><InArgument x:TypeArguments="s:Nullable(s:Decimal)">[in_AnnualModules]</InArgument></ui:AssignOperation.Value></ui:AssignOperation>
+      </scg:List></ui:MultipleAssign.AssignOperations>
+    </ui:MultipleAssign>
     <ui:MultipleAssign DisplayName="Record current totals and informational sanction date" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
       <ui:MultipleAssign.AssignOperations>
         <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">

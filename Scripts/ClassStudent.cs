@@ -13,6 +13,9 @@ namespace LOK2239
         public decimal LastSanctionHeldModuleCount { get; set; }
         public decimal LastSanctionAbsenceModuleCount { get; set; }
         public decimal LastSanctionAbsencePercentage { get; set; }
+        public decimal? SanctionPeriodHeldModuleCount { get; set; }
+        public decimal? SanctionPeriodAbsenceModuleCount { get; set; }
+        public decimal? SanctionYearModuleCount { get; set; }
         
         public DateOnly? LastCheckDate { get; set; }
         public decimal LastCheckModuleCount { get; set; }

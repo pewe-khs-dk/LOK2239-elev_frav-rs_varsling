@@ -39,6 +39,7 @@
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="downloadFolder" />
       <Variable x:TypeArguments="si:FileInfo" Name="downloadedFile" />
+      <Variable x:TypeArguments="x:String" Name="reportDate" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -122,13 +123,14 @@
         </Sequence>
       </If.Then>
     </If>
-    <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Ensure persistence folder exists" sap:VirtualizedContainerService.HintSize="488,123" sap2010:WorkflowViewState.IdRef="CreateDirectory_2" Path="[in_PersistenceFolder]" />
+    <Assign DisplayName="Capture the report date for its folder and file name" sap2010:WorkflowViewState.IdRef="Assign_3"><Assign.To><OutArgument x:TypeArguments="x:String">[reportDate]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[DateTime.Today.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)]</InArgument></Assign.Value></Assign>
+    <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Ensure dated report folder exists" sap:VirtualizedContainerService.HintSize="488,123" sap2010:WorkflowViewState.IdRef="CreateDirectory_2" Path="[System.IO.Path.Combine(in_PersistenceFolder, &quot;_&quot; &amp; reportDate.Replace(&quot;-&quot;, &quot;_&quot;))]" />
     <Assign DisplayName="Build dated full extract file path" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_2">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[out_ExtractFilePath]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(in_PersistenceFolder, "FullExtract_" &amp; System.DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) &amp; ".xlsx")]</InArgument>
+        <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(in_PersistenceFolder, "_" &amp; reportDate.Replace("-", "_"), "FullExtract_" &amp; reportDate &amp; ".xlsx")]</InArgument>
       </Assign.Value>
     </Assign>
     <ui:MoveFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[out_ExtractFilePath]" DisplayName="Store today's full extract" sap:VirtualizedContainerService.HintSize="488,193" sap2010:WorkflowViewState.IdRef="MoveFile_1" Overwrite="True" Path="[downloadedFile.FullName]" />

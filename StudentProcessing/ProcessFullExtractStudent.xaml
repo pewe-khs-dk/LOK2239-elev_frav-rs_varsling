@@ -256,6 +256,7 @@
               <InArgument x:TypeArguments="x:Decimal" x:Key="in_HeldModules">[heldModules]</InArgument>
               <InArgument x:TypeArguments="x:Decimal" x:Key="in_AbsenceModules">[absenceModules]</InArgument>
               <InArgument x:TypeArguments="x:Decimal" x:Key="in_AbsencePercentage">[absencePercentage]</InArgument>
+              <InArgument x:TypeArguments="x:Decimal" x:Key="in_AnnualModules">[LOK2239.StudentPersistence.ReadNumber(in_Row(12))]</InArgument>
             </ui:InvokeWorkflowFile.Arguments>
           </ui:InvokeWorkflowFile>
           <ui:LogMessage DisplayName="Log saved student violation and pending state" sap:VirtualizedContainerService.HintSize="417,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;[&quot; &amp; student.ClassName &amp; &quot;] &quot; &amp; If(hadSavedJson, &quot;Student (&quot; &amp; student.StudentName &amp; &quot;) had a new violation with absence &gt; 25%, saving JSON with state &quot;, &quot;Found new student (&quot; &amp; student.StudentName &amp; &quot;) in violation with absence &gt; 25%, saving JSON with state &quot;) &amp; student.State.ToString()]" />

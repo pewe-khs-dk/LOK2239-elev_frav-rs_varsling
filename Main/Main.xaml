@@ -298,17 +298,31 @@
                                       <av:PointCollection x:Key="ConnectorLocation">1015,610 1125,610</av:PointCollection>
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
-                                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Main processing loop. Processes each class/student in the Excel file.&#xA;&#xA;See [ProcessFullExtractStudent.xaml]." DisplayName="Process all class/student" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_9" UnSafe="False" WorkflowFileName="StudentProcessing\ProcessFullExtractStudents.xaml">
-                                    <ui:InvokeWorkflowFile.Arguments>
-                                      <InArgument x:TypeArguments="x:String" x:Key="in_ExtractFilePath">[fullExtractWithPercentagesPath]</InArgument>
-                                      <InArgument x:TypeArguments="x:String" x:Key="in_PersistenceFolder">[LOK2239.Config.Values.PersistenceFolder]</InArgument>
-                                    </ui:InvokeWorkflowFile.Arguments>
+                                  <Sequence sap2010:Annotation.AnnotationText="Write an Excel file with all class/students for each pending sanction type.&#xD;&#xA;[Letter1Pending, Letter2Pending, Letter3Pending, StudieVejlederPending]" DisplayName="Process students and export pending sanctions" sap:VirtualizedContainerService.HintSize="650,543" sap2010:WorkflowViewState.IdRef="Sequence_26">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
-                                  </ui:InvokeWorkflowFile>
+                                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Main processing loop. Processes each class/student in the Excel file.&#xA;&#xA;See [ProcessFullExtractStudent.xaml]." DisplayName="Process all class/student" sap:VirtualizedContainerService.HintSize="616,254" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_9" UnSafe="False" WorkflowFileName="StudentProcessing\ProcessFullExtractStudents.xaml">
+                                      <ui:InvokeWorkflowFile.Arguments>
+                                        <InArgument x:TypeArguments="x:String" x:Key="in_ExtractFilePath">[fullExtractWithPercentagesPath]</InArgument>
+                                        <InArgument x:TypeArguments="x:String" x:Key="in_PersistenceFolder">[LOK2239.Config.Values.PersistenceFolder]</InArgument>
+                                      </ui:InvokeWorkflowFile.Arguments>
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                    </ui:InvokeWorkflowFile>
+                                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Export the four pending sanction workbooks" sap:VirtualizedContainerService.HintSize="616,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_11" UnSafe="False" WorkflowFileName="StudentProcessing\ExportPendingSanctions.xaml">
+                                      <ui:InvokeWorkflowFile.Arguments>
+                                        <InArgument x:TypeArguments="x:String" x:Key="in_ExtractFilePath">[fullExtractWithPercentagesPath]</InArgument>
+                                        <InArgument x:TypeArguments="x:String" x:Key="in_PersistenceFolder">[LOK2239.Config.Values.PersistenceFolder]</InArgument>
+                                      </ui:InvokeWorkflowFile.Arguments>
+                                    </ui:InvokeWorkflowFile>
+                                  </Sequence>
                                   <FlowStep.Next>
                                     <FlowStep x:Name="__ReferenceID8">
                                       <sap:WorkflowViewStateService.ViewState>
