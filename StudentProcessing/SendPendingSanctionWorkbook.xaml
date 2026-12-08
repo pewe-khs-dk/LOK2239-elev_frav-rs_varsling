@@ -3,6 +3,7 @@
     <x:Property Name="in_PendingState" Type="InArgument(x:String)" />
     <x:Property Name="in_WorkbookPath" Type="InArgument(x:String)" />
     <x:Property Name="in_PersistenceFolder" Type="InArgument(x:String)" />
+    <x:Property Name="in_ExcludedNames" Type="InArgument(scg:List(x:String))" />
   </x:Members>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -43,6 +44,8 @@
       <Variable x:TypeArguments="x:String" Name="templatePath" />
       <Variable x:TypeArguments="x:String" Name="mergedLettersFolder" />
       <Variable x:TypeArguments="x:String" Name="runDate" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Letters" />
+      <Variable x:TypeArguments="x:String" Name="lettersWorkbookPath" />
     </Sequence.Variables>
     <ui:MultipleAssign DisplayName="Set letter template, merge folder and run date" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
       <ui:MultipleAssign.AssignOperations>
@@ -103,15 +106,89 @@
             <If.Else>
               <Sequence DisplayName="Merge, print and mark students in IMS-sized batches" sap2010:WorkflowViewState.IdRef="Sequence_4">
                 <ui:CreateDirectory DisplayName="Ensure merged letters folder exists" Path="[mergedLettersFolder]" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" />
+                <Assign DisplayName="Keep only students who get a letter" sap2010:WorkflowViewState.IdRef="Assign_3">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="sd:DataTable">[dt_Letters]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="sd:DataTable">[LOK2239.PendingSanctionDelivery.LetterRows(dt_Students, in_ExcludedNames)]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="Students in the exclusion list get no letter. Everything else, including the state change, works as normal." DisplayName="Handle each student in the exclusion list" sap2010:WorkflowViewState.IdRef="ForEach`1_4" Values="[LOK2239.PendingSanctionDelivery.ExcludedRows(dt_Students, in_ExcludedNames)]">
+                  <ui:ForEach.Body>
+                    <ActivityAction x:TypeArguments="sd:DataRow">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="sd:DataRow" Name="excludedRow" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Skip letter for one excluded student" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                        <ui:LogMessage DisplayName="Log excluded student" Level="Info" Message="[LOK2239.PendingSanctionDelivery.ExcludedMessage(excludedRow, templatePath)]" sap2010:WorkflowViewState.IdRef="LogMessage_8" />
+                        <InvokeMethod DisplayName="Report excluded student to system owner" MethodName="Add" TargetType="l:StudentActionDebug" sap2010:WorkflowViewState.IdRef="InvokeMethod_4">
+                          <InArgument x:TypeArguments="x:String">[LOK2239.PendingSanctionDelivery.ExcludedMessage(excludedRow, templatePath)]</InArgument>
+                        </InvokeMethod>
+                        <TryCatch DisplayName="Continue if the excluded student's state update fails" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+                          <TryCatch.Try>
+                            <Sequence DisplayName="Update excluded student's saved state" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                              <ui:InvokeWorkflowFile DisplayName="Set the excluded student to the sent state" WorkflowFileName="StudentProcessing\MarkPendingSanctionSent.xaml" UnSafe="False" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2">
+                                <ui:InvokeWorkflowFile.Arguments>
+                                  <InArgument x:TypeArguments="sd:DataRow" x:Key="in_Row">[excludedRow]</InArgument>
+                                  <InArgument x:TypeArguments="x:Boolean" x:Key="in_WasExcluded">[True]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="in_PendingState">[in_PendingState]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="in_PersistenceFolder">[in_PersistenceFolder]</InArgument>
+                                </ui:InvokeWorkflowFile.Arguments>
+                              </ui:InvokeWorkflowFile>
+                            </Sequence>
+                          </TryCatch.Try>
+                          <TryCatch.Catches>
+                            <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_3">
+                              <ActivityAction x:TypeArguments="s:Exception">
+                                <ActivityAction.Argument>
+                                  <DelegateInArgument x:TypeArguments="s:Exception" Name="excludedException" />
+                                </ActivityAction.Argument>
+                                <Sequence DisplayName="Report failed excluded state update" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                                  <ui:LogMessage DisplayName="Log failed excluded state update" Level="Error" Message="[&quot;[&quot; &amp; Convert.ToString(excludedRow(6)) &amp; &quot;] [&quot; &amp; Convert.ToString(excludedRow(0)) &amp; &quot;] Could not set sent state after &quot; &amp; in_PendingState &amp; &quot;: &quot; &amp; excludedException.ToString()]" sap2010:WorkflowViewState.IdRef="LogMessage_9" />
+                                  <InvokeMethod DisplayName="Add failed excluded state update to Errors" MethodName="Add" TargetType="l:Errors" sap2010:WorkflowViewState.IdRef="InvokeMethod_5">
+                                    <InArgument x:TypeArguments="x:String">["[" &amp; Convert.ToString(excludedRow(6)) &amp; "] [" &amp; Convert.ToString(excludedRow(0)) &amp; "] Could not set sent state after " &amp; in_PendingState &amp; ": " &amp; excludedException.Message]</InArgument>
+                                  </InvokeMethod>
+                                </Sequence>
+                              </ActivityAction>
+                            </Catch>
+                          </TryCatch.Catches>
+                        </TryCatch>
+                      </Sequence>
+                    </ActivityAction>
+                  </ui:ForEach.Body>
+                </ui:ForEach>
+                <If Condition="[dt_Letters.Rows.Count = 0]" DisplayName="All students excluded from letters?" sap2010:WorkflowViewState.IdRef="If_3">
+                  <If.Then>
+                    <Sequence DisplayName="No letters to merge" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                      <ui:LogMessage DisplayName="Log no letters after exclusion" Level="Info" Message="[in_PendingState &amp; &quot;: all students are in the exclusion list, nothing to merge or print.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_10" />
+                    </Sequence>
+                  </If.Then>
+                  <If.Else>
+                <Sequence DisplayName="Merge, print and mark students who get letters" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                <Assign DisplayName="Set merge data workbook path" sap2010:WorkflowViewState.IdRef="Assign_4">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[lettersWorkbookPath]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[Path.Combine(mergedLettersFolder, in_PendingState &amp; "_" &amp; runDate &amp; "_mergedata.xlsx")]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:InvokeWorkflowFile sap2010:Annotation.AnnotationText="The merge data workbook holds only the students who get a letter, in the same order as the batches." DisplayName="Write merge data without excluded students" WorkflowFileName="StudentProcessing\WritePendingSanctionWorkbook.xaml" UnSafe="False" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="sd:DataTable" x:Key="in_DataTable">[dt_Letters]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_FilePath">[lettersWorkbookPath]</InArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
                 <Assign DisplayName="Split students into IMS batches" sap2010:WorkflowViewState.IdRef="Assign_1">
                   <Assign.To>
                     <OutArgument x:TypeArguments="scg:List(sd:DataRow[])">[imsBatches]</OutArgument>
                   </Assign.To>
                   <Assign.Value>
-                    <InArgument x:TypeArguments="scg:List(sd:DataRow[])">[LOK2239.PendingSanctionDelivery.Batches(dt_Students, LOK2239.PendingSanctionDelivery.ImsBatchSize)]</InArgument>
+                    <InArgument x:TypeArguments="scg:List(sd:DataRow[])">[LOK2239.PendingSanctionDelivery.Batches(dt_Letters, LOK2239.PendingSanctionDelivery.ImsBatchSize)]</InArgument>
                   </Assign.Value>
                 </Assign>
-                <ui:LogMessage DisplayName="Log batch plan" Level="Info" Message="[in_PendingState &amp; &quot;: &quot; &amp; dt_Students.Rows.Count.ToString() &amp; &quot; students in &quot; &amp; imsBatches.Count.ToString() &amp; &quot; IMS batch(es) of at most &quot; &amp; LOK2239.PendingSanctionDelivery.ImsBatchSize.ToString() &amp; &quot;.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_2" />
+                <ui:LogMessage DisplayName="Log batch plan" Level="Info" Message="[in_PendingState &amp; &quot;: &quot; &amp; dt_Letters.Rows.Count.ToString() &amp; &quot; letters in &quot; &amp; imsBatches.Count.ToString() &amp; &quot; IMS batch(es) of at most &quot; &amp; LOK2239.PendingSanctionDelivery.ImsBatchSize.ToString() &amp; &quot;.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_2" />
                 <ui:ForEach x:TypeArguments="sd:DataRow[]" CurrentIndex="[batchIndex]" DisplayName="Process each IMS batch" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[imsBatches]">
                   <ui:ForEach.Body>
                     <ActivityAction x:TypeArguments="sd:DataRow[]">
@@ -135,7 +212,7 @@
                               </Assign>
                               <InvokeMethod sap2010:Annotation.AnnotationText="Word mail merge of this batch's workbook rows into one document. UiPath Word activities have no mail merge, so this uses Word itself (Word must be installed)." DisplayName="Merge batch rows into one Word document" MethodName="MergeLetters" TargetType="l:PendingSanctionDelivery" sap2010:WorkflowViewState.IdRef="InvokeMethod_3">
                                 <InArgument x:TypeArguments="x:String">[templatePath]</InArgument>
-                                <InArgument x:TypeArguments="x:String">[in_WorkbookPath]</InArgument>
+                                <InArgument x:TypeArguments="x:String">[lettersWorkbookPath]</InArgument>
                                 <InArgument x:TypeArguments="x:Int32">[batchIndex * LOK2239.PendingSanctionDelivery.ImsBatchSize + 1]</InArgument>
                                 <InArgument x:TypeArguments="x:Int32">[batchIndex * LOK2239.PendingSanctionDelivery.ImsBatchSize + batch.Length]</InArgument>
                                 <InArgument x:TypeArguments="x:String">[mergedPath]</InArgument>
@@ -155,6 +232,7 @@
                                             <ui:InvokeWorkflowFile DisplayName="Set the saved student to the sent state" WorkflowFileName="StudentProcessing\MarkPendingSanctionSent.xaml" UnSafe="False" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1">
                                               <ui:InvokeWorkflowFile.Arguments>
                                                 <InArgument x:TypeArguments="sd:DataRow" x:Key="in_Row">[sentRow]</InArgument>
+                                                <InArgument x:TypeArguments="x:Boolean" x:Key="in_WasExcluded">[False]</InArgument>
                                                 <InArgument x:TypeArguments="x:String" x:Key="in_PendingState">[in_PendingState]</InArgument>
                                                 <InArgument x:TypeArguments="x:String" x:Key="in_PersistenceFolder">[in_PersistenceFolder]</InArgument>
                                               </ui:InvokeWorkflowFile.Arguments>
@@ -203,6 +281,9 @@
                     </ActivityAction>
                   </ui:ForEach.Body>
                 </ui:ForEach>
+                </Sequence>
+                  </If.Else>
+                </If>
               </Sequence>
             </If.Else>
           </If>

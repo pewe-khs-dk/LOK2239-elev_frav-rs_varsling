@@ -37,6 +37,42 @@ namespace LOK2239
             _ => null,
         };
 
+        // Students listed here (column 'Elev navn') get no letter; everything else about them is processed as normal.
+        public const string ExclusionListFileName = "Fremmøde - elever der udelades.xlsx";
+        public const string ExclusionNameColumn = "Elev navn";
+
+        public static string ExclusionListPath() => Path.Combine(Config.Values.LetterFolder, ExclusionListFileName);
+
+        public static List<string> ExcludedNames(DataTable exclusionList)
+        {
+            if (!exclusionList.Columns.Contains(ExclusionNameColumn))
+                throw new InvalidOperationException($"{ExclusionListFileName} has no column '{ExclusionNameColumn}'.");
+            return exclusionList.Rows.Cast<DataRow>().Select(row => NormalizeName(Convert.ToString(row[ExclusionNameColumn])))
+                .Where(name => name.Length > 0).Distinct().ToList();
+        }
+
+        // Column A of a pending workbook is the student name (Navn).
+        public static bool IsExcluded(List<string> excludedNames, DataRow pendingRow) =>
+            excludedNames.Contains(NormalizeName(Convert.ToString(pendingRow[0])));
+
+        public static DataRow[] ExcludedRows(DataTable pendingRows, List<string> excludedNames) =>
+            pendingRows.Rows.Cast<DataRow>().Where(row => IsExcluded(excludedNames, row)).ToArray();
+
+        public static DataTable LetterRows(DataTable pendingRows, List<string> excludedNames)
+        {
+            DataTable letters = pendingRows.Clone();
+            foreach (DataRow row in pendingRows.Rows)
+                if (!IsExcluded(excludedNames, row)) letters.ImportRow(row);
+            return letters;
+        }
+
+        public static string ExcludedMessage(DataRow pendingRow, string templatePath) =>
+            $"Elev {Convert.ToString(pendingRow[0])?.Trim()} er i udeladelseslisten og vil ikke modtage brev {Path.GetFileNameWithoutExtension(templatePath)}";
+
+        // Case-insensitive, ignores extra spaces.
+        private static string NormalizeName(string name) =>
+            string.Join(" ", (name ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries)).ToUpperInvariant();
+
         // ...\_yyyy_MM_dd\PendingSanctions\x.xlsx -> ...\_yyyy_MM_dd\MergedLetters
         public static string MergedLettersFolder(string workbookPath) =>
             Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(workbookPath)), "MergedLetters");

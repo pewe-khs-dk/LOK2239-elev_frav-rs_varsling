@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="StudentProcessing_SendPendingSanctions" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:l="clr-namespace:LOK2239;assembly=LOK2239 elev_fraværs_varsling.Core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="StudentProcessing_SendPendingSanctions" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:l="clr-namespace:LOK2239;assembly=LOK2239 elev_fraværs_varsling.Core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="in_WorkbookPaths" Type="InArgument(scg:Dictionary(x:String, x:String))" />
     <x:Property Name="in_PersistenceFolder" Type="InArgument(x:String)" />
@@ -9,9 +9,11 @@
       <x:String>Microsoft.VisualBasic</x:String>
       <x:String>System</x:String>
       <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
       <x:String>System.Linq</x:String>
       <x:String>UiPath.Core</x:String>
       <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -20,53 +22,103 @@
       <AssemblyReference>System.Runtime</AssemblyReference>
       <AssemblyReference>System.Activities</AssemblyReference>
       <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
       <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
       <AssemblyReference>System.ObjectModel</AssemblyReference>
       <AssemblyReference>System.Linq</AssemblyReference>
       <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
       <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
       <AssemblyReference>LOK2239 elev_fraværs_varsling.Core</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Skeleton: Word merge and IMS sending are only logged. Saved states change from *Pending to *Sent only when DryRun is false." DisplayName="Merge and send every pending sanction workbook" sap2010:WorkflowViewState.IdRef="Sequence_1">
-    <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, x:String)" CurrentIndex="{x:Null}" DisplayName="Process each pending state workbook" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[in_WorkbookPaths]">
-      <ui:ForEach.Body>
-        <ActivityAction x:TypeArguments="scg:KeyValuePair(x:String, x:String)">
-          <ActivityAction.Argument>
-            <DelegateInArgument x:TypeArguments="scg:KeyValuePair(x:String, x:String)" Name="stateWorkbook" />
-          </ActivityAction.Argument>
-          <Sequence DisplayName="Process one state independently" sap2010:WorkflowViewState.IdRef="Sequence_2">
-            <TryCatch DisplayName="Continue with other states if one workbook fails" sap2010:WorkflowViewState.IdRef="TryCatch_1">
-              <TryCatch.Try>
-                <Sequence DisplayName="Merge and send one state" sap2010:WorkflowViewState.IdRef="Sequence_3">
-                  <ui:InvokeWorkflowFile DisplayName="Merge and send the state workbook" WorkflowFileName="StudentProcessing\SendPendingSanctionWorkbook.xaml" UnSafe="False" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1">
-                    <ui:InvokeWorkflowFile.Arguments>
-                      <InArgument x:TypeArguments="x:String" x:Key="in_PendingState">[stateWorkbook.Key]</InArgument>
-                      <InArgument x:TypeArguments="x:String" x:Key="in_WorkbookPath">[stateWorkbook.Value]</InArgument>
-                      <InArgument x:TypeArguments="x:String" x:Key="in_PersistenceFolder">[in_PersistenceFolder]</InArgument>
-                    </ui:InvokeWorkflowFile.Arguments>
-                  </ui:InvokeWorkflowFile>
+  <Sequence sap2010:Annotation.AnnotationText="Skeleton: printing to IMS is only logged. Saved states change from *Pending to *Sent only when DryRun is false." DisplayName="Merge and print every pending sanction workbook" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <TryCatch DisplayName="Send no letters if the exclusion list cannot be read" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+      <TryCatch.Try>
+        <Sequence DisplayName="Read exclusion list and process the workbooks" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="sd:DataTable" Name="dt_ExclusionList" />
+            <Variable x:TypeArguments="scg:List(x:String)" Name="excludedNames" />
+          </Sequence.Variables>
+          <ui:ExcelApplicationScope SensitivityLabel="{x:Null}" AutoSave="False" CreateNewFile="False" DisplayName="Read the list of students who get no letters" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_1" InstanceCachePeriod="3000" SensitivityOperation="None" Visible="False" WorkbookPath="[LOK2239.PendingSanctionDelivery.ExclusionListPath()]">
+            <ui:ExcelApplicationScope.Body>
+              <ActivityAction x:TypeArguments="ui:WorkbookApplication">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Read excluded students" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                  <ui:ExcelReadRange AddHeaders="True" DataTable="[dt_ExclusionList]" DisplayName="Read excluded student names" sap2010:WorkflowViewState.IdRef="ExcelReadRange_1" Range="[String.Empty]" SheetName="Ark1" />
                 </Sequence>
-              </TryCatch.Try>
-              <TryCatch.Catches>
-                <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
-                  <ActivityAction x:TypeArguments="s:Exception">
-                    <ActivityAction.Argument>
-                      <DelegateInArgument x:TypeArguments="s:Exception" Name="stateException" />
-                    </ActivityAction.Argument>
-                    <Sequence DisplayName="Report failed state workbook" sap2010:WorkflowViewState.IdRef="Sequence_4">
-                      <ui:LogMessage DisplayName="Log failed state workbook" Level="Error" Message="[&quot;Sending pending sanctions failed for &quot; &amp; stateWorkbook.Key &amp; &quot;: &quot; &amp; stateException.ToString()]" sap2010:WorkflowViewState.IdRef="LogMessage_1" />
-                      <InvokeMethod DisplayName="Add failed state workbook to Errors" MethodName="Add" TargetType="l:Errors" sap2010:WorkflowViewState.IdRef="InvokeMethod_1">
-                        <InArgument x:TypeArguments="x:String">["Sending pending sanctions failed for " &amp; stateWorkbook.Key &amp; ": " &amp; stateException.Message]</InArgument>
-                      </InvokeMethod>
-                    </Sequence>
-                  </ActivityAction>
-                </Catch>
-              </TryCatch.Catches>
-            </TryCatch>
-          </Sequence>
-        </ActivityAction>
-      </ui:ForEach.Body>
-    </ui:ForEach>
+              </ActivityAction>
+            </ui:ExcelApplicationScope.Body>
+          </ui:ExcelApplicationScope>
+          <Assign DisplayName="Collect excluded student names" sap2010:WorkflowViewState.IdRef="Assign_1">
+            <Assign.To>
+              <OutArgument x:TypeArguments="scg:List(x:String)">[excludedNames]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="scg:List(x:String)">[LOK2239.PendingSanctionDelivery.ExcludedNames(dt_ExclusionList)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:LogMessage DisplayName="Log excluded student count" Level="Info" Message="[excludedNames.Count.ToString() &amp; &quot; student(s) in the exclusion list will get no letters.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_2" />
+          <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, x:String)" CurrentIndex="{x:Null}" DisplayName="Process each pending state workbook" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[in_WorkbookPaths]">
+            <ui:ForEach.Body>
+              <ActivityAction x:TypeArguments="scg:KeyValuePair(x:String, x:String)">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="scg:KeyValuePair(x:String, x:String)" Name="stateWorkbook" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Process one state independently" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                  <TryCatch DisplayName="Continue with other states if one workbook fails" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+                    <TryCatch.Try>
+                      <Sequence DisplayName="Merge and print one state" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                        <ui:InvokeWorkflowFile DisplayName="Merge and print the state workbook" WorkflowFileName="StudentProcessing\SendPendingSanctionWorkbook.xaml" UnSafe="False" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1">
+                          <ui:InvokeWorkflowFile.Arguments>
+                            <InArgument x:TypeArguments="x:String" x:Key="in_PendingState">[stateWorkbook.Key]</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="in_WorkbookPath">[stateWorkbook.Value]</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="in_PersistenceFolder">[in_PersistenceFolder]</InArgument>
+                            <InArgument x:TypeArguments="scg:List(x:String)" x:Key="in_ExcludedNames">[excludedNames]</InArgument>
+                          </ui:InvokeWorkflowFile.Arguments>
+                        </ui:InvokeWorkflowFile>
+                      </Sequence>
+                    </TryCatch.Try>
+                    <TryCatch.Catches>
+                      <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                        <ActivityAction x:TypeArguments="s:Exception">
+                          <ActivityAction.Argument>
+                            <DelegateInArgument x:TypeArguments="s:Exception" Name="stateException" />
+                          </ActivityAction.Argument>
+                          <Sequence DisplayName="Report failed state workbook" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                            <ui:LogMessage DisplayName="Log failed state workbook" Level="Error" Message="[&quot;Sending pending sanctions failed for &quot; &amp; stateWorkbook.Key &amp; &quot;: &quot; &amp; stateException.ToString()]" sap2010:WorkflowViewState.IdRef="LogMessage_1" />
+                            <InvokeMethod DisplayName="Add failed state workbook to Errors" MethodName="Add" TargetType="l:Errors" sap2010:WorkflowViewState.IdRef="InvokeMethod_1">
+                              <InArgument x:TypeArguments="x:String">["Sending pending sanctions failed for " &amp; stateWorkbook.Key &amp; ": " &amp; stateException.Message]</InArgument>
+                            </InvokeMethod>
+                          </Sequence>
+                        </ActivityAction>
+                      </Catch>
+                    </TryCatch.Catches>
+                  </TryCatch>
+                </Sequence>
+              </ActivityAction>
+            </ui:ForEach.Body>
+          </ui:ForEach>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exclusionException" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Report unreadable exclusion list" sap2010:WorkflowViewState.IdRef="Sequence_7">
+              <ui:LogMessage DisplayName="Log unreadable exclusion list" Level="Error" Message="[&quot;No letters sent: the exclusion list could not be read. All students stay pending. &quot; &amp; exclusionException.ToString()]" sap2010:WorkflowViewState.IdRef="LogMessage_3" />
+              <InvokeMethod DisplayName="Add unreadable exclusion list to Errors" MethodName="Add" TargetType="l:Errors" sap2010:WorkflowViewState.IdRef="InvokeMethod_2">
+                <InArgument x:TypeArguments="x:String">["No letters sent: the exclusion list could not be read. All students stay pending. " &amp; exclusionException.Message]</InArgument>
+              </InvokeMethod>
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
   </Sequence>
 </Activity>

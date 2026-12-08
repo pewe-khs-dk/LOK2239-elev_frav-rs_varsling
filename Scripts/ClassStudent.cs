@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace LOK2239
 {
@@ -22,5 +23,8 @@ namespace LOK2239
         public DateOnly? LastCheckDate { get; set; }
         public decimal LastCheckModuleCount { get; set; }
         public decimal LastCheckAbsencePercentage { get; set; }
+
+        // History of violations and letters, oldest first. Used later for the Danish summary to the studievejleder.
+        public List<StudentAction> Actions { get; set; } = new();
     }
 }

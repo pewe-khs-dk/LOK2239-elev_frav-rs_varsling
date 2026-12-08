@@ -3,6 +3,7 @@
     <x:Property Name="in_Row" Type="InArgument(sd:DataRow)" />
     <x:Property Name="in_PendingState" Type="InArgument(x:String)" />
     <x:Property Name="in_PersistenceFolder" Type="InArgument(x:String)" />
+    <x:Property Name="in_WasExcluded" Type="InArgument(x:Boolean)" />
   </x:Members>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -103,6 +104,10 @@
               <InArgument x:TypeArguments="l:StudentState">[sentState]</InArgument>
             </Assign.Value>
           </Assign>
+          <InvokeMethod DisplayName="Add sent or excluded letter to the student's action history" MethodName="RecordLetter" TargetType="l:StudentActions" sap2010:WorkflowViewState.IdRef="InvokeMethod_3">
+            <InArgument x:TypeArguments="l:ClassStudent">[student]</InArgument>
+            <InArgument x:TypeArguments="x:Boolean">[in_WasExcluded]</InArgument>
+          </InvokeMethod>
           <ui:InvokeWorkflowFile DisplayName="Write student JSON with the sent state" WorkflowFileName="StudentProcessing\WriteStudentJson.xaml" UnSafe="False" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1">
             <ui:InvokeWorkflowFile.Arguments>
               <InArgument x:TypeArguments="l:ClassStudent" x:Key="in_Student">[student]</InArgument>

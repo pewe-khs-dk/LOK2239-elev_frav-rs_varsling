@@ -90,6 +90,9 @@
         </scg:List>
       </ui:MultipleAssign.AssignOperations>
     </ui:MultipleAssign>
+    <InvokeMethod DisplayName="Add the violation to the student's action history" MethodName="RecordViolation" TargetType="l:StudentActions" sap2010:WorkflowViewState.IdRef="InvokeMethod_1">
+      <InArgument x:TypeArguments="l:ClassStudent">[in_Student]</InArgument>
+    </InvokeMethod>
     <ui:InvokeWorkflowFile DisplayName="Write student JSON with the updated sanction snapshot" WorkflowFileName="StudentProcessing\WriteStudentJson.xaml" UnSafe="False" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1">
       <ui:InvokeWorkflowFile.Arguments>
         <InArgument x:TypeArguments="l:ClassStudent" x:Key="in_Student">[in_Student]</InArgument>
