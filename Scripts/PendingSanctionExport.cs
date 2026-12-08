@@ -24,7 +24,10 @@ namespace LOK2239
                 table.Columns.Add("Moduler for året", typeof(decimal));
                 table.Columns.Add("Procent", typeof(decimal));
                 table.Columns.Add("Fravær flet", typeof(string));
-                table.Columns.Add("Periode start", typeof(DateTime));
+                // Dates are written as Danish text so Word mail merge shows them exactly like this.
+                table.Columns.Add("Periode start", typeof(string)); // "7. september 2026", empty for Letter 1
+                table.Columns.Add("Brevdato", typeof(string));       // "04-12-2026"
+                table.Columns.Add("Opgørelsesdato", typeof(string)); // "4. december 2026"
                 tables.Add(state, table);
             }
             return tables;
@@ -54,7 +57,8 @@ namespace LOK2239
             if (sourceRow == null)
                 throw new InvalidOperationException("Pending student has multiple matching CPR and class rows in the enriched extract.");
 
-            var values = new object[16];
+            var danish = CultureInfo.GetCultureInfo("da-DK");
+            var values = new object[18];
             for (int i = 0; i < 10; i++) values[i] = sourceRow[i];
             // H and I show the sanction period (not year-to-date) so they match K, L and N. For Letter 1 the period is the whole year.
             values[7] = PeriodMinutes(student.SanctionPeriodHeldModuleCount.Value, sourceRow.Table.Columns[7].DataType);
@@ -63,9 +67,10 @@ namespace LOK2239
             values[11] = student.SanctionPeriodAbsenceModuleCount.Value;
             values[12] = student.SanctionYearModuleCount.Value;
             values[13] = student.LastSanctionAbsencePercentage;
-            values[14] = student.LastSanctionAbsencePercentage.ToString("0.00", CultureInfo.GetCultureInfo("da-DK"));
-            values[15] = student.SanctionPeriodStartDate.HasValue
-                ? student.SanctionPeriodStartDate.Value.ToDateTime(TimeOnly.MinValue) : DBNull.Value;
+            values[14] = student.LastSanctionAbsencePercentage.ToString("0.00", danish);
+            values[15] = student.SanctionPeriodStartDate?.ToString("d. MMMM yyyy", danish) ?? "";
+            values[16] = DateTime.Today.ToString("dd-MM-yyyy", danish);
+            values[17] = DateTime.Today.ToString("d. MMMM yyyy", danish);
             return values;
         }
 

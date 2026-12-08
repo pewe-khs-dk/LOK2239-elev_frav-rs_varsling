@@ -7,7 +7,7 @@
     <Assign DisplayName="Set temporary workbook path" sap2010:WorkflowViewState.IdRef="Assign_1"><Assign.To><OutArgument x:TypeArguments="x:String">[temporaryPath]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[in_FilePath &amp; &quot;.tmp.xlsx&quot;]</InArgument></Assign.Value></Assign>
     <ui:CreateDirectory DisplayName="Ensure pending sanction export folder exists" Path="[System.IO.Path.GetDirectoryName(in_FilePath)]" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" />
     <ui:DeleteFileX DisplayName="Remove any incomplete temporary workbook from an earlier attempt" Path="[temporaryPath]" sap2010:WorkflowViewState.IdRef="DeleteFileX_1" />
-    <ui:WriteRange DisplayName="Write all sixteen columns as values with headers" WorkbookPath="[temporaryPath]" SheetName="Ark1" StartingCell="A1" AddHeaders="True" DataTable="[in_DataTable]" sap2010:WorkflowViewState.IdRef="WriteRange_1" />
+    <ui:WriteRange DisplayName="Write all columns as values with headers" WorkbookPath="[temporaryPath]" SheetName="Ark1" StartingCell="A1" AddHeaders="True" DataTable="[in_DataTable]" sap2010:WorkflowViewState.IdRef="WriteRange_1" />
     <ui:MoveFile DisplayName="Replace the state workbook with the completed export" Path="[temporaryPath]" Destination="[in_FilePath]" Overwrite="True" sap2010:WorkflowViewState.IdRef="MoveFile_1" />
     <ui:LogMessage DisplayName="Log pending state workbook saved" Level="Info" Message="[&quot;Saved pending sanction workbook with &quot; &amp; in_DataTable.Rows.Count.ToString() &amp; &quot; students: &quot; &amp; in_FilePath]" sap2010:WorkflowViewState.IdRef="LogMessage_1" />
   </Sequence>
