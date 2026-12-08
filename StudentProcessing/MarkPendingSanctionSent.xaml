@@ -108,6 +108,9 @@
             <InArgument x:TypeArguments="l:ClassStudent">[student]</InArgument>
             <InArgument x:TypeArguments="x:Boolean">[in_WasExcluded]</InArgument>
           </InvokeMethod>
+          <InvokeMethod DisplayName="Add the state change to the SME mail" MethodName="AddStateChange" TargetType="l:SmeReport" sap2010:WorkflowViewState.IdRef="InvokeMethod_4">
+            <InArgument x:TypeArguments="l:ClassStudent">[student]</InArgument>
+          </InvokeMethod>
           <ui:InvokeWorkflowFile DisplayName="Write student JSON with the sent state" WorkflowFileName="StudentProcessing\WriteStudentJson.xaml" UnSafe="False" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1">
             <ui:InvokeWorkflowFile.Arguments>
               <InArgument x:TypeArguments="l:ClassStudent" x:Key="in_Student">[student]</InArgument>
