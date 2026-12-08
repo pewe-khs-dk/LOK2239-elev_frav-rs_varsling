@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -58,12 +59,34 @@ namespace LOK2239
         public static DataRow[] ExcludedRows(DataTable pendingRows, List<string> excludedNames) =>
             pendingRows.Rows.Cast<DataRow>().Where(row => IsExcluded(excludedNames, row)).ToArray();
 
+        // Merge data for Word: students who get a letter, every value as text. Word mail merge reads raw cell values,
+        // so numbers are pre-formatted (max 2 decimals, fewer when exact) to avoid e.g. 6,2000000000000002.
         public static DataTable LetterRows(DataTable pendingRows, List<string> excludedNames)
         {
-            DataTable letters = pendingRows.Clone();
+            var letters = new DataTable(pendingRows.TableName);
+            foreach (DataColumn column in pendingRows.Columns) letters.Columns.Add(column.ColumnName, typeof(string));
             foreach (DataRow row in pendingRows.Rows)
-                if (!IsExcluded(excludedNames, row)) letters.ImportRow(row);
+                if (!IsExcluded(excludedNames, row)) letters.Rows.Add(row.ItemArray.Select(MergeText).ToArray());
             return letters;
+        }
+
+        private static object MergeText(object value)
+        {
+            var danish = CultureInfo.GetCultureInfo("da-DK");
+            switch (value)
+            {
+                case null or DBNull: return "";
+                case double or float or decimal or int or long or short:
+                    return Math.Round(Convert.ToDecimal(value, CultureInfo.InvariantCulture), 2, MidpointRounding.AwayFromZero).ToString("0.##", danish);
+                case string text:
+                    text = text.Trim();
+                    // A number read back as invariant text (e.g. "6.2000000000000002"). Plain digits are left alone (keeps leading zeros).
+                    if ((text.Contains('.') || text.Contains('E')) &&
+                        decimal.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out decimal number))
+                        return Math.Round(number, 2, MidpointRounding.AwayFromZero).ToString("0.##", danish);
+                    return text;
+                default: return Convert.ToString(value, danish);
+            }
         }
 
         public static string ExcludedMessage(DataRow pendingRow, string templatePath) =>
