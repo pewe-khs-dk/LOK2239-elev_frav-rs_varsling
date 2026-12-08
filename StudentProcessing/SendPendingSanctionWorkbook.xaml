@@ -125,6 +125,9 @@
                         <InvokeMethod DisplayName="Report excluded student to system owner" MethodName="Add" TargetType="l:StudentActionDebug" sap2010:WorkflowViewState.IdRef="InvokeMethod_4">
                           <InArgument x:TypeArguments="x:String">[LOK2239.PendingSanctionDelivery.ExcludedMessage(excludedRow, templatePath)]</InArgument>
                         </InvokeMethod>
+                        <InvokeMethod DisplayName="Add excluded student to the SME mail" MethodName="AddExcludedStudent" TargetType="l:SmeReport" sap2010:WorkflowViewState.IdRef="InvokeMethod_6">
+                          <InArgument x:TypeArguments="sd:DataRow">[excludedRow]</InArgument>
+                        </InvokeMethod>
                         <TryCatch DisplayName="Continue if the excluded student's state update fails" sap2010:WorkflowViewState.IdRef="TryCatch_3">
                           <TryCatch.Try>
                             <Sequence DisplayName="Update excluded student's saved state" sap2010:WorkflowViewState.IdRef="Sequence_15">

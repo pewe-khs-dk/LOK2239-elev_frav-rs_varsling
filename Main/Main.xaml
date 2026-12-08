@@ -343,7 +343,7 @@
                                           <av:Size x:Key="AnnotationSize">230,70</av:Size>
                                         </scg:Dictionary>
                                       </sap:WorkflowViewStateService.ViewState>
-                                      <Sequence sap2010:Annotation.AnnotationText="Send a debug email with the actions executed for each class/student." DisplayName="Send student action debug" sap:VirtualizedContainerService.HintSize="650,1491" sap2010:WorkflowViewState.IdRef="Sequence_23">
+                                      <Sequence sap2010:Annotation.AnnotationText="Send the run summary for the system owner (EmailAddressSME)." DisplayName="Send SME mail" sap:VirtualizedContainerService.HintSize="650,1491" sap2010:WorkflowViewState.IdRef="Sequence_23">
                                         <Sequence.Variables>
                                           <Variable x:TypeArguments="x:String" Name="EmailBody" />
                                           <Variable x:TypeArguments="x:String" Name="EmailSubject" />
@@ -354,45 +354,26 @@
                                             <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
                                           </scg:Dictionary>
                                         </sap:WorkflowViewStateService.ViewState>
-                                        <If Condition="[LOK2239.StudentActionDebug.List.Count = 0]" sap:VirtualizedContainerService.HintSize="616,479" sap2010:WorkflowViewState.IdRef="If_1">
-                                          <If.Then>
-                                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,283" sap2010:WorkflowViewState.IdRef="Sequence_24">
-                                              <sap:WorkflowViewStateService.ViewState>
-                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                </scg:Dictionary>
-                                              </sap:WorkflowViewStateService.ViewState>
-                                              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_8" Message="[&quot;No StudentActionDebug messages, skipping debug mail&quot;]" />
-                                              <ui:Return sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="Return_1" />
-                                            </Sequence>
-                                          </If.Then>
-                                          <If.Else>
-                                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_25">
-                                              <sap:WorkflowViewStateService.ViewState>
-                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                                </scg:Dictionary>
-                                              </sap:WorkflowViewStateService.ViewState>
-                                            </Sequence>
-                                          </If.Else>
-                                        </If>
-                                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Warn" Message="[LOK2239.StudentActionDebug.List.Count &amp; &quot; class/student debug messages logged, sending debug mail&quot;]" />
-                                        <Assign sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+                                        <ui:LogMessage DisplayName="Log sending SME mail" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;Sending SME mail to &quot; &amp; LOK2239.Config.Values.EmailAddressSME]" />
+                                        <Assign DisplayName="Set SME mail subject" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_1">
                                           <Assign.To>
                                             <OutArgument x:TypeArguments="x:String">[EmailSubject]</OutArgument>
                                           </Assign.To>
                                           <Assign.Value>
-                                            <InArgument x:TypeArguments="x:String">["LOK2239 elev_fraværs_varsling, " &amp; LOK2239.StudentActionDebug.List.Count &amp; " class/student debug messages"]</InArgument>
+                                            <InArgument x:TypeArguments="x:String">["LOK2239 elev_fraværs_varsling, kørsel " &amp; DateTime.Today.ToString("dd-MM-yyyy")]</InArgument>
                                           </Assign.Value>
                                         </Assign>
-                                        <ui:InvokeCode ContinueOnError="{x:Null}" Code="out_EmailBody =&#xA;&#x9;&quot;The following actions for class/student were executed:&lt;br&gt;&lt;br&gt;&quot; &amp;&#xA;&#x9;String.Join(&quot;&lt;br&gt;&quot;, LOK2239.StudentActionDebug.List)&#xA;&#x9;" DisplayName="Building mail body" sap:VirtualizedContainerService.HintSize="616,403" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
-                                          <ui:InvokeCode.Arguments>
-                                            <OutArgument x:TypeArguments="x:String" x:Key="out_EmailBody">[EmailBody]</OutArgument>
-                                          </ui:InvokeCode.Arguments>
-                                        </ui:InvokeCode>
-                                        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SendEmail - Invoke Workflow File (Shared\SendEmail.xaml)" sap:VirtualizedContainerService.HintSize="616,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_10" UnSafe="False" WorkflowFileName="Shared\SendEmail.xaml">
+                                        <Assign DisplayName="Build SME mail body (HTML)" sap2010:WorkflowViewState.IdRef="Assign_2">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[EmailBody]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">[LOK2239.SmeReport.BuildHtml()]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Send SME mail" sap:VirtualizedContainerService.HintSize="616,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_10" UnSafe="False" WorkflowFileName="Shared\SendEmail.xaml">
                                           <ui:InvokeWorkflowFile.Arguments>
-                                            <InArgument x:TypeArguments="x:String" x:Key="in_Recipient">[LOK2239.Config.Values.EmailAddressForStudentActionsDebug]</InArgument>
+                                            <InArgument x:TypeArguments="x:String" x:Key="in_Recipient">[LOK2239.Config.Values.EmailAddressSME]</InArgument>
                                             <InArgument x:TypeArguments="x:String" x:Key="in_Body">[EmailBody]</InArgument>
                                             <InArgument x:TypeArguments="x:String" x:Key="in_Subject">[EmailSubject]</InArgument>
                                           </ui:InvokeWorkflowFile.Arguments>

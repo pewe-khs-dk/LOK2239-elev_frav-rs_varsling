@@ -13,6 +13,9 @@ namespace LOK2239
         public const string FileName = "Fremmøde - hold der udelades.xlsx";
         private static readonly HashSet<string> excluded = new(StringComparer.OrdinalIgnoreCase);
 
+        // Classes excluded today with their period, in list order. Used for the SME mail.
+        public static List<(string ClassName, DateTime First, DateTime Last)> ExcludedPeriods { get; } = new();
+
         public static string FilePath() => Path.Combine(Config.Values.LetterFolder, FileName);
 
         // Returns one Danish SME message per class excluded today.
@@ -22,6 +25,7 @@ namespace LOK2239
                 if (!list.Columns.Contains(column)) throw new InvalidOperationException($"{FileName} has no column '{column}'.");
 
             excluded.Clear();
+            ExcludedPeriods.Clear();
             var messages = new List<string>();
             foreach (DataRow row in list.Rows)
             {
@@ -29,8 +33,9 @@ namespace LOK2239
                 if (className.Length == 0) continue;
                 DateTime first = ReadDate(row["Første dato"], className), last = ReadDate(row["Sidste dato"], className);
                 if (today.Date < first || today.Date > last) continue;
-                if (excluded.Add(className))
-                    messages.Add($"Holdet {className} medtages ikke, da det er udelukket i perioden {first:dd-MM-yyyy} til {last:dd-MM-yyyy}.");
+                if (!excluded.Add(className)) continue;
+                ExcludedPeriods.Add((className, first, last));
+                messages.Add($"Holdet {className} medtages ikke, da det er udelukket i perioden {first:dd-MM-yyyy} til {last:dd-MM-yyyy}.");
             }
             return messages;
         }
