@@ -103,6 +103,15 @@
         </Sequence>
       </If.Then>
     </If>
+    <ui:InvokeWorkflowFile DisplayName="Read classes excluded from processing today" WorkflowFileName="StudentProcessing\ReadClassExclusions.xaml" UnSafe="False" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" />
+    <Assign DisplayName="Leave out rows of excluded classes" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataTable">[dtStudents]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataTable">[LOK2239.ClassExclusions.WithoutExcludedClasses(dtStudents)]</InArgument>
+      </Assign.Value>
+    </Assign>
     <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="Process each remaining student and module" sap:VirtualizedContainerService.HintSize="684,666" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[dtStudents.Select()]">
       <ui:ForEach.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">

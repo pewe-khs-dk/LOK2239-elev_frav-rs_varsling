@@ -92,7 +92,7 @@
                       <InArgument x:TypeArguments="l:ClassStudent">[LOK2239.StudentPersistence.FromJson(studentJson)]</InArgument>
                     </Assign.Value>
                   </Assign>
-                  <If Condition="[out_Tables.ContainsKey(student.State.ToString())]" DisplayName="Student has one of the four pending sanction states?" sap2010:WorkflowViewState.IdRef="If_1">
+                  <If Condition="[out_Tables.ContainsKey(student.State.ToString()) AndAlso Not LOK2239.ClassExclusions.IsExcluded(student.ClassName)]" DisplayName="Student has a pending sanction state in a class that is not excluded?" sap2010:WorkflowViewState.IdRef="If_1">
                     <If.Then>
                       <Sequence DisplayName="Add a row with original columns and the saved sanction period" sap2010:WorkflowViewState.IdRef="Sequence_4">
                         <Assign DisplayName="Select the table for the pending state" sap2010:WorkflowViewState.IdRef="Assign_2">
