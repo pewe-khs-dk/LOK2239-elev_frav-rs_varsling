@@ -43,8 +43,28 @@ namespace LOK2239
             if (sentLetters.Count == 0) html.Append("<p style=\"margin:0\"><i>(ingen)</i></p>");
             else SentLettersTable(html);
 
+            Heading(html, "Ikke afsendte breve");
+            Bullets(html, notSent.GroupBy(entry => (entry.PendingState, entry.Reason)).Select(group =>
+                $"<b>{Encode(PendingLetterName(group.Key.PendingState))}</b>: {group.Count()} elev(er) ({Encode(group.Key.Reason)}): " +
+                string.Join(", ", group.Select(entry => Encode(entry.Student)))).ToList());
+
             return html.Append("</div>").ToString();
         }
+
+        // Letters that stay pending after this run (IMS print failed, no letter template, ...). They are retried next run.
+        private static readonly List<(string PendingState, string Reason, string Student)> notSent = new();
+
+        // Columns A (name) and G (class) of a pending workbook row.
+        public static void AddNotSent(string pendingState, DataRow[] rows, string reason)
+        {
+            foreach (DataRow row in rows)
+                notSent.Add((pendingState, reason, $"{Convert.ToString(row[0])?.Trim()} ({Convert.ToString(row[6])?.Trim()})"));
+        }
+
+        private static string PendingLetterName(string pendingState) =>
+            Enum.TryParse(pendingState, out StudentState state)
+                ? StudentActionText.LetterName(PendingSanctionDelivery.SentState(state)) ?? pendingState
+                : pendingState;
 
         private static void SentLettersTable(StringBuilder html)
         {

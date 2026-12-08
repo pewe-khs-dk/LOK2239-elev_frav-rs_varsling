@@ -189,9 +189,9 @@
               <OutArgument x:TypeArguments="x:String">[in_Body]</OutArgument>
             </Assign.To>
             <Assign.Value>
-              <InArgument x:TypeArguments="x:String" xml:space="preserve">["&lt;b&gt;Dette er en test kørsel, ingen ændringer er udført og ingen emails er sendt.&lt;/b&gt;&lt;br&gt;" &amp;
+              <InArgument x:TypeArguments="x:String" xml:space="preserve">["&lt;b style='color:red;'&gt;Dette er en test kørsel, ingen ændringer er udført og ingen emails er afsendt.&lt;/b&gt;&lt;br&gt;" &amp;
 "Alle testkørsel emails sendes til " &amp; LOK2239.Config.Values.EmailAddressOnDryRun &amp;
-"----------------------------&lt;br&gt;&lt;br&gt;" &amp;
+"&lt;br&gt;----------------------------------------------------------------------------&lt;br&gt;&lt;br&gt;" &amp;
 in_Body]</InArgument>
             </Assign.Value>
           </Assign>

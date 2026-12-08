@@ -77,26 +77,31 @@
         </scg:List>
       </ui:MultipleAssign.AssignOperations>
     </ui:MultipleAssign>
+    <ui:ExcelApplicationScope SensitivityLabel="{x:Null}" AutoSave="False" CreateNewFile="False" DisplayName="Read the pending sanction workbook" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_1" InstanceCachePeriod="3000" SensitivityOperation="None" Visible="False" WorkbookPath="[in_WorkbookPath]">
+      <ui:ExcelApplicationScope.Body>
+        <ActivityAction x:TypeArguments="ui:WorkbookApplication">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Read pending students" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <ui:ExcelReadRange AddHeaders="True" DataTable="[dt_Students]" DisplayName="Read pending student rows" sap2010:WorkflowViewState.IdRef="ExcelReadRange_1" Range="[String.Empty]" SheetName="Ark1" />
+          </Sequence>
+        </ActivityAction>
+      </ui:ExcelApplicationScope.Body>
+    </ui:ExcelApplicationScope>
     <If Condition="[String.IsNullOrEmpty(templatePath)]" DisplayName="Pending state has no letter template?" sap2010:WorkflowViewState.IdRef="If_2">
       <If.Then>
         <Sequence DisplayName="Leave students without a letter pending" sap2010:WorkflowViewState.IdRef="Sequence_12">
           <ui:LogMessage DisplayName="Log missing letter template" Level="Warn" Message="[in_PendingState &amp; &quot;: no letter template, nothing merged or printed. Students stay pending.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_7" />
+          <InvokeMethod DisplayName="Report students without a letter template in the SME mail" MethodName="AddNotSent" TargetType="l:SmeReport" sap2010:WorkflowViewState.IdRef="InvokeMethod_7">
+            <InArgument x:TypeArguments="x:String">[in_PendingState]</InArgument>
+            <InArgument x:TypeArguments="sd:DataRow[]">[dt_Students.Select()]</InArgument>
+            <InArgument x:TypeArguments="x:String">["ingen brevskabelon"]</InArgument>
+          </InvokeMethod>
         </Sequence>
       </If.Then>
       <If.Else>
         <Sequence DisplayName="Merge, print and mark the workbook's students" sap2010:WorkflowViewState.IdRef="Sequence_13">
-          <ui:ExcelApplicationScope SensitivityLabel="{x:Null}" AutoSave="False" CreateNewFile="False" DisplayName="Read the pending sanction workbook" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_1" InstanceCachePeriod="3000" SensitivityOperation="None" Visible="False" WorkbookPath="[in_WorkbookPath]">
-            <ui:ExcelApplicationScope.Body>
-              <ActivityAction x:TypeArguments="ui:WorkbookApplication">
-                <ActivityAction.Argument>
-                  <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
-                </ActivityAction.Argument>
-                <Sequence DisplayName="Read pending students" sap2010:WorkflowViewState.IdRef="Sequence_2">
-                  <ui:ExcelReadRange AddHeaders="True" DataTable="[dt_Students]" DisplayName="Read pending student rows" sap2010:WorkflowViewState.IdRef="ExcelReadRange_1" Range="[String.Empty]" SheetName="Ark1" />
-                </Sequence>
-              </ActivityAction>
-            </ui:ExcelApplicationScope.Body>
-          </ui:ExcelApplicationScope>
           <If Condition="[dt_Students.Rows.Count = 0]" DisplayName="Workbook has no pending students?" sap2010:WorkflowViewState.IdRef="If_1">
             <If.Then>
               <Sequence DisplayName="Nothing to merge or print" sap2010:WorkflowViewState.IdRef="Sequence_3">
@@ -161,10 +166,59 @@
                     </ActivityAction>
                   </ui:ForEach.Body>
                 </ui:ForEach>
-                <If Condition="[dt_Letters.Rows.Count = 0]" DisplayName="All students excluded from letters?" sap2010:WorkflowViewState.IdRef="If_3">
+                <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="Letters already printed on an earlier run (see PrintedLetters.log) are not printed again. The student is only marked as sent, e.g. after a crash between print and save." DisplayName="Mark students whose letter was already printed" sap2010:WorkflowViewState.IdRef="ForEach`1_5" Values="[LOK2239.PendingSanctionDelivery.PrintedRows(dt_Letters, in_PendingState)]">
+                  <ui:ForEach.Body>
+                    <ActivityAction x:TypeArguments="sd:DataRow">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="sd:DataRow" Name="printedRow" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Mark one already printed student" sap2010:WorkflowViewState.IdRef="Sequence_19">
+                        <ui:LogMessage DisplayName="Log already printed letter" Level="Warn" Message="[&quot;[&quot; &amp; Convert.ToString(printedRow(6)) &amp; &quot;] [&quot; &amp; Convert.ToString(printedRow(0)) &amp; &quot;] &quot; &amp; in_PendingState &amp; &quot; letter was already printed on an earlier run; marking as sent without printing again.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_11" />
+                        <TryCatch DisplayName="Continue if the already printed student's state update fails" sap2010:WorkflowViewState.IdRef="TryCatch_4">
+                          <TryCatch.Try>
+                            <Sequence DisplayName="Update already printed student's saved state" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                              <ui:InvokeWorkflowFile DisplayName="Set the already printed student to the sent state" WorkflowFileName="StudentProcessing\MarkPendingSanctionSent.xaml" UnSafe="False" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4">
+                                <ui:InvokeWorkflowFile.Arguments>
+                                  <InArgument x:TypeArguments="sd:DataRow" x:Key="in_Row">[printedRow]</InArgument>
+                                  <InArgument x:TypeArguments="x:Boolean" x:Key="in_WasExcluded">[False]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="in_PendingState">[in_PendingState]</InArgument>
+                                  <InArgument x:TypeArguments="x:String" x:Key="in_PersistenceFolder">[in_PersistenceFolder]</InArgument>
+                                </ui:InvokeWorkflowFile.Arguments>
+                              </ui:InvokeWorkflowFile>
+                            </Sequence>
+                          </TryCatch.Try>
+                          <TryCatch.Catches>
+                            <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_4">
+                              <ActivityAction x:TypeArguments="s:Exception">
+                                <ActivityAction.Argument>
+                                  <DelegateInArgument x:TypeArguments="s:Exception" Name="printedException" />
+                                </ActivityAction.Argument>
+                                <Sequence DisplayName="Report failed already printed state update" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                                  <ui:LogMessage DisplayName="Log failed already printed state update" Level="Error" Message="[&quot;[&quot; &amp; Convert.ToString(printedRow(6)) &amp; &quot;] [&quot; &amp; Convert.ToString(printedRow(0)) &amp; &quot;] Could not set sent state after &quot; &amp; in_PendingState &amp; &quot;: &quot; &amp; printedException.ToString()]" sap2010:WorkflowViewState.IdRef="LogMessage_12" />
+                                  <InvokeMethod DisplayName="Add failed already printed state update to Errors" MethodName="Add" TargetType="l:Errors" sap2010:WorkflowViewState.IdRef="InvokeMethod_8">
+                                    <InArgument x:TypeArguments="x:String">["[" &amp; Convert.ToString(printedRow(6)) &amp; "] [" &amp; Convert.ToString(printedRow(0)) &amp; "] Could not set sent state after " &amp; in_PendingState &amp; ": " &amp; printedException.Message]</InArgument>
+                                  </InvokeMethod>
+                                </Sequence>
+                              </ActivityAction>
+                            </Catch>
+                          </TryCatch.Catches>
+                        </TryCatch>
+                      </Sequence>
+                    </ActivityAction>
+                  </ui:ForEach.Body>
+                </ui:ForEach>
+                <Assign DisplayName="Keep only letters not printed before" sap2010:WorkflowViewState.IdRef="Assign_5">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="sd:DataTable">[dt_Letters]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="sd:DataTable">[LOK2239.PendingSanctionDelivery.NotYetPrinted(dt_Letters, in_PendingState)]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <If Condition="[dt_Letters.Rows.Count = 0]" DisplayName="No letters left to print?" sap2010:WorkflowViewState.IdRef="If_3">
                   <If.Then>
                     <Sequence DisplayName="No letters to merge" sap2010:WorkflowViewState.IdRef="Sequence_17">
-                      <ui:LogMessage DisplayName="Log no letters after exclusion" Level="Info" Message="[in_PendingState &amp; &quot;: all students are in the exclusion list, nothing to merge or print.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_10" />
+                      <ui:LogMessage DisplayName="Log no letters left to print" Level="Info" Message="[in_PendingState &amp; &quot;: no letters left to print (excluded or already printed), nothing to merge.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_10" />
                     </Sequence>
                   </If.Then>
                   <If.Else>
@@ -222,6 +276,10 @@
                               </InvokeMethod>
                               <ui:LogMessage DisplayName="Log merged batch document" Level="Info" Message="[&quot;Merged &quot; &amp; batch.Length.ToString() &amp; &quot; &quot; &amp; in_PendingState &amp; &quot; letter(s) into &quot; &amp; mergedPath]" sap2010:WorkflowViewState.IdRef="LogMessage_3" />
                               <ui:LogMessage sap2010:Annotation.AnnotationText="TODO: Print the merged document to the IMS printer (max 100 letters per print). A failure here must throw so the batch is not marked as sent. Must NOT print when LOK2239.DryRunWorkspace.IsDryRun." DisplayName="TODO Print merged document to IMS" Level="Info" Message="[&quot;[NOT IMPLEMENTED] Would print &quot; &amp; mergedPath &amp; &quot; (&quot; &amp; batch.Length.ToString() &amp; &quot; letters, batch &quot; &amp; (batchIndex + 1).ToString() &amp; &quot;/&quot; &amp; imsBatches.Count.ToString() &amp; &quot;) to IMS.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_4" />
+                              <InvokeMethod sap2010:Annotation.AnnotationText="Saved right after a successful print, so a re-run never prints these letters again." DisplayName="Record the batch as printed" MethodName="RecordPrinted" TargetType="l:PendingSanctionDelivery" sap2010:WorkflowViewState.IdRef="InvokeMethod_9">
+                                <InArgument x:TypeArguments="sd:DataRow[]">[batch]</InArgument>
+                                <InArgument x:TypeArguments="x:String">[in_PendingState]</InArgument>
+                              </InvokeMethod>
                               <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="Mark each sent student" sap2010:WorkflowViewState.IdRef="ForEach`1_3" Values="[batch]">
                                 <ui:ForEach.Body>
                                   <ActivityAction x:TypeArguments="sd:DataRow">
@@ -274,6 +332,11 @@
                                   <ui:LogMessage DisplayName="Log failed IMS batch" Level="Error" Message="[in_PendingState &amp; &quot;: IMS batch &quot; &amp; (batchIndex + 1).ToString() &amp; &quot; failed, students keep their pending state: &quot; &amp; batchException.ToString()]" sap2010:WorkflowViewState.IdRef="LogMessage_6" />
                                   <InvokeMethod DisplayName="Add failed IMS batch to Errors" MethodName="Add" TargetType="l:Errors" sap2010:WorkflowViewState.IdRef="InvokeMethod_2">
                                     <InArgument x:TypeArguments="x:String">[in_PendingState &amp; ": IMS batch " &amp; (batchIndex + 1).ToString() &amp; " failed, students keep their pending state: " &amp; batchException.Message]</InArgument>
+                                  </InvokeMethod>
+                                  <InvokeMethod DisplayName="Report the batch's students as not sent in the SME mail" MethodName="AddNotSent" TargetType="l:SmeReport" sap2010:WorkflowViewState.IdRef="InvokeMethod_10">
+                                    <InArgument x:TypeArguments="x:String">[in_PendingState]</InArgument>
+                                    <InArgument x:TypeArguments="sd:DataRow[]">[batch]</InArgument>
+                                    <InArgument x:TypeArguments="x:String">["udskrivning til IMS fejlede"]</InArgument>
                                   </InvokeMethod>
                                 </Sequence>
                               </ActivityAction>

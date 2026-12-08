@@ -70,7 +70,8 @@ namespace LOK2239
             values[14] = student.LastSanctionAbsencePercentage.ToString("0.00", danish);
             values[15] = student.SanctionPeriodStartDate?.ToString("d. MMMM yyyy", danish) ?? "";
             values[16] = DateTime.Today.ToString("dd-MM-yyyy", danish);
-            values[17] = DateTime.Today.ToString("d. MMMM yyyy", danish);
+            // The date the numbers were counted (the sanction date), also when a letter is re-sent on a later run.
+            values[17] = (student.LastSanctionDate ?? DateOnly.FromDateTime(DateTime.Today)).ToString("d. MMMM yyyy", danish);
             return values;
         }
 

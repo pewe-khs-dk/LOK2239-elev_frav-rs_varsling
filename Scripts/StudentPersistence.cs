@@ -45,7 +45,7 @@ namespace LOK2239
                 : Convert.ToDecimal(value, CultureInfo.InvariantCulture);
         }
 
-        private static string Hash(string value)
+        public static string Hash(string value)
         {
             // A stable 128-bit SHA-256 prefix keeps paths short without using process-dependent GetHashCode.
             return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value))).Substring(0, 32).ToLowerInvariant();

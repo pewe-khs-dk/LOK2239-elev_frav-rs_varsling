@@ -71,10 +71,7 @@
               <InArgument x:TypeArguments="x:String">["[" &amp; in_Student.ClassName &amp; "] Student (" &amp; in_Student.StudentName &amp; ") still has state " &amp; in_Student.State.ToString() &amp; ". The sanction should have been handled on the previous run; it may have failed or been interrupted. Skipping student."]</InArgument>
             </Assign.Value>
           </Assign>
-          <ui:LogMessage DisplayName="Warn about previously pending sanction" sap:VirtualizedContainerService.HintSize="560,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Warn" Message="[pendingMessage]" />
-          <InvokeMethod DisplayName="Add pending sanction warning to Errors" sap:VirtualizedContainerService.HintSize="560,159" sap2010:WorkflowViewState.IdRef="InvokeMethod_1" MethodName="Add" TargetType="l:Errors">
-            <InArgument x:TypeArguments="x:String">[pendingMessage]</InArgument>
-          </InvokeMethod>
+          <ui:LogMessage sap2010:Annotation.AnnotationText="Not added to Errors: the pending letter is retried later in this run, and letters that still fail are listed under &quot;Ikke afsendte breve&quot; in the SME mail." DisplayName="Warn about previously pending sanction" sap:VirtualizedContainerService.HintSize="560,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Warn" Message="[pendingMessage]" />
         </Sequence>
       </If.Then>
       <If.Else>

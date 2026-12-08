@@ -38,6 +38,37 @@ namespace LOK2239
             _ => null,
         };
 
+        // Log of letters already printed to IMS this school year: "yyyy-MM-dd;<PendingState>;<hash(CPR|class)>".
+        // Lets a re-run mark students as sent without printing them again (e.g. after a crash between print and save).
+        public static string PrintedLogPath() => Path.Combine(Config.Values.PersistenceFolder, "PrintedLetters.log");
+
+        public static DataRow[] PrintedRows(DataTable letters, string pendingState)
+        {
+            HashSet<string> printed = PrintedKeys();
+            return letters.Rows.Cast<DataRow>().Where(row => printed.Contains(PrintedKey(row, pendingState))).ToArray();
+        }
+
+        public static DataTable NotYetPrinted(DataTable letters, string pendingState)
+        {
+            HashSet<string> printed = PrintedKeys();
+            DataTable remaining = letters.Clone();
+            foreach (DataRow row in letters.Rows)
+                if (!printed.Contains(PrintedKey(row, pendingState))) remaining.ImportRow(row);
+            return remaining;
+        }
+
+        public static void RecordPrinted(DataRow[] batch, string pendingState) =>
+            File.AppendAllLines(PrintedLogPath(), batch.Select(row => $"{DateTime.Today:yyyy-MM-dd};{PrintedKey(row, pendingState)}"));
+
+        private static HashSet<string> PrintedKeys() =>
+            File.Exists(PrintedLogPath())
+                ? File.ReadAllLines(PrintedLogPath()).Where(line => line.Contains(';')).Select(line => line.Substring(line.IndexOf(';') + 1)).ToHashSet()
+                : new HashSet<string>();
+
+        // Column B is the CPR and column G the class.
+        private static string PrintedKey(DataRow row, string pendingState) =>
+            pendingState + ";" + StudentPersistence.Hash(Convert.ToString(row[1])?.Trim() + "|" + Convert.ToString(row[6])?.Trim());
+
         // Students listed here (column 'Elev navn') get no letter; everything else about them is processed as normal.
         public const string ExclusionListFileName = "Fremmøde - elever der udelades.xlsx";
         public const string ExclusionNameColumn = "Elev navn";
