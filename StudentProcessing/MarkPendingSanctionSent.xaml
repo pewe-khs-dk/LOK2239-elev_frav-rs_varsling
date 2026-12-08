@@ -85,17 +85,7 @@
         </scg:List>
       </ui:MultipleAssign.AssignOperations>
     </ui:MultipleAssign>
-    <If Condition="[LOK2239.Config.Values.DryRun.GetValueOrDefault(True)]" DisplayName="DryRun enabled?" sap2010:WorkflowViewState.IdRef="If_2">
-      <If.Then>
-        <Sequence DisplayName="Leave the saved state unchanged in DryRun" sap2010:WorkflowViewState.IdRef="Sequence_3">
-          <ui:LogMessage DisplayName="Log state change skipped by DryRun" Level="Info" Message="[&quot;[DryRun, not saved] &quot; &amp; stateChangedMessage]" sap2010:WorkflowViewState.IdRef="LogMessage_1" />
-          <InvokeMethod DisplayName="Add skipped state change to student action debug" MethodName="Add" TargetType="l:StudentActionDebug" sap2010:WorkflowViewState.IdRef="InvokeMethod_1">
-            <InArgument x:TypeArguments="x:String">["[DryRun, not saved] " &amp; stateChangedMessage]</InArgument>
-          </InvokeMethod>
-        </Sequence>
-      </If.Then>
-      <If.Else>
-        <Sequence DisplayName="Save the sent state" sap2010:WorkflowViewState.IdRef="Sequence_4">
+        <Sequence sap2010:Annotation.AnnotationText="Always saved. In DryRun the run works on a copy of the data folder (see DryRunWorkspace), so real data is not changed." DisplayName="Save the sent state" sap2010:WorkflowViewState.IdRef="Sequence_4">
           <Assign DisplayName="Set the sent state" sap2010:WorkflowViewState.IdRef="Assign_3">
             <Assign.To>
               <OutArgument x:TypeArguments="l:StudentState">[student.State]</OutArgument>
@@ -122,7 +112,5 @@
             <InArgument x:TypeArguments="x:String">[stateChangedMessage]</InArgument>
           </InvokeMethod>
         </Sequence>
-      </If.Else>
-    </If>
   </Sequence>
 </Activity>

@@ -31,6 +31,9 @@ namespace LOK2239
         public static string BuildHtml()
         {
             var html = new StringBuilder("<div style=\"font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#222\">");
+            if (DryRunWorkspace.IsDryRun)
+                html.Append("<p style=\"margin:0\"><b>Dette er en testkørsel, ingen breve blev afsendt</b><br>")
+                    .Append("--------------------------------------------------------<br><br></p>");
 
             Heading(html, "Hold der udelades");
             Bullets(html, ClassExclusions.ExcludedPeriods

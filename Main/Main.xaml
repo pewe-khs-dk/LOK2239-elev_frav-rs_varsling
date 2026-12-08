@@ -115,6 +115,9 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
       <Sequence DisplayName="Read configuration" sap2010:WorkflowViewState.IdRef="Sequence_2">
+        <Sequence.Variables>
+          <Variable x:TypeArguments="x:String" Name="runFolder" />
+        </Sequence.Variables>
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -131,6 +134,15 @@
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
         </ui:InvokeWorkflowFile>
+        <Assign sap2010:Annotation.AnnotationText="DryRun: copy the school-year folder to &quot;&lt;folder&gt;_DryRun&quot; and run everything there, so real data is never changed." DisplayName="Use a copy of the data folder in DryRun" sap2010:WorkflowViewState.IdRef="Assign_3">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[runFolder]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[LOK2239.DryRunWorkspace.Prepare()]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <ui:LogMessage DisplayName="Log data folder for this run" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Info" Message="[If(LOK2239.DryRunWorkspace.IsDryRun, &quot;DryRun: working on a copy of the data in &quot;, &quot;Working on data in &quot;) &amp; runFolder]" />
       </Sequence>
       <FlowStep.Next>
         <FlowStep x:Name="__ReferenceID3" sap2010:WorkflowViewState.IdRef="FlowStep_5">
@@ -326,7 +338,7 @@
                                         <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_WorkbookPaths">[pendingWorkbookPaths]</OutArgument>
                                       </ui:InvokeWorkflowFile.Arguments>
                                     </ui:InvokeWorkflowFile>
-                                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Skeleton: Word merge and IMS sending (batches of 100) are only logged. *Pending becomes *Sent only when DryRun is false." DisplayName="Merge and send pending sanctions" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_12" UnSafe="False" WorkflowFileName="StudentProcessing\SendPendingSanctions.xaml">
+                                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Word merge per IMS batch (max 100). Printing to IMS is only logged so far. In DryRun everything runs on a copy of the data folder, and *Pending becomes *Sent there only." DisplayName="Merge and send pending sanctions" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_12" UnSafe="False" WorkflowFileName="StudentProcessing\SendPendingSanctions.xaml">
                                       <ui:InvokeWorkflowFile.Arguments>
                                         <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_WorkbookPaths">[pendingWorkbookPaths]</InArgument>
                                         <InArgument x:TypeArguments="x:String" x:Key="in_PersistenceFolder">[LOK2239.Config.Values.PersistenceFolder]</InArgument>
@@ -360,7 +372,7 @@
                                             <OutArgument x:TypeArguments="x:String">[EmailSubject]</OutArgument>
                                           </Assign.To>
                                           <Assign.Value>
-                                            <InArgument x:TypeArguments="x:String">["LOK2239 elev_fraværs_varsling, kørsel " &amp; DateTime.Today.ToString("dd-MM-yyyy")]</InArgument>
+                                            <InArgument x:TypeArguments="x:String">["LOK2239 elev_fraværs_varsling, kørsel " &amp; DateTime.Today.ToString("dd-MM-yyyy") &amp; If(LOK2239.DryRunWorkspace.IsDryRun, " (test)", "")]</InArgument>
                                           </Assign.Value>
                                         </Assign>
                                         <Assign DisplayName="Build SME mail body (HTML)" sap2010:WorkflowViewState.IdRef="Assign_2">
