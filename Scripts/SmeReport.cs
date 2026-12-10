@@ -33,8 +33,16 @@ namespace LOK2239
             var html = new StringBuilder("<div style=\"font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#222\">");
 
             Heading(html, "Hold der udelades");
-            Bullets(html, ClassExclusions.ExcludedPeriods
-                .Select(c => $"<b>{Encode(c.ClassName)}</b>, periode {c.First:dd-MM-yyyy} til {c.Last:dd-MM-yyyy}").ToList());
+            // All periods from the list; active ones (today inside the period) are marked and excluded from processing.
+            DateTime today = DateTime.Today;
+            Bullets(html, ClassExclusions.Periods
+                .OrderBy(c => c.ClassName, StringComparer.CurrentCultureIgnoreCase).ThenBy(c => c.First)
+                .Select(c => c.Active
+                    ? $"<b>{Encode(c.ClassName)}</b>, periode <b>{c.First:dd-MM-yyyy}</b> til <b>{c.Last:dd-MM-yyyy}</b> (slutter om {(c.Last - today).Days} dage)"
+                    : $"<span style=\"color:#888\">" +
+                      (c.First > today ? $"(bliver aktiv om {(c.First - today).Days} dage)" : $"(sluttede for {(today - c.Last).Days} dage siden)") +
+                      $" {Encode(c.ClassName)}, periode {c.First:dd-MM-yyyy} til {c.Last:dd-MM-yyyy}</span>")
+                .ToList());
 
             Heading(html, "Elever der udelades");
             Bullets(html, excludedStudents.Select(Encode).ToList());
