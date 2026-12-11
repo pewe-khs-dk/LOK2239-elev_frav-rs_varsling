@@ -8,11 +8,10 @@ namespace LOK2239
     /// </summary>
     public class Values
     {
-        public bool? DryRun = true;
         public string InstitutionId;
         public string EmailAddressSME;
         public string EmailAddressOnError;
-        public string EmailAddressOnDryRun;
+        public string EmailAddressOnPreview;
         public string EmailAddressForStudentActionsDebug;
         public string PersistenceFolder;
         public string LetterFolder;
@@ -46,11 +45,10 @@ namespace LOK2239
             string schoolYear = DateTime.UtcNow > midJuly ? $"{today.Year}-{today.Year + 1}" : $"{today.Year - 1}-{today.Year}";
             Values.PersistenceFolder = Path.Combine(Values.PersistenceFolder, schoolYear);
             
-            if (!Values.DryRun.HasValue) throw new System.Exception($"Missing value {nameof(Values.DryRun)} from config JSON");
             if (string.IsNullOrEmpty(Values.InstitutionId)) throw new System.Exception($"Missing value {nameof(Values.InstitutionId)} from config JSON");
             if (string.IsNullOrEmpty(Values.EmailAddressSME)) throw new System.Exception($"Missing value {nameof(Values.EmailAddressSME)} from config JSON");
             if (string.IsNullOrEmpty(Values.EmailAddressOnError)) throw new System.Exception($"Missing value {nameof(Values.EmailAddressOnError)} from config JSON");
-            if (string.IsNullOrEmpty(Values.EmailAddressOnDryRun)) throw new System.Exception($"Missing value {nameof(Values.EmailAddressOnDryRun)} from config JSON");
+            if (string.IsNullOrEmpty(Values.EmailAddressOnPreview)) throw new System.Exception($"Missing value {nameof(Values.EmailAddressOnPreview)} from config JSON");
             if (string.IsNullOrEmpty(Values.EmailAddressForStudentActionsDebug)) throw new System.Exception($"Missing value {nameof(Values.EmailAddressForStudentActionsDebug)} from config JSON");
             if (string.IsNullOrEmpty(Values.PersistenceFolder)) throw new System.Exception($"Missing value {nameof(Values.PersistenceFolder)} from config JSON");
             if (string.IsNullOrEmpty(Values.LetterFolder)) throw new System.Exception($"Missing value {nameof(Values.LetterFolder)} from config JSON");

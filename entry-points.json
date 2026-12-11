@@ -4,7 +4,18 @@
     {
       "filePath": "Main\\Main.xaml",
       "uniqueId": "c2bc35f1-91d8-42ef-b15f-a3049c44a9b5",
-      "type": "process"
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "in_ExecutionMode": {
+            "type": "string",
+            "x-default-expression": "\"Preview\"",
+            "default": "Preview"
+          }
+        },
+        "required": []
+      }
     }
   ]
 }

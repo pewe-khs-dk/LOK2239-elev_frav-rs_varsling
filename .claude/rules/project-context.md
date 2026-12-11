@@ -21,7 +21,7 @@ Finds students with too much absence (Lectio extract) and sends warning letters:
 
 ## Execution Flow (Main.xaml)
 
-1. Read config (`Config.cs`); `DryRunWorkspace.Prepare()` — in DryRun all work happens on a `<folder>_DryRun` copy.
+1. Read config (`Config.cs`); `ExecutionMode.Prepare(in_ExecutionMode)` — Main argument `in_ExecutionMode` is `Preview` (default: all work on a `<folder>_Preview` copy, mails to EmailAddressOnPreview, no letters) or `Full` (real data, real letters); anything else throws.
 2. Log in to Lectio, download the full extract, add calculated columns (`AddFullExtractPercentages.xaml`).
 3. `StudentProcessing/ProcessFullExtractStudents.xaml`: drop excluded classes (`ClassExclusions`, list
    "Fremmøde - hold der udelades.xlsx"), evaluate each student, save JSON with state + action history.
@@ -37,11 +37,11 @@ Finds students with too much absence (Lectio extract) and sends warning letters:
 - `Config.cs` — config asset model; local mode when `C:\RPA\2239` exists.
 - `ClassStudent.cs`, `StudentState.cs`, `StudentAction.cs`, `StudentActionText.cs`, `StudentPersistence.cs` — student model, history, Danish texts, JSON storage.
 - `PendingSanctionExport.cs`, `PendingSanctionDelivery.cs` — workbook columns, merge data, Word merge, printed log, exclusion list.
-- `ClassExclusions.cs`, `SmeReport.cs`, `SMEMessages.cs`, `Errors.cs`, `DryRunWorkspace.cs`.
+- `ClassExclusions.cs`, `SmeReport.cs`, `SMEMessages.cs`, `Errors.cs`, `ExecutionMode.cs`.
 
 ## Open Items
 
-- IMS printing not implemented (must throw on failure, must not print in DryRun).
+- IMS printing not implemented (must throw on failure, must not print in Preview).
 - Studievejleder mail not implemented (students stay StudievejlederMailPending).
 - Robot needs Word + ACE OLEDB; letter templates must have merge fields and no stored data source.
 

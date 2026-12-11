@@ -33,7 +33,7 @@
       <AssemblyReference>LOK2239 elev_fraværs_varsling.Core</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Printing to IMS is not implemented yet (only logged). In DryRun everything runs on a copy of the data folder." DisplayName="Merge and print every pending sanction workbook" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Printing to IMS is not implemented yet (only logged). In Preview everything runs on a copy of the data folder." DisplayName="Merge and print every pending sanction workbook" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <TryCatch DisplayName="Send no letters if the exclusion list cannot be read" sap2010:WorkflowViewState.IdRef="TryCatch_2">
       <TryCatch.Try>
         <Sequence DisplayName="Read exclusion list and process the workbooks" sap2010:WorkflowViewState.IdRef="Sequence_5">

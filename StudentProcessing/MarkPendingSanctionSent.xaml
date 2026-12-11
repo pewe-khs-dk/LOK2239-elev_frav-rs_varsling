@@ -85,7 +85,7 @@
         </scg:List>
       </ui:MultipleAssign.AssignOperations>
     </ui:MultipleAssign>
-        <Sequence sap2010:Annotation.AnnotationText="Always saved. In DryRun the run works on a copy of the data folder (see DryRunWorkspace), so real data is not changed." DisplayName="Save the sent state" sap2010:WorkflowViewState.IdRef="Sequence_4">
+        <Sequence sap2010:Annotation.AnnotationText="Always saved. In Preview the run works on a copy of the data folder (see ExecutionMode), so real data is not changed." DisplayName="Save the sent state" sap2010:WorkflowViewState.IdRef="Sequence_4">
           <Assign DisplayName="Set the sent state" sap2010:WorkflowViewState.IdRef="Assign_3">
             <Assign.To>
               <OutArgument x:TypeArguments="l:StudentState">[student.State]</OutArgument>

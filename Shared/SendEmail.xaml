@@ -175,7 +175,7 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <If Condition="[LOK2239.Config.Values.DryRun]" sap:VirtualizedContainerService.HintSize="452,772" sap2010:WorkflowViewState.IdRef="If_1">
+    <If Condition="[LOK2239.ExecutionMode.IsPreview]" sap:VirtualizedContainerService.HintSize="452,772" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Then>
         <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,576" sap2010:WorkflowViewState.IdRef="Sequence_2">
           <sap:WorkflowViewStateService.ViewState>
@@ -183,14 +183,14 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;Sending email with DryRun. Original recipient: &quot; &amp; in_Recipient]" />
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;Preview: sending email to EmailAddressOnPreview. Original recipient: &quot; &amp; in_Recipient]" />
           <Assign sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_3">
             <Assign.To>
               <OutArgument x:TypeArguments="x:String">[in_Body]</OutArgument>
             </Assign.To>
             <Assign.Value>
               <InArgument x:TypeArguments="x:String" xml:space="preserve">["&lt;b style='color:red;'&gt;Dette er en testkørsel, ingen ændringer er udført, og ingen e-mails er afsendt.&lt;/b&gt;&lt;br&gt;" &amp;
-"Alle testkørsel emails sendes til " &amp; LOK2239.Config.Values.EmailAddressOnDryRun &amp;
+"Alle testkørsel emails sendes til " &amp; LOK2239.Config.Values.EmailAddressOnPreview &amp;
 "&lt;br&gt;----------------------------------------------------------------------------&lt;br&gt;&lt;br&gt;" &amp;
 in_Body]</InArgument>
             </Assign.Value>
@@ -200,7 +200,7 @@ in_Body]</InArgument>
               <OutArgument x:TypeArguments="x:String">[in_Recipient]</OutArgument>
             </Assign.To>
             <Assign.Value>
-              <InArgument x:TypeArguments="x:String">[LOK2239.Config.Values.EmailAddressOnDryRun]</InArgument>
+              <InArgument x:TypeArguments="x:String">[LOK2239.Config.Values.EmailAddressOnPreview]</InArgument>
             </Assign.Value>
           </Assign>
         </Sequence>

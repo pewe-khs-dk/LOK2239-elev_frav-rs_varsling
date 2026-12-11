@@ -100,7 +100,7 @@ namespace LOK2239
         {
             string status = letter.Type == StudentActionType.LetterExcluded
                 ? "<span style=\"color:#b35900\"><b>Udeladt</b></span> (udeladelsesliste)"
-                : "<b>Afsendt</b>";
+                : isLatest ? "<span style=\"color:#2e7d32\"><b>Afsendt</b></span>" : "<b>Afsendt</b>";
             return $"<div style=\"color:{(isLatest ? "#222" : "#888")}\">{status} {StudentActionText.Date(letter)}<br>" +
                    $"Fravær: {Encode(StudentActionText.Percentage(letter))}<br>" +
                    $"Moduler: {Encode(StudentActionText.Modules(letter))}<br>" +
