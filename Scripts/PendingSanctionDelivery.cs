@@ -131,11 +131,18 @@ namespace LOK2239
         public static string MergedLettersFolder(string workbookPath) =>
             Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(workbookPath)), "MergedLetters");
 
+        // Danish reason for the SME mail when a batch fails. Any other failure is reported as an IMS print failure;
+        // the details are in the error mail and the log.
+        public static string NotSentReason(Exception failure, string templatePath) =>
+            failure is FileNotFoundException notFound && string.Equals(notFound.FileName, templatePath, StringComparison.OrdinalIgnoreCase)
+                ? $"Flettebrev blev ikke fundet: {Path.GetFileName(templatePath)}"
+                : "udskrivning til IMS fejlede";
+
         // Word mail merge of workbook rows firstRecord..lastRecord (1-based, sheet Ark1) into one document.
         public static void MergeLetters(string templatePath, string workbookPath, int firstRecord, int lastRecord, string outputPath)
         {
             // Templates must be plain Word documents with merge fields and no stored data source (a stored one makes Word show dialogs).
-            if (!File.Exists(templatePath)) throw new FileNotFoundException("Letter template not found.", templatePath);
+            if (!File.Exists(templatePath)) throw new FileNotFoundException($"Letter template not found: {Path.GetFileName(templatePath)} ({templatePath})", templatePath);
             dynamic word = null, template = null, merged = null;
             try
             {

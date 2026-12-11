@@ -336,7 +336,7 @@
                                   <InvokeMethod DisplayName="Report the batch's students as not sent in the SME mail" MethodName="AddNotSent" TargetType="l:SmeReport" sap2010:WorkflowViewState.IdRef="InvokeMethod_10">
                                     <InArgument x:TypeArguments="x:String">[in_PendingState]</InArgument>
                                     <InArgument x:TypeArguments="sd:DataRow[]">[batch]</InArgument>
-                                    <InArgument x:TypeArguments="x:String">["udskrivning til IMS fejlede"]</InArgument>
+                                    <InArgument x:TypeArguments="x:String">[LOK2239.PendingSanctionDelivery.NotSentReason(batchException, templatePath)]</InArgument>
                                   </InvokeMethod>
                                 </Sequence>
                               </ActivityAction>

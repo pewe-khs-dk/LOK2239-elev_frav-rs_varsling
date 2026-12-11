@@ -191,7 +191,7 @@
             <Assign.Value>
               <InArgument x:TypeArguments="x:String" xml:space="preserve">["&lt;b style='color:red;'&gt;Dette er en testkørsel, ingen ændringer er udført, og ingen breve er afsendt.&lt;/b&gt;&lt;br&gt;" &amp;
 "Er du ikke tilfreds med resultatet, kan du kontakte IT og bede dem om at afbryde den endelige kørsel (udføres om 7 dage).&lt;br&gt;" &amp;
-"Bemærk at resultatet af den endelige kørsel kan indeholde forskelle, da der er nogle dage imellem kørslerne.&lt;br&gt;"  &amp;
+"Bemærk at resultatet af den endelige kørsel kan indeholde forskelle, da der er nogle dage imellem kørslerne.&lt;br&gt;&lt;br&gt;"  &amp;
  "Denne e-mail er sendt til " &amp; LOK2239.Config.Values.EmailAddressOnPreview &amp;
 "&lt;br&gt;----------------------------------------------------------------------------&lt;br&gt;&lt;br&gt;" &amp;
 in_Body]</InArgument>
@@ -240,7 +240,7 @@ in_Body]</InArgument>
         </Sequence>
       </If.Else>
     </If>
-    <so:Send_mail__Outlook_B010_ MailBCC="{x:Null}" MailCC="{x:Null}" MailKonto="{x:Null}" SendTilMailAdresseSME="{x:Null}" Statuskode="{x:Null}" Statustekst="{x:Null}" VedhæftEnFil="{x:Null}" VedhæftListAfFiler="{x:Null}" DisplayName="Send mail (Outlook B010)" ErBodyHTML="True" FortsætVedFejl="True" sap:VirtualizedContainerService.HintSize="452,270" HovedprocesFilsti="[Directory.GetCurrentDirectory().ToString]" sap2010:WorkflowViewState.IdRef="Send_mail__Outlook_B010__1" MailBody="[in_Body]" MailEmne="[in_Subject]" MailTil="[in_Recipient]">
+    <so:Send_mail__Outlook_B010_ MailBCC="{x:Null}" MailCC="{x:Null}" MailKonto="{x:Null}" SendTilMailAdresseSME="{x:Null}" Statuskode="{x:Null}" Statustekst="{x:Null}" VedhæftEnFil="{x:Null}" VedhæftListAfFiler="{x:Null}" sap2010:Annotation.AnnotationText="FortsætVedFejl=False: a failed send throws, so the job ends as Faulted instead of Successful." DisplayName="Send mail (Outlook B010)" ErBodyHTML="True" FortsætVedFejl="False" sap:VirtualizedContainerService.HintSize="452,270" HovedprocesFilsti="[Directory.GetCurrentDirectory().ToString]" sap2010:WorkflowViewState.IdRef="Send_mail__Outlook_B010__1" MailBody="[in_Body]" MailEmne="[in_Subject]" MailTil="[in_Recipient]">
       <so:Send_mail__Outlook_B010_.SendPåVegneAf>
         <InArgument x:TypeArguments="x:String" />
       </so:Send_mail__Outlook_B010_.SendPåVegneAf>
