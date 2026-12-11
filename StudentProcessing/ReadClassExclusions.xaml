@@ -34,6 +34,14 @@
       <Variable x:TypeArguments="sd:DataTable" Name="dt_ClassExclusions" />
       <Variable x:TypeArguments="scg:List(x:String)" Name="exclusionMessages" />
     </Sequence.Variables>
+    <If Condition="[Not System.IO.File.Exists(LOK2239.ClassExclusions.FilePath())]" DisplayName="Class exclusion list missing?" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence DisplayName="No classes are excluded" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <ui:LogMessage DisplayName="Log missing class exclusion list" Level="Info" Message="[&quot;Class exclusion list not found, no classes are excluded: &quot; &amp; LOK2239.ClassExclusions.FilePath()]" sap2010:WorkflowViewState.IdRef="LogMessage_3" />
+          <ui:Return DisplayName="Stop reading class exclusions" sap2010:WorkflowViewState.IdRef="Return_1" />
+        </Sequence>
+      </If.Then>
+    </If>
     <ui:ExcelApplicationScope SensitivityLabel="{x:Null}" AutoSave="False" CreateNewFile="False" DisplayName="Read the class exclusion list" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_1" InstanceCachePeriod="3000" SensitivityOperation="None" Visible="False" WorkbookPath="[LOK2239.ClassExclusions.FilePath()]">
       <ui:ExcelApplicationScope.Body>
         <ActivityAction x:TypeArguments="ui:WorkbookApplication">

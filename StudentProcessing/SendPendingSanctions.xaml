@@ -41,6 +41,9 @@
             <Variable x:TypeArguments="sd:DataTable" Name="dt_ExclusionList" />
             <Variable x:TypeArguments="scg:List(x:String)" Name="excludedNames" />
           </Sequence.Variables>
+          <If Condition="[System.IO.File.Exists(LOK2239.PendingSanctionDelivery.ExclusionListPath())]" DisplayName="Student exclusion list exists?" sap2010:WorkflowViewState.IdRef="If_1">
+            <If.Then>
+              <Sequence DisplayName="Read the student exclusion list" sap2010:WorkflowViewState.IdRef="Sequence_7">
           <ui:ExcelApplicationScope SensitivityLabel="{x:Null}" AutoSave="False" CreateNewFile="False" DisplayName="Read the list of students who get no letters" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_1" InstanceCachePeriod="3000" SensitivityOperation="None" Visible="False" WorkbookPath="[LOK2239.PendingSanctionDelivery.ExclusionListPath()]">
             <ui:ExcelApplicationScope.Body>
               <ActivityAction x:TypeArguments="ui:WorkbookApplication">
@@ -61,6 +64,22 @@
               <InArgument x:TypeArguments="scg:List(x:String)">[LOK2239.PendingSanctionDelivery.ExcludedNames(dt_ExclusionList)]</InArgument>
             </Assign.Value>
           </Assign>
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="No student exclusion list" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                <ui:LogMessage DisplayName="Log missing student exclusion list" Level="Info" Message="[&quot;Student exclusion list not found, no students are excluded from letters: &quot; &amp; LOK2239.PendingSanctionDelivery.ExclusionListPath()]" sap2010:WorkflowViewState.IdRef="LogMessage_3" />
+                <Assign DisplayName="No excluded student names" sap2010:WorkflowViewState.IdRef="Assign_2">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="scg:List(x:String)">[excludedNames]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="scg:List(x:String)">[New List(Of String)]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </If.Else>
+          </If>
           <ui:LogMessage DisplayName="Log excluded student count" Level="Info" Message="[excludedNames.Count.ToString() &amp; &quot; student(s) in the exclusion list will get no letters.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_2" />
           <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, x:String)" CurrentIndex="{x:Null}" DisplayName="Process each pending state workbook" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[in_WorkbookPaths]">
             <ui:ForEach.Body>

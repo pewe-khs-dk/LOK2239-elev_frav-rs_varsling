@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Text;
@@ -42,31 +43,55 @@ namespace LOK2239
                     : $"<span style=\"color:#888\">" +
                       (c.First > today ? $"(bliver aktiv om {(c.First - today).Days} dage)" : $"(sluttede for {(today - c.Last).Days} dage siden)") +
                       $" {Encode(c.ClassName)}, periode {c.First:dd-MM-yyyy} til {c.Last:dd-MM-yyyy}</span>")
-                .ToList());
+                .ToList(), MissingFileText(ClassExclusions.FilePath()));
 
             Heading(html, "Elever der udelades");
-            Bullets(html, excludedStudents.Select(Encode).ToList());
+            Bullets(html, excludedStudents.Select(Encode).ToList(), MissingFileText(PendingSanctionDelivery.ExclusionListPath()));
 
             Heading(html, "Afsendte breve");
             if (sentLetters.Count == 0) html.Append("<p style=\"margin:0\"><i>(ingen)</i></p>");
             else SentLettersTable(html);
 
-            Heading(html, "Ikke afsendte breve");
-            Bullets(html, notSent.GroupBy(entry => (entry.PendingState, entry.Reason)).Select(group =>
-                $"<b>{Encode(PendingLetterName(group.Key.PendingState))}</b>: {group.Count()} elev(er) ({Encode(group.Key.Reason)}): " +
-                string.Join(", ", group.Select(entry => Encode(entry.Student)))).ToList());
+            // One section per reason, each with a small table of the students.
+            if (notSent.Count == 0)
+            {
+                Heading(html, "Ikke afsendte breve");
+                html.Append("<p style=\"margin:0\"><i>(ingen)</i></p>");
+            }
+            foreach (var group in notSent.GroupBy(entry => entry.Reason))
+            {
+                Heading(html, $"Ikke afsendte breve, årsag: {Encode(group.Key)}");
+                Table(html, new[] { "Navn", "Klasse", "Brev" }, group
+                    .OrderBy(entry => entry.PendingState).ThenBy(entry => entry.ClassName).ThenBy(entry => entry.Name)
+                    .Select(entry => new[] { $"<b>{Encode(entry.Name)}</b>", Encode(entry.ClassName), Encode(PendingLetterName(entry.PendingState)) }));
+            }
 
             return html.Append("</div>").ToString();
         }
 
         // Letters that stay pending after this run (IMS print failed, no letter template, ...). They are retried next run.
-        private static readonly List<(string PendingState, string Reason, string Student)> notSent = new();
+        private static readonly List<(string PendingState, string Reason, string Name, string ClassName)> notSent = new();
 
         // Columns A (name) and G (class) of a pending workbook row.
         public static void AddNotSent(string pendingState, DataRow[] rows, string reason)
         {
             foreach (DataRow row in rows)
-                notSent.Add((pendingState, reason, $"{Convert.ToString(row[0])?.Trim()} ({Convert.ToString(row[6])?.Trim()})"));
+                notSent.Add((pendingState, reason, Convert.ToString(row[0])?.Trim(), Convert.ToString(row[6])?.Trim()));
+        }
+
+        // A simple bordered table; cells are already-encoded HTML.
+        private static void Table(StringBuilder html, string[] headers, IEnumerable<string[]> rows)
+        {
+            html.Append("<table style=\"border-collapse:collapse\"><tr style=\"background:#e8eef7\">");
+            foreach (string header in headers) html.Append($"<th style=\"{CellStyle}\">{header}</th>");
+            html.Append("</tr>");
+            foreach (string[] cells in rows)
+            {
+                html.Append("<tr>");
+                foreach (string cell in cells) html.Append($"<td style=\"{CellStyle}\">{cell}</td>");
+                html.Append("</tr>");
+            }
+            html.Append("</table>");
         }
 
         private static string PendingLetterName(string pendingState) =>
@@ -110,10 +135,14 @@ namespace LOK2239
         private static void Heading(StringBuilder html, string text) =>
             html.Append($"<h3 style=\"margin:16px 0 4px 0;font-size:13pt;color:#1f3864\">{text}</h3>");
 
-        // A bulleted list of already-encoded HTML items, or (ingen) when empty.
-        private static void Bullets(StringBuilder html, List<string> items)
+        // "(ingen, filen '...' blev ikke fundet)" when an optional list file is missing, else plain "(ingen)".
+        private static string MissingFileText(string path) =>
+            File.Exists(path) ? "(ingen)" : $"(ingen, filen '{Encode(Path.GetFileName(path))}' blev ikke fundet)";
+
+        // A bulleted list of already-encoded HTML items, or the empty text (default "(ingen)").
+        private static void Bullets(StringBuilder html, List<string> items, string emptyText = "(ingen)")
         {
-            if (items.Count == 0) { html.Append("<p style=\"margin:0\"><i>(ingen)</i></p>"); return; }
+            if (items.Count == 0) { html.Append($"<p style=\"margin:0\"><i>{emptyText}</i></p>"); return; }
             html.Append("<ul style=\"margin:0;padding-left:20px\">");
             foreach (string item in items) html.Append("<li>").Append(item).Append("</li>");
             html.Append("</ul>");
