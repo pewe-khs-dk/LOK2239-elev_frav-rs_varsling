@@ -36,7 +36,13 @@ namespace LOK2239
             if (isRunningLocally)
             {
                 Values.PersistenceFolder = localPath;
-                Values.LetterFolder = @"C:\RPA\2239\LettersForLocalDevelopment";
+            }
+            
+            string lettersLocalPath = Path.Combine(localPath, "LettersForLocalDevelopment");
+            bool hasLocalLetters = Directory.Exists(lettersLocalPath);
+            if (hasLocalLetters)
+            {
+                Values.LetterFolder = lettersLocalPath;
             }
 
             // Add current school year (ex 2026-2027) to persistence path.
