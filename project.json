@@ -56,6 +56,5 @@
   "isTemplate": false,
   "templateProjectData": {},
   "publishData": {},
-  "targetFramework": "Windows",
-  "dotNetVersion": "net10.0"
+  "targetFramework": "Windows"
 }

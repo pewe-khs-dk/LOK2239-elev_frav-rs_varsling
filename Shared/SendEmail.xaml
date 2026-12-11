@@ -189,8 +189,10 @@
               <OutArgument x:TypeArguments="x:String">[in_Body]</OutArgument>
             </Assign.To>
             <Assign.Value>
-              <InArgument x:TypeArguments="x:String" xml:space="preserve">["&lt;b style='color:red;'&gt;Dette er en testkørsel, ingen ændringer er udført, og ingen e-mails er afsendt.&lt;/b&gt;&lt;br&gt;" &amp;
-"Alle testkørsel emails sendes til " &amp; LOK2239.Config.Values.EmailAddressOnPreview &amp;
+              <InArgument x:TypeArguments="x:String" xml:space="preserve">["&lt;b style='color:red;'&gt;Dette er en testkørsel, ingen ændringer er udført, og ingen breve er afsendt.&lt;/b&gt;&lt;br&gt;" &amp;
+"Er du ikke tilfreds med resultatet, kan du kontakte IT og bede dem om at afbryde den endelige kørsel (udføres om 7 dage).&lt;br&gt;" &amp;
+"Bemærk at resultatet af den endelige kørsel kan indeholde forskelle, da der er nogle dage imellem kørslerne.&lt;br&gt;"  &amp;
+ "Denne e-mail er sendt til " &amp; LOK2239.Config.Values.EmailAddressOnPreview &amp;
 "&lt;br&gt;----------------------------------------------------------------------------&lt;br&gt;&lt;br&gt;" &amp;
 in_Body]</InArgument>
             </Assign.Value>
