@@ -59,6 +59,7 @@
       <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
       <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
       <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>LOK2239 elev_fraværs_varsling.Core</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
   <Sequence DisplayName="Add calculated columns to the full absence extract" sap:VirtualizedContainerService.HintSize="1777,4189" sap2010:WorkflowViewState.IdRef="Sequence_1">
@@ -66,6 +67,7 @@
       <Variable x:TypeArguments="sd:DataTable" Name="extractRows" />
       <Variable x:TypeArguments="sd:DataTable" Name="dtFilteredRows" />
       <Variable x:TypeArguments="x:Int32" Name="lastRow" />
+      <Variable x:TypeArguments="x:String" Name="originalRange" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -101,6 +103,22 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
             <ui:ExcelReadRange AddHeaders="True" DataTable="[extractRows]" DisplayName="Read source rows to determine formula range" sap:VirtualizedContainerService.HintSize="616,92" sap2010:WorkflowViewState.IdRef="ExcelReadRange_1" Range="[String.Empty]" SheetName="Ark1" />
+            <Assign DisplayName="Remember the original sheet range" sap2010:WorkflowViewState.IdRef="Assign_4">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[originalRange]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[LOK2239.ExtractColumns.ClearRange(extractRows)]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign sap2010:Annotation.AnnotationText="Columns are found by name, so Lectio may add or move columns. Result: A-J source, K-O empty (formulas below), P Elev ID. Throws if a required column is missing." DisplayName="Put extract columns in the fixed order" sap2010:WorkflowViewState.IdRef="Assign_5">
+              <Assign.To>
+                <OutArgument x:TypeArguments="sd:DataTable">[extractRows]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="sd:DataTable">[LOK2239.ExtractColumns.Normalize(extractRows)]</InArgument>
+              </Assign.Value>
+            </Assign>
             <ui:FilterDataTable SelectColumns="{x:Null}" DataTable="[extractRows]" DisplayName="Remove rows where H or I is zero" FilterRowsMode="Remove" sap:VirtualizedContainerService.HintSize="616,195" sap2010:WorkflowViewState.IdRef="FilterDataTable_1" OutputDataTable="[dtFilteredRows]" SelectColumnsMode="Remove">
               <ui:FilterDataTable.Filters>
                 <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
@@ -123,30 +141,10 @@
                 </scg:List>
               </ui:FilterDataTable.Filters>
             </ui:FilterDataTable>
-            <If Condition="[dtFilteredRows.Rows.Count &lt; extractRows.Rows.Count]" DisplayName="Any zero-minute rows removed?" sap:VirtualizedContainerService.HintSize="616,715" sap2010:WorkflowViewState.IdRef="If_3">
-              <If.Then>
-                <Sequence DisplayName="Replace source data with retained rows" sap:VirtualizedContainerService.HintSize="486,552" sap2010:WorkflowViewState.IdRef="Sequence_5">
-                  <sap:WorkflowViewStateService.ViewState>
-                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                    </scg:Dictionary>
-                  </sap:WorkflowViewStateService.ViewState>
-                  <ui:ExcelDeleteRange DisplayName="Clear original data rows while preserving headers" sap:VirtualizedContainerService.HintSize="452,167" sap2010:WorkflowViewState.IdRef="ExcelDeleteRange_1" Range="[&quot;A2:J&quot; &amp; (extractRows.Rows.Count + 1).ToString(System.Globalization.CultureInfo.InvariantCulture)]" SheetName="Ark1" ShiftCells="False" ShiftOption="ShiftUp" />
-                  <If Condition="[dtFilteredRows.Rows.Count &gt; 0]" DisplayName="Any rows remain after filtering?" sap:VirtualizedContainerService.HintSize="452,325" sap2010:WorkflowViewState.IdRef="If_4">
-                    <If.Then>
-                      <Sequence DisplayName="Write remaining student rows" sap:VirtualizedContainerService.HintSize="450,171" sap2010:WorkflowViewState.IdRef="Sequence_6">
-                        <sap:WorkflowViewStateService.ViewState>
-                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                          </scg:Dictionary>
-                        </sap:WorkflowViewStateService.ViewState>
-                        <ui:ExcelWriteRange AddHeaders="False" DataTable="[dtFilteredRows]" DisplayName="Write filtered source data before adding columns" sap:VirtualizedContainerService.HintSize="416,111" sap2010:WorkflowViewState.IdRef="ExcelWriteRange_1" SheetName="Ark1" StartingCell="A2" />
-                      </Sequence>
-                    </If.Then>
-                  </If>
-                </Sequence>
-              </If.Then>
-            </If>
+            <Sequence DisplayName="Replace source data with retained rows in the fixed column order" sap2010:WorkflowViewState.IdRef="Sequence_5">
+              <ui:ExcelDeleteRange DisplayName="Clear the original sheet, headers included" sap2010:WorkflowViewState.IdRef="ExcelDeleteRange_1" Range="[originalRange]" SheetName="Ark1" ShiftCells="False" ShiftOption="ShiftUp" />
+              <ui:ExcelWriteRange AddHeaders="True" DataTable="[dtFilteredRows]" DisplayName="Write headers and retained rows before adding formulas" sap2010:WorkflowViewState.IdRef="ExcelWriteRange_1" SheetName="Ark1" StartingCell="A1" />
+            </Sequence>
             <ui:LogMessage DisplayName="Log zero-minute rows removed" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Removed &quot; &amp; (extractRows.Rows.Count - dtFilteredRows.Rows.Count).ToString() &amp; &quot; absence extract rows where H or I is zero; retained &quot; &amp; dtFilteredRows.Rows.Count.ToString() &amp; &quot; rows.&quot;]" />
             <Assign DisplayName="Use retained rows for calculated columns" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_3">
               <Assign.To>

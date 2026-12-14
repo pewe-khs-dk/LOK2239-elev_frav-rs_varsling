@@ -76,7 +76,7 @@
               <OutArgument x:TypeArguments="l:ClassStudent">[student]</OutArgument>
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
-              <InArgument x:TypeArguments="l:ClassStudent">[New LOK2239.ClassStudent With {.StudentName = Convert.ToString(in_Row(0)), .StudentCpr = Convert.ToString(in_Row(1)), .ClassName = Convert.ToString(in_Row(6))}]</InArgument>
+              <InArgument x:TypeArguments="l:ClassStudent">[New LOK2239.ClassStudent With {.StudentName = Convert.ToString(in_Row(0)), .StudentCpr = Convert.ToString(in_Row(1)), .ClassName = Convert.ToString(in_Row(6)), .StudentId = LOK2239.ExtractColumns.StudentIdOf(in_Row)}]</InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
           <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2">
@@ -149,6 +149,14 @@
               </Sequence>
             </If.Then>
           </If>
+          <Assign sap2010:Annotation.AnnotationText="Students saved before Elev ID was added get it here; it is stored with the next save." DisplayName="Refresh Elev ID from the extract" sap2010:WorkflowViewState.IdRef="Assign_9">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[student.StudentId]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[LOK2239.ExtractColumns.StudentIdOf(in_Row)]</InArgument>
+            </Assign.Value>
+          </Assign>
           <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Evaluate absence since last sanction" sap:VirtualizedContainerService.HintSize="550,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="StudentProcessing\EvaluateSavedStudent.xaml">
             <ui:InvokeWorkflowFile.Arguments>
               <InArgument x:TypeArguments="l:ClassStudent" x:Key="in_Student">[student]</InArgument>

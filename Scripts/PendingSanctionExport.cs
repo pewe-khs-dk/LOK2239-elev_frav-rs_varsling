@@ -28,6 +28,7 @@ namespace LOK2239
                 table.Columns.Add("Periode start", typeof(string)); // "7. september 2026", empty for Letter 1
                 table.Columns.Add("Brevdato", typeof(string));       // "04-12-2026"
                 table.Columns.Add("Opgørelsesdato", typeof(string)); // "4. december 2026"
+                table.Columns.Add(ExtractColumns.StudentId, typeof(string)); // Lectio Elev ID (column S)
                 tables.Add(state, table);
             }
             return tables;
@@ -58,7 +59,7 @@ namespace LOK2239
                 throw new InvalidOperationException("Pending student has multiple matching CPR and class rows in the enriched extract.");
 
             var danish = CultureInfo.GetCultureInfo("da-DK");
-            var values = new object[18];
+            var values = new object[19];
             for (int i = 0; i < 10; i++) values[i] = sourceRow[i];
             // H and I show the sanction period (not year-to-date) so they match K, L and N. For Letter 1 the period is the whole year.
             values[7] = PeriodMinutes(student.SanctionPeriodHeldModuleCount.Value, sourceRow.Table.Columns[7].DataType);
@@ -72,6 +73,7 @@ namespace LOK2239
             values[16] = DateTime.Today.ToString("dd-MM-yyyy", danish);
             // The date the numbers were counted (the sanction date), also when a letter is re-sent on a later run.
             values[17] = (student.LastSanctionDate ?? DateOnly.FromDateTime(DateTime.Today)).ToString("d. MMMM yyyy", danish);
+            values[18] = ExtractColumns.StudentIdOf(sourceRow) ?? student.StudentId ?? "";
             return values;
         }
 
