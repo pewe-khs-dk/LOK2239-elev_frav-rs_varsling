@@ -111,7 +111,7 @@
                 <InArgument x:TypeArguments="x:String">[LOK2239.ExtractColumns.ClearRange(extractRows)]</InArgument>
               </Assign.Value>
             </Assign>
-            <Assign sap2010:Annotation.AnnotationText="Columns are found by name, so Lectio may add or move columns. Result: A-J source, K-O empty (formulas below), P Elev ID. Throws if a required column is missing." DisplayName="Put extract columns in the fixed order" sap2010:WorkflowViewState.IdRef="Assign_5">
+            <Assign sap2010:Annotation.AnnotationText="Columns are found by name, so Lectio may add or move columns. Result: A-J source, K-O empty (formulas below), P Elev (LectioID). Throws if a required column is missing." DisplayName="Put extract columns in the fixed order" sap2010:WorkflowViewState.IdRef="Assign_5">
               <Assign.To>
                 <OutArgument x:TypeArguments="sd:DataTable">[extractRows]</OutArgument>
               </Assign.To>

@@ -28,7 +28,7 @@ namespace LOK2239
                 table.Columns.Add("Periode start", typeof(string)); // "7. september 2026", empty for Letter 1
                 table.Columns.Add("Brevdato", typeof(string));       // "04-12-2026"
                 table.Columns.Add("Opgørelsesdato", typeof(string)); // "4. december 2026"
-                table.Columns.Add(ExtractColumns.StudentId, typeof(string)); // Lectio Elev ID (column S)
+                table.Columns.Add(ExtractColumns.StudentId, typeof(string)); // Lectio Elev (LectioID) (column S)
                 tables.Add(state, table);
             }
             return tables;

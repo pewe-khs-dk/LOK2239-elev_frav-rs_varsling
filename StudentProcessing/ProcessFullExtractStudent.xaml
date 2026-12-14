@@ -149,7 +149,7 @@
               </Sequence>
             </If.Then>
           </If>
-          <Assign sap2010:Annotation.AnnotationText="Students saved before Elev ID was added get it here; it is stored with the next save." DisplayName="Refresh Elev ID from the extract" sap2010:WorkflowViewState.IdRef="Assign_9">
+          <Assign sap2010:Annotation.AnnotationText="Students saved before Elev (LectioID) was added get it here; it is stored with the next save." DisplayName="Refresh Elev (LectioID) from the extract" sap2010:WorkflowViewState.IdRef="Assign_9">
             <Assign.To>
               <OutArgument x:TypeArguments="x:String">[student.StudentId]</OutArgument>
             </Assign.To>

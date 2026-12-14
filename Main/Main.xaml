@@ -226,7 +226,7 @@
                         </ActivityFunc>
                       </uix:NApplicationCard.OCREngine>
                       <uix:NApplicationCard.TargetApp>
-                        <uix:TargetApp Area="2552, -8, 2576, 1408" BrowserType="Chrome" ContentHash="4VmJLj2MXEmSa0OP2vSNjw" InformativeScreenshot="9906d477c592d0df734d8902be4ef88d.jpg" Reference="NUbU06k9zkCovTu0v1CPmA/5inoANt9PkitI6bea7kT6A" Selector="&lt;html app='chrome.exe' title='Log ind - Lectio - Køge Handelsskole' /&gt;" Url="[&quot;https://www.lectio.dk/lectio/&quot; &amp; LOK2239.Config.Values.InstitutionId &amp; &quot;/login.aspx?type=brugernavn&quot;]" Version="V3" />
+                        <uix:TargetApp Area="2552, -8, 2576, 1408" BrowserType="Chrome" ContentHash="4VmJLj2MXEmSa0OP2vSNjw" InformativeScreenshot="9906d477c592d0df734d8902be4ef88d.jpg" Reference="NUbU06k9zkCovTu0v1CPmA/5inoANt9PkitI6bea7kT6A" Selector="&lt;html app='chrome.exe' url='*lectio.dk/lectio/*' /&gt;" Url="[&quot;https://www.lectio.dk/lectio/&quot; &amp; LOK2239.Config.Values.InstitutionId &amp; &quot;/login.aspx?type=brugernavn&quot;]" Version="V3" />
                       </uix:NApplicationCard.TargetApp>
                     </uix:NApplicationCard>
                   </Sequence>
@@ -404,7 +404,7 @@
                                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                   <av:Point x:Key="ShapeLocation">1135,725</av:Point>
                                                   <av:Size x:Key="ShapeSize">110,70</av:Size>
-                                                  <av:Point x:Key="AnnotationLocation">1045,715</av:Point>
+                                                  <av:Point x:Key="AnnotationLocation">975,835</av:Point>
                                                   <av:Size x:Key="AnnotationSize">230,70</av:Size>
                                                   <av:PointCollection x:Key="ConnectorLocation">1245,760 1335,760</av:PointCollection>
                                                 </scg:Dictionary>

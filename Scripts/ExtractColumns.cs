@@ -5,11 +5,11 @@ using System.Linq;
 namespace LOK2239
 {
     // The Lectio extract is read by column name and rewritten in a fixed order, so the rest of the process can keep
-    // using positions: A-J source columns, K-O calculated columns (formulas), P Elev ID.
+    // using positions: A-J source columns, K-O calculated columns (formulas), P Elev (LectioID).
     // New or moved columns in the Lectio report therefore do not break the position-based code.
     public static class ExtractColumns
     {
-        public const string StudentId = "Elev ID";
+        public const string StudentId = "Elev (LectioID)";
 
         // Columns A-J, in this order.
         public static readonly string[] Source =
@@ -23,7 +23,7 @@ namespace LOK2239
         public static readonly string[] Calculated =
             { "Moduler der er afviklet", "Fraværs-moduler", "Moduler for året", "Procent", "Fravær flet" };
 
-        // Extract as read from Lectio (any column order) -> A-J source, K-O empty, P Elev ID.
+        // Extract as read from Lectio (any column order) -> A-J source, K-O empty, P Elev (LectioID).
         public static DataTable Normalize(DataTable extract)
         {
             DataColumn Find(string name) =>
@@ -51,7 +51,7 @@ namespace LOK2239
         public static string ClearRange(DataTable original) =>
             $"A1:{ColumnLetter(Math.Max(original.Columns.Count, Source.Length + Calculated.Length + 1))}{original.Rows.Count + 1}";
 
-        // Elev ID of an extract row, trimmed; null when the column is missing or empty.
+        // Elev (LectioID) of an extract row, trimmed; null when the column is missing or empty.
         public static string StudentIdOf(DataRow row)
         {
             if (!row.Table.Columns.Contains(StudentId)) return null;

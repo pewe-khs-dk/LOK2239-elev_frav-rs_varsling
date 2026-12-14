@@ -35,7 +35,7 @@
       <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Download the full Lectio absence extract" sap:VirtualizedContainerService.HintSize="1777,2425" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Download the full Lectio absence extract" sap:VirtualizedContainerService.HintSize="1777,2445" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="downloadFolder" />
       <Variable x:TypeArguments="si:FileInfo" Name="downloadedFile" />
@@ -59,14 +59,14 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </Assign>
-    <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Ensure Downloads folder exists" sap:VirtualizedContainerService.HintSize="488,123" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Path="[downloadFolder]" />
-    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Clear earlier matching report downloads" sap:VirtualizedContainerService.HintSize="488,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Main\ClearReportDownloads.xaml">
+    <ui:CreateDirectory ContinueOnError="{x:Null}" DisplayName="Ensure Downloads folder exists" sap:VirtualizedContainerService.HintSize="488,123" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Output="{x:Null}" Path="[downloadFolder]" />
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Clear earlier matching report downloads" sap:VirtualizedContainerService.HintSize="488,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" Level="{x:Null}" LogEntry="{x:Null}" LogExit="{x:Null}" Timeout="{x:Null}" UnSafe="False" WorkflowFileName="Main\ClearReportDownloads.xaml">
       <ui:InvokeWorkflowFile.Arguments>
         <InArgument x:TypeArguments="x:String" x:Key="in_DownloadFolder">[downloadFolder]</InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
     <ui:LogMessage DisplayName="Log full extract download start" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Downloading the full Lectio absence report.&quot;]" />
-    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use logged-in Lectio browser" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="488,681" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InUiElement="[GlobalVariablesNamespace.GlobalVariables.global_browser]" InteractionMode="DebuggerApi" OpenMode="Never" ScopeGuid="afc9b0ff-a4dd-41f3-aaf8-5221d5c0340d" Version="V2">
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Use logged-in Lectio browser" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="488,681" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InUiElement="[GlobalVariablesNamespace.GlobalVariables.global_browser]" InteractionMode="DebuggerApi" IsIncognito="{x:Null}" OpenMode="Never" OutUiElement="{x:Null}" ScopeGuid="afc9b0ff-a4dd-41f3-aaf8-5221d5c0340d" Timeout="{x:Null}" UserDataFolderMode="{x:Null}" UserDataFolderPath="{x:Null}" Version="V2" WebDriverMode="{x:Null}">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
@@ -78,8 +78,8 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <uix:NGoToUrl DisplayName="Open Lectio report templates" sap:VirtualizedContainerService.HintSize="452,123" sap2010:WorkflowViewState.IdRef="NGoToUrl_1" ScopeIdentifier="afc9b0ff-a4dd-41f3-aaf8-5221d5c0340d" Url="[&quot;https://www.lectio.dk/lectio/&quot; &amp; LOK2239.Config.Values.InstitutionId &amp; &quot;/Reporting/Rapporter.aspx?prevurl=stamdata%2fstamdata_rediger.aspx#&quot;]" Version="V5" />
-            <ui:GetLastDownloadedFile FileResource="{x:Null}" DisplayName="Wait for full report download to finish" DownloadFolder="[downloadFolder]" File="[downloadedFile]" sap:VirtualizedContainerService.HintSize="452,367" sap2010:WorkflowViewState.IdRef="GetLastDownloadedFile_1" IgnoreFiles="tmp,crdownload,partial,part,opdownload,dwn" Timeout="300">
+            <uix:NGoToUrl ContinueOnError="{x:Null}" DelayAfter="{x:Null}" DelayBefore="{x:Null}" DisplayName="Open Lectio report templates" sap:VirtualizedContainerService.HintSize="452,123" sap2010:WorkflowViewState.IdRef="NGoToUrl_1" InUiElement="{x:Null}" OutUiElement="{x:Null}" ScopeIdentifier="afc9b0ff-a4dd-41f3-aaf8-5221d5c0340d" Timeout="{x:Null}" Url="[&quot;https://www.lectio.dk/lectio/&quot; &amp; LOK2239.Config.Values.InstitutionId &amp; &quot;/Reporting/Rapporter.aspx?prevurl=stamdata%2fstamdata_rediger.aspx#&quot;]" Version="V5" />
+            <ui:GetLastDownloadedFile DisplayName="Wait for full report download to finish" DownloadFolder="[downloadFolder]" File="[downloadedFile]" FileResource="{x:Null}" sap:VirtualizedContainerService.HintSize="452,367" sap2010:WorkflowViewState.IdRef="GetLastDownloadedFile_1" IgnoreFiles="tmp,crdownload,partial,part,opdownload,dwn" Timeout="300">
               <ui:GetLastDownloadedFile.Body>
                 <ActivityAction>
                   <Sequence DisplayName="Generate report directly in Excel format" sap:VirtualizedContainerService.HintSize="450,245" sap2010:WorkflowViewState.IdRef="Sequence_3">
@@ -88,7 +88,7 @@
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Download Fravær opgjort pr hold til bekymringsskrivelser" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,185" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="afc9b0ff-a4dd-41f3-aaf8-5221d5c0340d" Version="V5">
+                    <uix:NClick ActivateBefore="True" AlterIfDisabled="{x:Null}" ClickType="Single" ContinueOnError="{x:Null}" CursorMotionType="{x:Null}" DelayAfter="{x:Null}" DelayBefore="{x:Null}" DisplayName="Download Fravær opgjort pr hold til bekymringsskrivelser" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,185" sap2010:WorkflowViewState.IdRef="NClick_1" InUiElement="{x:Null}" InteractionMode="{x:Null}" KeyModifiers="None" MouseButton="Left" OutUiElement="{x:Null}" ScopeIdentifier="afc9b0ff-a4dd-41f3-aaf8-5221d5c0340d" Timeout="{x:Null}" UnblockInput="{x:Null}" Version="V5">
                       <uix:NClick.Target>
                         <uix:TargetAnchorable ContentHash="7CZpLZFEFU6Xdrjy1j7mUw" DesignTimeRectangle="19, 454, 215, 64" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='A' aaname='Fravær opgjort pr hold til bekymringsskrivelser' colName='Rapportskabelon' /&gt;" Guid="2cc1aa70-40b8-4d24-8b7b-1ff84376f0bd" InformativeScreenshot="0243dd99fc1f30dc8ecb4235786c9cec.jpg" Reference="WA5AsL_o2kScslpZlc7Txw/WJBtpcQvqkC6JDSKpm0qjw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*Køge Handelsskole*' url='https://www.lectio.dk/lectio*' idx='*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                       </uix:NClick.Target>
@@ -123,8 +123,15 @@
         </Sequence>
       </If.Then>
     </If>
-    <Assign DisplayName="Capture the report date for its folder and file name" sap2010:WorkflowViewState.IdRef="Assign_3"><Assign.To><OutArgument x:TypeArguments="x:String">[reportDate]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[DateTime.Today.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)]</InArgument></Assign.Value></Assign>
-    <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Ensure dated report folder exists" sap:VirtualizedContainerService.HintSize="488,123" sap2010:WorkflowViewState.IdRef="CreateDirectory_2" Path="[System.IO.Path.Combine(in_PersistenceFolder, &quot;_&quot; &amp; reportDate.Replace(&quot;-&quot;, &quot;_&quot;))]" />
+    <Assign DisplayName="Capture the report date for its folder and file name" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[reportDate]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[DateTime.Today.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:CreateDirectory ContinueOnError="{x:Null}" DisplayName="Ensure dated report folder exists" sap:VirtualizedContainerService.HintSize="488,123" sap2010:WorkflowViewState.IdRef="CreateDirectory_2" Output="{x:Null}" Path="[System.IO.Path.Combine(in_PersistenceFolder, &quot;_&quot; &amp; reportDate.Replace(&quot;-&quot;, &quot;_&quot;))]" />
     <Assign DisplayName="Build dated full extract file path" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_2">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[out_ExtractFilePath]</OutArgument>
@@ -133,7 +140,7 @@
         <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(in_PersistenceFolder, "_" &amp; reportDate.Replace("-", "_"), "FullExtract_" &amp; reportDate &amp; ".xlsx")]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:MoveFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[out_ExtractFilePath]" DisplayName="Store today's full extract" sap:VirtualizedContainerService.HintSize="488,193" sap2010:WorkflowViewState.IdRef="MoveFile_1" Overwrite="True" Path="[downloadedFile.FullName]" />
+    <ui:MoveFile ContinueOnError="{x:Null}" Destination="[out_ExtractFilePath]" DestinationResource="{x:Null}" DisplayName="Store today's full extract" sap:VirtualizedContainerService.HintSize="488,193" sap2010:WorkflowViewState.IdRef="MoveFile_1" Overwrite="True" Path="[downloadedFile.FullName]" PathResource="{x:Null}" />
     <ui:LogMessage DisplayName="Log saved full extract" sap:VirtualizedContainerService.HintSize="488,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Full absence extract saved to &quot; &amp; out_ExtractFilePath]" />
   </Sequence>
 </Activity>
