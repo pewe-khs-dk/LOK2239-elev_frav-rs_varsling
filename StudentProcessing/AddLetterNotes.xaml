@@ -1,0 +1,57 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="StudentProcessing_AddLetterNotes" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:l="clr-namespace:LOK2239;assembly=LOK2239 elev_fraværs_varsling.Core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>LOK2239</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>LOK2239 elev_fraværs_varsling.Core</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="Runs after the whole letter stage. For every student who got a letter in this run: open the student's absence page in Lectio (later: add a note). Skipped completely in Preview." DisplayName="Lectio note for every student who got a letter" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <If Condition="[LOK2239.ExecutionMode.IsPreview]" DisplayName="Preview run?" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence DisplayName="Skip Lectio in Preview" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <ui:LogMessage DisplayName="Log skipped Lectio notes" Level="Info" Message="[&quot;Preview: Lectio absence pages not opened and no notes added for &quot; &amp; LOK2239.LetterRecipients.List.Count.ToString() &amp; &quot; student(s) who got a letter.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_1" />
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Open each student's absence page" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <ui:LogMessage DisplayName="Log Lectio note count" Level="Info" Message="[&quot;Opening Lectio absence pages for &quot; &amp; LOK2239.LetterRecipients.List.Count.ToString() &amp; &quot; student(s) who got a letter.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_2" />
+          <ui:ForEach x:TypeArguments="l:LetterRecipient" CurrentIndex="{x:Null}" DisplayName="For each student who got a letter" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[LOK2239.LetterRecipients.List]">
+            <ui:ForEach.Body>
+              <ActivityAction x:TypeArguments="l:LetterRecipient">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="l:LetterRecipient" Name="recipient" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Handle one student" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <ui:InvokeWorkflowFile DisplayName="Open the student's absence page in Lectio" UnSafe="False" WorkflowFileName="StudentProcessing\OpenStudentAbsencePage.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1">
+                    <ui:InvokeWorkflowFile.Arguments>
+                      <InArgument x:TypeArguments="l:LetterRecipient" x:Key="in_Recipient">[recipient]</InArgument>
+                    </ui:InvokeWorkflowFile.Arguments>
+                  </ui:InvokeWorkflowFile>
+                </Sequence>
+              </ActivityAction>
+            </ui:ForEach.Body>
+          </ui:ForEach>
+        </Sequence>
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>

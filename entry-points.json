@@ -10,8 +10,8 @@
         "properties": {
           "in_ExecutionMode": {
             "type": "string",
-            "x-default-expression": "\"Preview\"",
-            "default": "Preview"
+            "x-default-expression": "\"Full\"",
+            "default": "Full"
           }
         },
         "required": []
