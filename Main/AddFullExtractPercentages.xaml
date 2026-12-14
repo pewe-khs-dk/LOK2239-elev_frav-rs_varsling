@@ -66,7 +66,6 @@
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="extractRows" />
       <Variable x:TypeArguments="sd:DataTable" Name="dtFilteredRows" />
-      <Variable x:TypeArguments="x:Int32" Name="lastRow" />
       <Variable x:TypeArguments="x:String" Name="originalRange" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
@@ -95,14 +94,8 @@
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
           </ActivityAction.Argument>
-          <Sequence sap2010:Annotation.AnnotationText="We add new columns to be used for absence checks. But first we filter out rows where absence or module count is 0." DisplayName="Fill in the extra columns we add (using formulas)." sap:VirtualizedContainerService.HintSize="650,3428" sap2010:WorkflowViewState.IdRef="Sequence_2">
-            <sap:WorkflowViewStateService.ViewState>
-              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
-              </scg:Dictionary>
-            </sap:WorkflowViewStateService.ViewState>
-            <ui:ExcelReadRange AddHeaders="True" DataTable="[extractRows]" DisplayName="Read source rows to determine formula range" sap:VirtualizedContainerService.HintSize="616,92" sap2010:WorkflowViewState.IdRef="ExcelReadRange_1" Range="[String.Empty]" SheetName="Ark1" />
+          <Sequence sap2010:Annotation.AnnotationText="Columns are read by name only. The robot calculates the extra columns (modules = minutes / 90, absence percentage) and leaves out rows where Elevminutter or Elevfraværminutter is zero." DisplayName="Write the extract with the calculated columns" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <ui:ExcelReadRange AddHeaders="True" DataTable="[extractRows]" DisplayName="Read the Lectio extract" sap2010:WorkflowViewState.IdRef="ExcelReadRange_1" Range="[String.Empty]" SheetName="Ark1" />
             <Assign DisplayName="Remember the original sheet range" sap2010:WorkflowViewState.IdRef="Assign_4">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[originalRange]</OutArgument>
@@ -111,91 +104,18 @@
                 <InArgument x:TypeArguments="x:String">[LOK2239.ExtractColumns.ClearRange(extractRows)]</InArgument>
               </Assign.Value>
             </Assign>
-            <Assign sap2010:Annotation.AnnotationText="Columns are found by name, so Lectio may add or move columns. Result: A-J source, K-O empty (formulas below), P Elev (LectioID). Throws if a required column is missing." DisplayName="Put extract columns in the fixed order" sap2010:WorkflowViewState.IdRef="Assign_5">
+            <Assign sap2010:Annotation.AnnotationText="Throws if a required Lectio column is missing." DisplayName="Keep needed columns, add calculated columns, drop zero-minute rows" sap2010:WorkflowViewState.IdRef="Assign_5">
               <Assign.To>
-                <OutArgument x:TypeArguments="sd:DataTable">[extractRows]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataTable">[dtFilteredRows]</OutArgument>
               </Assign.To>
               <Assign.Value>
-                <InArgument x:TypeArguments="sd:DataTable">[LOK2239.ExtractColumns.Normalize(extractRows)]</InArgument>
+                <InArgument x:TypeArguments="sd:DataTable">[LOK2239.ExtractColumns.Enrich(extractRows)]</InArgument>
               </Assign.Value>
             </Assign>
-            <ui:FilterDataTable SelectColumns="{x:Null}" DataTable="[extractRows]" DisplayName="Remove rows where H or I is zero" FilterRowsMode="Remove" sap:VirtualizedContainerService.HintSize="616,195" sap2010:WorkflowViewState.IdRef="FilterDataTable_1" OutputDataTable="[dtFilteredRows]" SelectColumnsMode="Remove">
-              <ui:FilterDataTable.Filters>
-                <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
-                  <ui:FilterOperationArgument BooleanOperator="And" Operator="EQ">
-                    <ui:FilterOperationArgument.Column>
-                      <InArgument x:TypeArguments="x:Int32">[7]</InArgument>
-                    </ui:FilterOperationArgument.Column>
-                    <ui:FilterOperationArgument.Operand>
-                      <InArgument x:TypeArguments="x:Double">[0]</InArgument>
-                    </ui:FilterOperationArgument.Operand>
-                  </ui:FilterOperationArgument>
-                  <ui:FilterOperationArgument BooleanOperator="Or" Operator="EQ">
-                    <ui:FilterOperationArgument.Column>
-                      <InArgument x:TypeArguments="x:Int32">[8]</InArgument>
-                    </ui:FilterOperationArgument.Column>
-                    <ui:FilterOperationArgument.Operand>
-                      <InArgument x:TypeArguments="x:Double">[0]</InArgument>
-                    </ui:FilterOperationArgument.Operand>
-                  </ui:FilterOperationArgument>
-                </scg:List>
-              </ui:FilterDataTable.Filters>
-            </ui:FilterDataTable>
-            <Sequence DisplayName="Replace source data with retained rows in the fixed column order" sap2010:WorkflowViewState.IdRef="Sequence_5">
-              <ui:ExcelDeleteRange DisplayName="Clear the original sheet, headers included" sap2010:WorkflowViewState.IdRef="ExcelDeleteRange_1" Range="[originalRange]" SheetName="Ark1" ShiftCells="False" ShiftOption="ShiftUp" />
-              <ui:ExcelWriteRange AddHeaders="True" DataTable="[dtFilteredRows]" DisplayName="Write headers and retained rows before adding formulas" sap2010:WorkflowViewState.IdRef="ExcelWriteRange_1" SheetName="Ark1" StartingCell="A1" />
-            </Sequence>
-            <ui:LogMessage DisplayName="Log zero-minute rows removed" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Removed &quot; &amp; (extractRows.Rows.Count - dtFilteredRows.Rows.Count).ToString() &amp; &quot; absence extract rows where H or I is zero; retained &quot; &amp; dtFilteredRows.Rows.Count.ToString() &amp; &quot; rows.&quot;]" />
-            <Assign DisplayName="Use retained rows for calculated columns" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_3">
-              <Assign.To>
-                <OutArgument x:TypeArguments="sd:DataTable">[extractRows]</OutArgument>
-              </Assign.To>
-              <Assign.Value>
-                <InArgument x:TypeArguments="sd:DataTable">[dtFilteredRows]</InArgument>
-              </Assign.Value>
-            </Assign>
-            <Assign DisplayName="Determine last data row" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_2">
-              <Assign.To>
-                <OutArgument x:TypeArguments="x:Int32">[lastRow]</OutArgument>
-              </Assign.To>
-              <Assign.Value>
-                <InArgument x:TypeArguments="x:Int32">[extractRows.Rows.Count + 1]</InArgument>
-              </Assign.Value>
-            </Assign>
-            <ui:ExcelWriteCell Cell="K1" DisplayName="Write Moduler der er afviklet header" sap:VirtualizedContainerService.HintSize="616,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_1" SheetName="Ark1" Text="Moduler der er afviklet" />
-            <ui:ExcelWriteCell Cell="L1" DisplayName="Write Fraværs-moduler header" sap:VirtualizedContainerService.HintSize="616,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_2" SheetName="Ark1" Text="Fraværs-moduler" />
-            <ui:ExcelWriteCell Cell="M1" DisplayName="Write Moduler for året header" sap:VirtualizedContainerService.HintSize="616,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_3" SheetName="Ark1" Text="Moduler for året" />
-            <ui:ExcelWriteCell Cell="N1" DisplayName="Write Procent header" sap:VirtualizedContainerService.HintSize="616,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_4" SheetName="Ark1" Text="Procent" />
-            <ui:ExcelWriteCell Cell="O1" DisplayName="Write Fravær flet header" sap:VirtualizedContainerService.HintSize="616,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_5" SheetName="Ark1" Text="Fravær flet" />
-            <If Condition="[extractRows.Rows.Count &gt; 0]" DisplayName="Extract contains student rows?" sap:VirtualizedContainerService.HintSize="616,1148" sap2010:WorkflowViewState.IdRef="If_1">
-              <If.Then>
-                <Sequence DisplayName="Write and extend the calculated columns" sap:VirtualizedContainerService.HintSize="486,985" sap2010:WorkflowViewState.IdRef="Sequence_3">
-                  <sap:WorkflowViewStateService.ViewState>
-                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                    </scg:Dictionary>
-                  </sap:WorkflowViewStateService.ViewState>
-                  <ui:ExcelWriteCell Cell="K2" DisplayName="Calculate modules completed from Elevminutter" sap:VirtualizedContainerService.HintSize="452,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_6" SheetName="Ark1" Text="=SUM(H2/90)" />
-                  <ui:ExcelWriteCell Cell="L2" DisplayName="Calculate absence modules" sap:VirtualizedContainerService.HintSize="452,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_7" SheetName="Ark1" Text="=SUM(I2/90)" />
-                  <ui:ExcelWriteCell Cell="M2" DisplayName="Calculate modules for the year" sap:VirtualizedContainerService.HintSize="452,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_8" SheetName="Ark1" Text="=SUM(J2/90)" />
-                  <ui:ExcelWriteCell Cell="N2" DisplayName="Calculate absence percentage" sap:VirtualizedContainerService.HintSize="452,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_9" SheetName="Ark1" Text="=SUM(L2/K2*100)" />
-                  <ui:ExcelWriteCell sap2010:Annotation.AnnotationText="Excel automation uses the invariant function name TEXT for the Danish TEKST formula." Cell="O2" DisplayName="Format percentage for mail merge" sap:VirtualizedContainerService.HintSize="452,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_10" SheetName="Ark1" Text="[&quot;=TEXT(N2,&quot;&quot;0,00&quot;&quot;)&quot;]" />
-                  <If Condition="[extractRows.Rows.Count &gt; 1]" DisplayName="More than one student row?" sap:VirtualizedContainerService.HintSize="452,325" sap2010:WorkflowViewState.IdRef="If_2">
-                    <If.Then>
-                      <Sequence DisplayName="Fill formulas to the last student row" sap:VirtualizedContainerService.HintSize="450,171" sap2010:WorkflowViewState.IdRef="Sequence_4">
-                        <sap:WorkflowViewStateService.ViewState>
-                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                          </scg:Dictionary>
-                        </sap:WorkflowViewStateService.ViewState>
-                        <ui:ExcelAutoFillRange DisplayName="Fill all five formulas down every data row" FillRange="[&quot;K2:O&quot; &amp; lastRow.ToString(System.Globalization.CultureInfo.InvariantCulture)]" sap:VirtualizedContainerService.HintSize="416,111" sap2010:WorkflowViewState.IdRef="ExcelAutoFillRange_1" SheetName="Ark1" SourceRange="K2:O2" />
-                      </Sequence>
-                    </If.Then>
-                  </If>
-                </Sequence>
-              </If.Then>
-            </If>
-            <ui:ExcelSaveWorkbook DisplayName="Save workbook with percentages" sap:VirtualizedContainerService.HintSize="616,48" sap2010:WorkflowViewState.IdRef="ExcelSaveWorkbook_1" />
+            <ui:ExcelDeleteRange DisplayName="Clear the original sheet, headers included" sap2010:WorkflowViewState.IdRef="ExcelDeleteRange_1" Range="[originalRange]" SheetName="Ark1" ShiftCells="False" ShiftOption="ShiftUp" />
+            <ui:ExcelWriteRange AddHeaders="True" DataTable="[dtFilteredRows]" DisplayName="Write headers and rows with calculated columns" sap2010:WorkflowViewState.IdRef="ExcelWriteRange_1" SheetName="Ark1" StartingCell="A1" />
+            <ui:LogMessage DisplayName="Log zero-minute rows removed" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Removed &quot; &amp; (extractRows.Rows.Count - dtFilteredRows.Rows.Count).ToString() &amp; &quot; absence extract rows where &quot; &amp; LOK2239.ExtractColumns.HeldMinutes &amp; &quot; or &quot; &amp; LOK2239.ExtractColumns.AbsenceMinutes &amp; &quot; is zero or empty; retained &quot; &amp; dtFilteredRows.Rows.Count.ToString() &amp; &quot; rows.&quot;]" />
+            <ui:ExcelSaveWorkbook DisplayName="Save workbook with percentages" sap2010:WorkflowViewState.IdRef="ExcelSaveWorkbook_1" />
           </Sequence>
         </ActivityAction>
       </ui:ExcelApplicationScope.Body>
@@ -205,6 +125,6 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:ExcelApplicationScope>
-    <ui:LogMessage DisplayName="Log workbook with percentages saved" sap:VirtualizedContainerService.HintSize="684,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Saved full absence extract with percentages for &quot; &amp; extractRows.Rows.Count.ToString() &amp; &quot; rows: &quot; &amp; out_ProcessedFilePath]" />
+    <ui:LogMessage DisplayName="Log workbook with percentages saved" sap:VirtualizedContainerService.HintSize="684,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Saved full absence extract with percentages for &quot; &amp; dtFilteredRows.Rows.Count.ToString() &amp; &quot; rows: &quot; &amp; out_ProcessedFilePath]" />
   </Sequence>
 </Activity>

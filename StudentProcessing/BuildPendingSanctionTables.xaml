@@ -103,7 +103,7 @@
                             <InArgument x:TypeArguments="sd:DataTable">[out_Tables(student.State.ToString())]</InArgument>
                           </Assign.Value>
                         </Assign>
-                        <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[LOK2239.PendingSanctionExport.GetRowValues(student, sourceIndex)]" DataTable="[dtState]" DisplayName="Add matched student and sanction snapshot values" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
+                        <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[LOK2239.PendingSanctionExport.GetRowValues(dtState, student, sourceIndex)]" DataTable="[dtState]" DisplayName="Add matched student and sanction snapshot values" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
                       </Sequence>
                     </If.Then>
                   </If>

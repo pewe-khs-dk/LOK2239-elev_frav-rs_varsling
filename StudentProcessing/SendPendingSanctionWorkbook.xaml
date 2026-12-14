@@ -153,9 +153,9 @@
                                   <DelegateInArgument x:TypeArguments="s:Exception" Name="excludedException" />
                                 </ActivityAction.Argument>
                                 <Sequence DisplayName="Report failed excluded state update" sap2010:WorkflowViewState.IdRef="Sequence_16">
-                                  <ui:LogMessage DisplayName="Log failed excluded state update" Level="Error" Message="[&quot;[&quot; &amp; Convert.ToString(excludedRow(6)) &amp; &quot;] [&quot; &amp; Convert.ToString(excludedRow(0)) &amp; &quot;] Could not set sent state after &quot; &amp; in_PendingState &amp; &quot;: &quot; &amp; excludedException.ToString()]" sap2010:WorkflowViewState.IdRef="LogMessage_9" />
+                                  <ui:LogMessage DisplayName="Log failed excluded state update" Level="Error" Message="[&quot;[&quot; &amp; Convert.ToString(excludedRow(LOK2239.ExtractColumns.ClassName)) &amp; &quot;] [&quot; &amp; Convert.ToString(excludedRow(LOK2239.ExtractColumns.Name)) &amp; &quot;] Could not set sent state after &quot; &amp; in_PendingState &amp; &quot;: &quot; &amp; excludedException.ToString()]" sap2010:WorkflowViewState.IdRef="LogMessage_9" />
                                   <InvokeMethod DisplayName="Add failed excluded state update to Errors" MethodName="Add" TargetType="l:Errors" sap2010:WorkflowViewState.IdRef="InvokeMethod_5">
-                                    <InArgument x:TypeArguments="x:String">["[" &amp; Convert.ToString(excludedRow(6)) &amp; "] [" &amp; Convert.ToString(excludedRow(0)) &amp; "] Could not set sent state after " &amp; in_PendingState &amp; ": " &amp; excludedException.Message]</InArgument>
+                                    <InArgument x:TypeArguments="x:String">["[" &amp; Convert.ToString(excludedRow(LOK2239.ExtractColumns.ClassName)) &amp; "] [" &amp; Convert.ToString(excludedRow(LOK2239.ExtractColumns.Name)) &amp; "] Could not set sent state after " &amp; in_PendingState &amp; ": " &amp; excludedException.Message]</InArgument>
                                   </InvokeMethod>
                                 </Sequence>
                               </ActivityAction>
@@ -173,7 +173,7 @@
                         <DelegateInArgument x:TypeArguments="sd:DataRow" Name="printedRow" />
                       </ActivityAction.Argument>
                       <Sequence DisplayName="Mark one already printed student" sap2010:WorkflowViewState.IdRef="Sequence_19">
-                        <ui:LogMessage DisplayName="Log already printed letter" Level="Warn" Message="[&quot;[&quot; &amp; Convert.ToString(printedRow(6)) &amp; &quot;] [&quot; &amp; Convert.ToString(printedRow(0)) &amp; &quot;] &quot; &amp; in_PendingState &amp; &quot; letter was already printed on an earlier run; marking as sent without printing again.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_11" />
+                        <ui:LogMessage DisplayName="Log already printed letter" Level="Warn" Message="[&quot;[&quot; &amp; Convert.ToString(printedRow(LOK2239.ExtractColumns.ClassName)) &amp; &quot;] [&quot; &amp; Convert.ToString(printedRow(LOK2239.ExtractColumns.Name)) &amp; &quot;] &quot; &amp; in_PendingState &amp; &quot; letter was already printed on an earlier run; marking as sent without printing again.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_11" />
                         <TryCatch DisplayName="Continue if the already printed student's state update fails" sap2010:WorkflowViewState.IdRef="TryCatch_4">
                           <TryCatch.Try>
                             <Sequence DisplayName="Update already printed student's saved state" sap2010:WorkflowViewState.IdRef="Sequence_20">
@@ -194,9 +194,9 @@
                                   <DelegateInArgument x:TypeArguments="s:Exception" Name="printedException" />
                                 </ActivityAction.Argument>
                                 <Sequence DisplayName="Report failed already printed state update" sap2010:WorkflowViewState.IdRef="Sequence_21">
-                                  <ui:LogMessage DisplayName="Log failed already printed state update" Level="Error" Message="[&quot;[&quot; &amp; Convert.ToString(printedRow(6)) &amp; &quot;] [&quot; &amp; Convert.ToString(printedRow(0)) &amp; &quot;] Could not set sent state after &quot; &amp; in_PendingState &amp; &quot;: &quot; &amp; printedException.ToString()]" sap2010:WorkflowViewState.IdRef="LogMessage_12" />
+                                  <ui:LogMessage DisplayName="Log failed already printed state update" Level="Error" Message="[&quot;[&quot; &amp; Convert.ToString(printedRow(LOK2239.ExtractColumns.ClassName)) &amp; &quot;] [&quot; &amp; Convert.ToString(printedRow(LOK2239.ExtractColumns.Name)) &amp; &quot;] Could not set sent state after &quot; &amp; in_PendingState &amp; &quot;: &quot; &amp; printedException.ToString()]" sap2010:WorkflowViewState.IdRef="LogMessage_12" />
                                   <InvokeMethod DisplayName="Add failed already printed state update to Errors" MethodName="Add" TargetType="l:Errors" sap2010:WorkflowViewState.IdRef="InvokeMethod_8">
-                                    <InArgument x:TypeArguments="x:String">["[" &amp; Convert.ToString(printedRow(6)) &amp; "] [" &amp; Convert.ToString(printedRow(0)) &amp; "] Could not set sent state after " &amp; in_PendingState &amp; ": " &amp; printedException.Message]</InArgument>
+                                    <InArgument x:TypeArguments="x:String">["[" &amp; Convert.ToString(printedRow(LOK2239.ExtractColumns.ClassName)) &amp; "] [" &amp; Convert.ToString(printedRow(LOK2239.ExtractColumns.Name)) &amp; "] Could not set sent state after " &amp; in_PendingState &amp; ": " &amp; printedException.Message]</InArgument>
                                   </InvokeMethod>
                                 </Sequence>
                               </ActivityAction>
@@ -311,9 +311,9 @@
                                                 <DelegateInArgument x:TypeArguments="s:Exception" Name="studentException" />
                                               </ActivityAction.Argument>
                                               <Sequence DisplayName="Report failed state update" sap2010:WorkflowViewState.IdRef="Sequence_10">
-                                                <ui:LogMessage DisplayName="Log failed state update" Level="Error" Message="[&quot;[&quot; &amp; Convert.ToString(sentRow(6)) &amp; &quot;] [&quot; &amp; Convert.ToString(sentRow(0)) &amp; &quot;] Could not set sent state after &quot; &amp; in_PendingState &amp; &quot;: &quot; &amp; studentException.ToString()]" sap2010:WorkflowViewState.IdRef="LogMessage_5" />
+                                                <ui:LogMessage DisplayName="Log failed state update" Level="Error" Message="[&quot;[&quot; &amp; Convert.ToString(sentRow(LOK2239.ExtractColumns.ClassName)) &amp; &quot;] [&quot; &amp; Convert.ToString(sentRow(LOK2239.ExtractColumns.Name)) &amp; &quot;] Could not set sent state after &quot; &amp; in_PendingState &amp; &quot;: &quot; &amp; studentException.ToString()]" sap2010:WorkflowViewState.IdRef="LogMessage_5" />
                                                 <InvokeMethod DisplayName="Add failed state update to Errors" MethodName="Add" TargetType="l:Errors" sap2010:WorkflowViewState.IdRef="InvokeMethod_1">
-                                                  <InArgument x:TypeArguments="x:String">["[" &amp; Convert.ToString(sentRow(6)) &amp; "] [" &amp; Convert.ToString(sentRow(0)) &amp; "] Could not set sent state after " &amp; in_PendingState &amp; ": " &amp; studentException.Message]</InArgument>
+                                                  <InArgument x:TypeArguments="x:String">["[" &amp; Convert.ToString(sentRow(LOK2239.ExtractColumns.ClassName)) &amp; "] [" &amp; Convert.ToString(sentRow(LOK2239.ExtractColumns.Name)) &amp; "] Could not set sent state after " &amp; in_PendingState &amp; ": " &amp; studentException.Message]</InArgument>
                                                 </InvokeMethod>
                                               </Sequence>
                                             </ActivityAction>

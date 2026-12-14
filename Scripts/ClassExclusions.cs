@@ -42,12 +42,12 @@ namespace LOK2239
 
         public static bool IsExcluded(string className) => excluded.Contains(Normalize(className));
 
-        // Rows of the absence extract whose class (column G) is not excluded.
+        // Rows of the absence extract whose class (Holdårsnavn) is not excluded.
         public static DataTable WithoutExcludedClasses(DataTable extract)
         {
             DataTable kept = extract.Clone();
             foreach (DataRow row in extract.Rows)
-                if (!IsExcluded(Convert.ToString(row[6]))) kept.ImportRow(row);
+                if (!IsExcluded(ExtractColumns.Text(row, ExtractColumns.ClassName))) kept.ImportRow(row);
             return kept;
         }
 

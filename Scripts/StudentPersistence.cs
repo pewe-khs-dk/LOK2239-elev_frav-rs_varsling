@@ -39,7 +39,7 @@ namespace LOK2239
         public static decimal ReadNumber(object value)
         {
             if (value == null || value == DBNull.Value) throw new FormatException("A required absence number is missing.");
-            // Excel numeric cells are numbers; column O is TEXT/TEKST formatted using Danish separators.
+            // Excel numeric cells are numbers; "Fravær flet" is text with Danish separators ("27,50").
             return value is string text
                 ? decimal.Parse(text.Trim(), NumberStyles.Number, CultureInfo.GetCultureInfo("da-DK"))
                 : Convert.ToDecimal(value, CultureInfo.InvariantCulture);

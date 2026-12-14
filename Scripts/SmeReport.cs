@@ -18,10 +18,10 @@ namespace LOK2239
         private static readonly List<string> excludedStudents = new();
         private static readonly List<(string Name, string ClassName, List<StudentAction> Letters)> sentLetters = new();
 
-        // Column A of a pending workbook is the student name (Navn).
+        // Navn column of a pending workbook row.
         public static void AddExcludedStudent(DataRow pendingRow)
         {
-            string name = Convert.ToString(pendingRow[0])?.Trim() ?? "";
+            string name = ExtractColumns.Text(pendingRow, ExtractColumns.Name);
             if (name.Length > 0 && !excludedStudents.Contains(name, StringComparer.OrdinalIgnoreCase)) excludedStudents.Add(name);
         }
 
@@ -67,11 +67,11 @@ namespace LOK2239
         // Letters that stay pending after this run (IMS print failed, no letter template, ...). They are retried next run.
         private static readonly List<(string PendingState, string Reason, string Name, string ClassName)> notSent = new();
 
-        // Columns A (name) and G (class) of a pending workbook row.
+        // Navn and Holdårsnavn of a pending workbook row.
         public static void AddNotSent(string pendingState, DataRow[] rows, string reason)
         {
             foreach (DataRow row in rows)
-                notSent.Add((pendingState, reason, Convert.ToString(row[0])?.Trim(), Convert.ToString(row[6])?.Trim()));
+                notSent.Add((pendingState, reason, ExtractColumns.Text(row, ExtractColumns.Name), ExtractColumns.Text(row, ExtractColumns.ClassName)));
         }
 
         // A simple bordered table; cells are already-encoded HTML.

@@ -21,13 +21,13 @@ namespace LOK2239
     {
         public static List<LetterRecipient> List { get; } = new();
 
-        // Pending workbook row: column A name, G class, plus the Lectio ID column.
+        // Pending workbook row (read by column name).
         public static void Add(DataRow row, string pendingState) =>
             List.Add(new LetterRecipient
             {
                 StudentId = ExtractColumns.StudentIdOf(row),
-                ClassName = Convert.ToString(row[6])?.Trim(),
-                StudentName = Convert.ToString(row[0])?.Trim(),
+                ClassName = ExtractColumns.Text(row, ExtractColumns.ClassName),
+                StudentName = ExtractColumns.Text(row, ExtractColumns.Name),
                 State = PendingSanctionDelivery.SentState(Enum.Parse<StudentState>(pendingState)),
             });
     }

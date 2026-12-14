@@ -65,9 +65,9 @@ namespace LOK2239
                 ? File.ReadAllLines(PrintedLogPath()).Where(line => line.Contains(';')).Select(line => line.Substring(line.IndexOf(';') + 1)).ToHashSet()
                 : new HashSet<string>();
 
-        // Column B is the CPR and column G the class.
+        // Key from CPR and class (read by column name).
         private static string PrintedKey(DataRow row, string pendingState) =>
-            pendingState + ";" + StudentPersistence.Hash(Convert.ToString(row[1])?.Trim() + "|" + Convert.ToString(row[6])?.Trim());
+            pendingState + ";" + StudentPersistence.Hash(ExtractColumns.Text(row, ExtractColumns.Cpr) + "|" + ExtractColumns.Text(row, ExtractColumns.ClassName));
 
         // Students listed here (column 'Elev navn') get no letter; everything else about them is processed as normal.
         public const string ExclusionListFileName = "Fremmøde - elever der udelades.xlsx";
@@ -83,9 +83,9 @@ namespace LOK2239
                 .Where(name => name.Length > 0).Distinct().ToList();
         }
 
-        // Column A of a pending workbook is the student name (Navn).
+        // Navn column of a pending workbook row.
         public static bool IsExcluded(List<string> excludedNames, DataRow pendingRow) =>
-            excludedNames.Contains(NormalizeName(Convert.ToString(pendingRow[0])));
+            excludedNames.Contains(NormalizeName(ExtractColumns.Text(pendingRow, ExtractColumns.Name)));
 
         public static DataRow[] ExcludedRows(DataTable pendingRows, List<string> excludedNames) =>
             pendingRows.Rows.Cast<DataRow>().Where(row => IsExcluded(excludedNames, row)).ToArray();
@@ -121,7 +121,7 @@ namespace LOK2239
         }
 
         public static string ExcludedMessage(DataRow pendingRow, string templatePath) =>
-            $"Elev {Convert.ToString(pendingRow[0])?.Trim()} er i udeladelseslisten og vil ikke modtage brev {Path.GetFileNameWithoutExtension(templatePath)}";
+            $"Elev {ExtractColumns.Text(pendingRow, ExtractColumns.Name)} er i udeladelseslisten og vil ikke modtage brev {Path.GetFileNameWithoutExtension(templatePath)}";
 
         // Case-insensitive, ignores extra spaces.
         private static string NormalizeName(string name) =>

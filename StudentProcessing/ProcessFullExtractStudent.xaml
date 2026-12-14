@@ -76,7 +76,7 @@
               <OutArgument x:TypeArguments="l:ClassStudent">[student]</OutArgument>
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
-              <InArgument x:TypeArguments="l:ClassStudent">[New LOK2239.ClassStudent With {.StudentName = Convert.ToString(in_Row(0)), .StudentCpr = Convert.ToString(in_Row(1)), .ClassName = Convert.ToString(in_Row(6)), .StudentId = LOK2239.ExtractColumns.StudentIdOf(in_Row)}]</InArgument>
+              <InArgument x:TypeArguments="l:ClassStudent">[New LOK2239.ClassStudent With {.StudentName = Convert.ToString(in_Row(LOK2239.ExtractColumns.Name)), .StudentCpr = Convert.ToString(in_Row(LOK2239.ExtractColumns.Cpr)), .ClassName = Convert.ToString(in_Row(LOK2239.ExtractColumns.ClassName)), .StudentId = LOK2239.ExtractColumns.StudentIdOf(in_Row)}]</InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
           <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2">
@@ -92,7 +92,7 @@
               <OutArgument x:TypeArguments="x:Decimal">[heldModules]</OutArgument>
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
-              <InArgument x:TypeArguments="x:Decimal">[LOK2239.StudentPersistence.ReadNumber(in_Row(10))]</InArgument>
+              <InArgument x:TypeArguments="x:Decimal">[LOK2239.StudentPersistence.ReadNumber(in_Row(LOK2239.ExtractColumns.HeldModules))]</InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
           <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_4">
@@ -100,7 +100,7 @@
               <OutArgument x:TypeArguments="x:Decimal">[absenceModules]</OutArgument>
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
-              <InArgument x:TypeArguments="x:Decimal">[LOK2239.StudentPersistence.ReadNumber(in_Row(11))]</InArgument>
+              <InArgument x:TypeArguments="x:Decimal">[LOK2239.StudentPersistence.ReadNumber(in_Row(LOK2239.ExtractColumns.AbsenceModules))]</InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
           <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_5">
@@ -137,7 +137,7 @@
               <InArgument x:TypeArguments="l:ClassStudent">[LOK2239.StudentPersistence.FromJson(studentJson)]</InArgument>
             </Assign.Value>
           </Assign>
-          <If Condition="[student.StudentCpr &lt;&gt; Convert.ToString(in_Row(1)) OrElse student.ClassName &lt;&gt; Convert.ToString(in_Row(6))]" DisplayName="Saved JSON identity differs from the extract?" sap:VirtualizedContainerService.HintSize="550,337" sap2010:WorkflowViewState.IdRef="If_2">
+          <If Condition="[student.StudentCpr &lt;&gt; Convert.ToString(in_Row(LOK2239.ExtractColumns.Cpr)) OrElse student.ClassName &lt;&gt; Convert.ToString(in_Row(LOK2239.ExtractColumns.ClassName))]" DisplayName="Saved JSON identity differs from the extract?" sap:VirtualizedContainerService.HintSize="550,337" sap2010:WorkflowViewState.IdRef="If_2">
             <If.Then>
               <Sequence DisplayName="Reject mismatched saved identity" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_3">
                 <sap:WorkflowViewStateService.ViewState>
@@ -170,7 +170,7 @@
         </Sequence>
       </If.Then>
       <If.Else>
-        <Sequence sap2010:Annotation.AnnotationText="No previous violation. Check from school year start." DisplayName="Check the first violation using column O" sap:VirtualizedContainerService.HintSize="584,963" sap2010:WorkflowViewState.IdRef="Sequence_4">
+        <Sequence sap2010:Annotation.AnnotationText="No previous violation. Check from school year start." DisplayName="Check the first violation using Fravær flet" sap:VirtualizedContainerService.HintSize="584,963" sap2010:WorkflowViewState.IdRef="Sequence_4">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -194,12 +194,12 @@
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <Assign DisplayName="Read first-violation percentage from column O" sap:VirtualizedContainerService.HintSize="514,175" sap2010:WorkflowViewState.IdRef="Assign_2">
+                <Assign DisplayName="Read first-violation percentage (Fravær flet)" sap:VirtualizedContainerService.HintSize="514,175" sap2010:WorkflowViewState.IdRef="Assign_2">
                   <Assign.To>
                     <OutArgument x:TypeArguments="x:Decimal">[absencePercentage]</OutArgument>
                   </Assign.To>
                   <Assign.Value>
-                    <InArgument x:TypeArguments="x:Decimal">[LOK2239.StudentPersistence.ReadNumber(in_Row(14))]</InArgument>
+                    <InArgument x:TypeArguments="x:Decimal">[LOK2239.StudentPersistence.ReadNumber(in_Row(LOK2239.ExtractColumns.PercentageText))]</InArgument>
                   </Assign.Value>
                 </Assign>
                 <ui:InvokeWorkflowFile DisplayName="Record diagnostic values for the first check" WorkflowFileName="StudentProcessing\RecordStudentCheck.xaml" UnSafe="False" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3">
@@ -264,7 +264,7 @@
               <InArgument x:TypeArguments="x:Decimal" x:Key="in_HeldModules">[heldModules]</InArgument>
               <InArgument x:TypeArguments="x:Decimal" x:Key="in_AbsenceModules">[absenceModules]</InArgument>
               <InArgument x:TypeArguments="x:Decimal" x:Key="in_AbsencePercentage">[absencePercentage]</InArgument>
-              <InArgument x:TypeArguments="x:Decimal" x:Key="in_AnnualModules">[LOK2239.StudentPersistence.ReadNumber(in_Row(12))]</InArgument>
+              <InArgument x:TypeArguments="x:Decimal" x:Key="in_AnnualModules">[LOK2239.StudentPersistence.ReadNumber(in_Row(LOK2239.ExtractColumns.YearModules))]</InArgument>
             </ui:InvokeWorkflowFile.Arguments>
           </ui:InvokeWorkflowFile>
           <ui:LogMessage DisplayName="Log saved student violation and pending state" sap:VirtualizedContainerService.HintSize="417,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;[&quot; &amp; student.ClassName &amp; &quot;] &quot; &amp; If(hadSavedJson, &quot;Student (&quot; &amp; student.StudentName &amp; &quot;) had a new violation with absence &gt; 25%, saving JSON with state &quot;, &quot;Found new student (&quot; &amp; student.StudentName &amp; &quot;) in violation with absence &gt; 25%, saving JSON with state &quot;) &amp; student.State.ToString()]" />

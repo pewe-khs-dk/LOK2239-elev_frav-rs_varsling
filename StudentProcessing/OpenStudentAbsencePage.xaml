@@ -1,13 +1,17 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="StudentProcessing_OpenStudentAbsencePage" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:l="clr-namespace:LOK2239;assembly=LOK2239 elev_fraværs_varsling.Core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:sdr="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sdr1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="StudentProcessing_OpenStudentAbsencePage" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:l="clr-namespace:LOK2239;assembly=LOK2239 elev_fraværs_varsling.Core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="in_Recipient" Type="InArgument(l:LetterRecipient)" />
   </x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
       <x:String>GlobalVariablesNamespace</x:String>
       <x:String>LOK2239</x:String>
       <x:String>Microsoft.VisualBasic</x:String>
       <x:String>System</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
       <x:String>System.Data</x:String>
       <x:String>System.Linq</x:String>
       <x:String>UiPath.Core</x:String>
@@ -35,6 +39,11 @@
       <Variable x:TypeArguments="x:String" Name="studentId" />
       <Variable x:TypeArguments="x:String" Name="studentLabel" />
     </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
     <ui:MultipleAssign DisplayName="Read student ID and name" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
       <ui:MultipleAssign.AssignOperations>
         <scg:List x:TypeArguments="ui:AssignOperation" Capacity="2">
@@ -60,8 +69,8 @@
     <If Condition="[String.IsNullOrEmpty(studentId)]" DisplayName="Student has no Lectio ID?" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Then>
         <Sequence DisplayName="Report missing Lectio ID" sap2010:WorkflowViewState.IdRef="Sequence_2">
-          <ui:LogMessage DisplayName="Log missing Lectio ID" Level="Warn" Message="[studentLabel &amp; &quot; has no Lectio ID; absence page not opened.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_1" />
-          <InvokeMethod DisplayName="Add missing Lectio ID to Errors" MethodName="Add" TargetType="l:Errors" sap2010:WorkflowViewState.IdRef="InvokeMethod_1">
+          <ui:LogMessage DisplayName="Log missing Lectio ID" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Warn" Message="[studentLabel &amp; &quot; has no Lectio ID; absence page not opened.&quot;]" />
+          <InvokeMethod DisplayName="Add missing Lectio ID to Errors" sap2010:WorkflowViewState.IdRef="InvokeMethod_1" MethodName="Add" TargetType="l:Errors">
             <InArgument x:TypeArguments="x:String">[studentLabel &amp; " has no Lectio ID; absence page not opened."]</InArgument>
           </InvokeMethod>
         </Sequence>
@@ -70,7 +79,7 @@
         <TryCatch DisplayName="Report failures without stopping the run" sap2010:WorkflowViewState.IdRef="TryCatch_1">
           <TryCatch.Try>
             <Sequence DisplayName="Go to the absence page" sap2010:WorkflowViewState.IdRef="Sequence_3">
-              <ui:LogMessage DisplayName="Log absence page" Level="Info" Message="[studentLabel &amp; &quot; Opening absence page: &quot; &amp; LOK2239.LectioUrls.StudentAbsencePage(studentId)]" sap2010:WorkflowViewState.IdRef="LogMessage_2" />
+              <ui:LogMessage DisplayName="Log absence page" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[studentLabel &amp; &quot; Opening absence page: &quot; &amp; LOK2239.LectioUrls.StudentAbsencePage(studentId)]" />
               <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use logged-in Lectio browser" HealingAgentBehavior="Job" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InUiElement="[GlobalVariablesNamespace.GlobalVariables.global_browser]" InteractionMode="DebuggerApi" OpenMode="Never" ScopeGuid="5e0f6b2a-6f43-4d8e-9b0c-2f7f1f6a9c31" Version="V2">
                 <uix:NApplicationCard.Body>
                   <ActivityAction x:TypeArguments="x:Object">
@@ -84,9 +93,9 @@
                   </ActivityAction>
                 </uix:NApplicationCard.Body>
                 <uix:NApplicationCard.OCREngine>
-                  <ActivityFunc x:TypeArguments="sdr:Image, scg:IEnumerable(scg:KeyValuePair(sdr1:Rectangle, x:String))">
+                  <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
                     <ActivityFunc.Argument>
-                      <DelegateInArgument x:TypeArguments="sdr:Image" Name="Image" />
+                      <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
                     </ActivityFunc.Argument>
                   </ActivityFunc>
                 </uix:NApplicationCard.OCREngine>
@@ -103,8 +112,8 @@
                   <DelegateInArgument x:TypeArguments="s:Exception" Name="pageException" />
                 </ActivityAction.Argument>
                 <Sequence DisplayName="Report failed page" sap2010:WorkflowViewState.IdRef="Sequence_5">
-                  <ui:LogMessage DisplayName="Log failed absence page" Level="Error" Message="[studentLabel &amp; &quot; Could not open the absence page: &quot; &amp; pageException.ToString()]" sap2010:WorkflowViewState.IdRef="LogMessage_3" />
-                  <InvokeMethod DisplayName="Add failed absence page to Errors" MethodName="Add" TargetType="l:Errors" sap2010:WorkflowViewState.IdRef="InvokeMethod_2">
+                  <ui:LogMessage DisplayName="Log failed absence page" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Error" Message="[studentLabel &amp; &quot; Could not open the absence page: &quot; &amp; pageException.ToString()]" />
+                  <InvokeMethod DisplayName="Add failed absence page to Errors" sap2010:WorkflowViewState.IdRef="InvokeMethod_2" MethodName="Add" TargetType="l:Errors">
                     <InArgument x:TypeArguments="x:String">[studentLabel &amp; " Could not open the absence page: " &amp; pageException.Message]</InArgument>
                   </InvokeMethod>
                 </Sequence>

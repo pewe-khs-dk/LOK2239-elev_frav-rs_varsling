@@ -70,28 +70,28 @@
         <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
           <ui:FilterOperationArgument Operand="{x:Null}" BooleanOperator="And" Operator="EMPTY">
             <ui:FilterOperationArgument.Column>
-              <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+              <InArgument x:TypeArguments="x:String">[LOK2239.ExtractColumns.Name]</InArgument>
             </ui:FilterOperationArgument.Column>
           </ui:FilterOperationArgument>
           <ui:FilterOperationArgument Operand="{x:Null}" BooleanOperator="And" Operator="EMPTY">
             <ui:FilterOperationArgument.Column>
-              <InArgument x:TypeArguments="x:Int32">[6]</InArgument>
+              <InArgument x:TypeArguments="x:String">[LOK2239.ExtractColumns.ClassName]</InArgument>
             </ui:FilterOperationArgument.Column>
           </ui:FilterOperationArgument>
           <ui:FilterOperationArgument Operand="{x:Null}" BooleanOperator="And" Operator="EMPTY">
             <ui:FilterOperationArgument.Column>
-              <InArgument x:TypeArguments="x:Int32">[7]</InArgument>
+              <InArgument x:TypeArguments="x:String">[LOK2239.ExtractColumns.HeldMinutes]</InArgument>
             </ui:FilterOperationArgument.Column>
           </ui:FilterOperationArgument>
           <ui:FilterOperationArgument Operand="{x:Null}" BooleanOperator="And" Operator="EMPTY">
             <ui:FilterOperationArgument.Column>
-              <InArgument x:TypeArguments="x:Int32">[8]</InArgument>
+              <InArgument x:TypeArguments="x:String">[LOK2239.ExtractColumns.AbsenceMinutes]</InArgument>
             </ui:FilterOperationArgument.Column>
           </ui:FilterOperationArgument>
         </scg:List>
       </ui:FilterDataTable.Filters>
     </ui:FilterDataTable>
-    <If Condition="[dtStudents.Columns.Count &lt; 15]" DisplayName="Extract is missing required calculated columns?" sap:VirtualizedContainerService.HintSize="684,337" sap2010:WorkflowViewState.IdRef="If_1">
+    <If Condition="[LOK2239.ExtractColumns.MissingColumns(dtStudents) &lt;&gt; &quot;&quot;]" DisplayName="Extract is missing required calculated columns?" sap:VirtualizedContainerService.HintSize="684,337" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Then>
         <Sequence DisplayName="Reject an incomplete extract" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_3">
           <sap:WorkflowViewStateService.ViewState>
@@ -99,7 +99,7 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Throw DisplayName="Report missing extract columns" Exception="[New InvalidOperationException(&quot;The full extract must contain columns A:O before processing students.&quot;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_1" />
+          <Throw DisplayName="Report missing extract columns" Exception="[New InvalidOperationException(&quot;The extract with calculated columns is missing columns: &quot; &amp; LOK2239.ExtractColumns.MissingColumns(dtStudents))]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_1" />
         </Sequence>
       </If.Then>
     </If>
@@ -169,7 +169,7 @@
                           <OutArgument x:TypeArguments="x:String">[errorMessage]</OutArgument>
                         </Assign.To>
                         <Assign.Value>
-                          <InArgument x:TypeArguments="x:String">["[" &amp; Convert.ToString(studentRow(6)) &amp; "] Student (" &amp; Convert.ToString(studentRow(0)) &amp; ") failed: " &amp; studentException.Message]</InArgument>
+                          <InArgument x:TypeArguments="x:String">["[" &amp; Convert.ToString(studentRow(LOK2239.ExtractColumns.ClassName)) &amp; "] Student (" &amp; Convert.ToString(studentRow(LOK2239.ExtractColumns.Name)) &amp; ") failed: " &amp; studentException.Message]</InArgument>
                         </Assign.Value>
                       </Assign>
                       <ui:LogMessage DisplayName="Log student processing failure" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Error" Message="[errorMessage &amp; Environment.NewLine &amp; studentException.ToString()]" />
