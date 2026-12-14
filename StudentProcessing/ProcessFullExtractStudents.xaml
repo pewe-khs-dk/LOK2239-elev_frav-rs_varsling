@@ -124,6 +124,14 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
+            <If sap2010:Annotation.AnnotationText="Testing only: Main's in_DebugLimitNumberOfAbsentStudents. Empty or 0 = no limit." Condition="[LOK2239.DebugLimit.Reached]" DisplayName="Debug limit of absent students reached?" sap2010:WorkflowViewState.IdRef="If_2">
+              <If.Then>
+                <Sequence DisplayName="Stop processing students" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                  <ui:LogMessage DisplayName="Log debug limit reached" Level="Warn" Message="[&quot;DEBUG: limit of &quot; &amp; LOK2239.DebugLimit.MaxViolations.ToString() &amp; &quot; new absence violation(s) reached; remaining students are not processed.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_3" />
+                  <ui:Break DisplayName="Stop the student loop" sap2010:WorkflowViewState.IdRef="Break_1" />
+                </Sequence>
+              </If.Then>
+            </If>
             <TryCatch DisplayName="Continue processing if one student fails" sap:VirtualizedContainerService.HintSize="452,475" sap2010:WorkflowViewState.IdRef="TryCatch_1">
               <TryCatch.Try>
                 <Sequence DisplayName="Process student" sap:VirtualizedContainerService.HintSize="450,228" sap2010:WorkflowViewState.IdRef="Sequence_5">

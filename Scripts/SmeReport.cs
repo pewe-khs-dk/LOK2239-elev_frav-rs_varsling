@@ -52,12 +52,7 @@ namespace LOK2239
             if (sentLetters.Count == 0) html.Append("<p style=\"margin:0\"><i>(ingen)</i></p>");
             else SentLettersTable(html);
 
-            // One section per reason, each with a small table of the students.
-            if (notSent.Count == 0)
-            {
-                Heading(html, "Ikke afsendte breve");
-                html.Append("<p style=\"margin:0\"><i>(ingen)</i></p>");
-            }
+            // Only shown when letters failed (e.g. IMS print error, missing letter template): one section per reason.
             foreach (var group in notSent.GroupBy(entry => entry.Reason))
             {
                 Heading(html, $"Ikke afsendte breve, årsag: {Encode(group.Key)}");

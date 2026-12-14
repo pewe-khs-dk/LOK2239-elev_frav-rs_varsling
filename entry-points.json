@@ -12,6 +12,13 @@
             "type": "string",
             "x-default-expression": "\"Full\"",
             "default": "Full"
+          },
+          "in_DebugLimitNumberOfAbsentStudents": {
+            "type": "integer",
+            "minimum": -2147483648,
+            "maximum": 2147483647,
+            "x-default-expression": "10",
+            "default": 10
           }
         },
         "required": []

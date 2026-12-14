@@ -26,8 +26,11 @@ namespace LOK2239
     public static class StudentActions
     {
         // Call after the new pending state and sanction values are set on the student.
-        public static void RecordViolation(ClassStudent student) =>
+        public static void RecordViolation(ClassStudent student)
+        {
             student.Actions.Add(Create(student, StudentActionType.AbsenceViolation));
+            DebugLimit.CountViolation();
+        }
 
         // Call after the sent state is set on the student.
         public static void RecordLetter(ClassStudent student, bool excluded) =>
