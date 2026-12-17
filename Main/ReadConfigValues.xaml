@@ -62,7 +62,7 @@
       <AssemblyReference>System.IO.Packaging</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Read Config Values" sap:VirtualizedContainerService.HintSize="1448,1262" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Read Config Values" sap:VirtualizedContainerService.HintSize="1777,1262" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="strAssetJson" />
     </Sequence.Variables>
@@ -82,7 +82,7 @@
         <InArgument x:TypeArguments="x:String" x:Key="in_strJson">[strAssetJson]</InArgument>
       </ui:InvokeCode.Arguments>
     </ui:InvokeCode>
-    <ui:ReadTextFile File="{x:Null}" Content="[Config.Values.StudentNoteText]" DisplayName="Read Text File" Encoding="65001" FileName="[System.IO.Path.Combine(Config.Values.LetterFolder, &quot;Elev note tekst.txt&quot;)]" sap:VirtualizedContainerService.HintSize="452,124" sap2010:WorkflowViewState.IdRef="ReadTextFile_1" />
+    <ui:ReadTextFile File="{x:Null}" Content="[Config.Values.StudentNoteText]" DisplayName="Read Text File" Encoding="65001" FileName="[System.IO.Path.Combine(Config.Values.LetterFolder, Config.Values.StudentNoteTextName)]" sap:VirtualizedContainerService.HintSize="452,124" sap2010:WorkflowViewState.IdRef="ReadTextFile_1" />
     <If Condition="[String.IsNullOrWhiteSpace(Config.Values.StudentNoteText)]" sap:VirtualizedContainerService.HintSize="452,361" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Then>
         <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_2">
