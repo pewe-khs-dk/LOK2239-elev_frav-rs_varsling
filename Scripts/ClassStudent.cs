@@ -6,9 +6,9 @@ namespace LOK2239
     public class ClassStudent
     {
         public string StudentName { get; set; }
-        public string StudentCpr { get; set; }
         public string ClassName { get; set; }
-        // Lectio "Elev (LectioID)" from the extract. Refreshed on every run; stored with the next save. Used to find the student in Lectio.
+        // Lectio "Elev (LectioID)" from the extract. Identifies the student (file name, matching) and opens the student
+        // in Lectio. CPR is deliberately not stored (GDPR).
         public string StudentId { get; set; }
         public StudentState State { get; set; }
 

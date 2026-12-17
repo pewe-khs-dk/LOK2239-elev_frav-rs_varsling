@@ -10,16 +10,17 @@ namespace LOK2239
 {
     public static class StudentPersistence
     {
-        public static string GetFilePath(string persistenceFolder, string className, string studentName, string studentCpr)
+        // <folder>\<class>_<hash(class)>\<name>_<hash(Lectio ID)>.json
+        public static string GetFilePath(string persistenceFolder, string className, string studentName, string studentId)
         {
             if (string.IsNullOrWhiteSpace(persistenceFolder)) throw new ArgumentException("Persistence folder is missing.");
             if (string.IsNullOrWhiteSpace(className)) throw new ArgumentException("Class name is missing.");
             if (string.IsNullOrWhiteSpace(studentName)) throw new ArgumentException("Student name is missing.");
-            if (string.IsNullOrWhiteSpace(studentCpr)) throw new ArgumentException("Student CPR is missing.");
+            if (string.IsNullOrWhiteSpace(studentId)) throw new ArgumentException("Student has no Lectio ID (Elev (LectioID)).");
 
             return Path.Combine(persistenceFolder,
                 FriendlyName(className) + "_" + Hash(className),
-                FriendlyName(studentName) + "_" + Hash(studentCpr) + ".json");
+                FriendlyName(studentName) + "_" + Hash(studentId.Trim()) + ".json");
         }
 
         public static string ToJson(ClassStudent student)

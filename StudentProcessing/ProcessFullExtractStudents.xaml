@@ -41,8 +41,7 @@
   <Sequence DisplayName="Process all remaining students from the full extract" sap:VirtualizedContainerService.HintSize="1777,1672" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="dtStudents" />
-      <Variable x:TypeArguments="x:Int32" Default="0" Name="failedStudents" />
-    </Sequence.Variables>
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="failedStudents" />    </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -111,8 +110,7 @@
       <Assign.Value>
         <InArgument x:TypeArguments="sd:DataTable">[LOK2239.ClassExclusions.WithoutExcludedClasses(dtStudents)]</InArgument>
       </Assign.Value>
-    </Assign>
-    <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="Process each remaining student and module" sap:VirtualizedContainerService.HintSize="684,666" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[dtStudents.Select()]">
+    </Assign>    <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="Process each remaining student and module" sap:VirtualizedContainerService.HintSize="684,666" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[dtStudents.Select()]">
       <ui:ForEach.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
           <ActivityAction.Argument>

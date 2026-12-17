@@ -44,7 +44,7 @@
         <OutArgument x:TypeArguments="x:String">[studentFilePath]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:String">[LOK2239.StudentPersistence.GetFilePath(in_PersistenceFolder, Convert.ToString(in_Row(LOK2239.ExtractColumns.ClassName)), Convert.ToString(in_Row(LOK2239.ExtractColumns.Name)), Convert.ToString(in_Row(LOK2239.ExtractColumns.Cpr)))]</InArgument>
+        <InArgument x:TypeArguments="x:String">[LOK2239.StudentPersistence.GetFilePath(in_PersistenceFolder, Convert.ToString(in_Row(LOK2239.ExtractColumns.ClassName)), Convert.ToString(in_Row(LOK2239.ExtractColumns.Name)), LOK2239.ExtractColumns.StudentIdOf(in_Row))]</InArgument>
       </Assign.Value>
     </Assign>
     <ui:ReadTextFile File="{x:Null}" Content="[studentJson]" DisplayName="Read saved student JSON" FileName="[studentFilePath]" sap2010:WorkflowViewState.IdRef="ReadTextFile_1" />

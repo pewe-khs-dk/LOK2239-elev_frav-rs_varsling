@@ -76,7 +76,7 @@
               <OutArgument x:TypeArguments="l:ClassStudent">[student]</OutArgument>
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
-              <InArgument x:TypeArguments="l:ClassStudent">[New LOK2239.ClassStudent With {.StudentName = Convert.ToString(in_Row(LOK2239.ExtractColumns.Name)), .StudentCpr = Convert.ToString(in_Row(LOK2239.ExtractColumns.Cpr)), .ClassName = Convert.ToString(in_Row(LOK2239.ExtractColumns.ClassName)), .StudentId = LOK2239.ExtractColumns.StudentIdOf(in_Row)}]</InArgument>
+              <InArgument x:TypeArguments="l:ClassStudent">[New LOK2239.ClassStudent With {.StudentName = Convert.ToString(in_Row(LOK2239.ExtractColumns.Name)), .ClassName = Convert.ToString(in_Row(LOK2239.ExtractColumns.ClassName)), .StudentId = LOK2239.ExtractColumns.StudentIdOf(in_Row)}]</InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
           <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2">
@@ -84,7 +84,7 @@
               <OutArgument x:TypeArguments="x:String">[studentFilePath]</OutArgument>
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
-              <InArgument x:TypeArguments="x:String">[LOK2239.StudentPersistence.GetFilePath(in_PersistenceFolder, student.ClassName, student.StudentName, student.StudentCpr)]</InArgument>
+              <InArgument x:TypeArguments="x:String">[LOK2239.StudentPersistence.GetFilePath(in_PersistenceFolder, student.ClassName, student.StudentName, student.StudentId)]</InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
           <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_3">
@@ -137,7 +137,7 @@
               <InArgument x:TypeArguments="l:ClassStudent">[LOK2239.StudentPersistence.FromJson(studentJson)]</InArgument>
             </Assign.Value>
           </Assign>
-          <If Condition="[student.StudentCpr &lt;&gt; Convert.ToString(in_Row(LOK2239.ExtractColumns.Cpr)) OrElse student.ClassName &lt;&gt; Convert.ToString(in_Row(LOK2239.ExtractColumns.ClassName))]" DisplayName="Saved JSON identity differs from the extract?" sap:VirtualizedContainerService.HintSize="550,337" sap2010:WorkflowViewState.IdRef="If_2">
+          <If Condition="[student.StudentId &lt;&gt; LOK2239.ExtractColumns.StudentIdOf(in_Row) OrElse student.ClassName &lt;&gt; Convert.ToString(in_Row(LOK2239.ExtractColumns.ClassName))]" DisplayName="Saved JSON identity differs from the extract?" sap:VirtualizedContainerService.HintSize="550,337" sap2010:WorkflowViewState.IdRef="If_2">
             <If.Then>
               <Sequence DisplayName="Reject mismatched saved identity" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_3">
                 <sap:WorkflowViewStateService.ViewState>
@@ -145,11 +145,11 @@
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <Throw DisplayName="Report mismatched student JSON" Exception="[New InvalidOperationException(&quot;Saved student JSON does not match the student and module in the extract. CPR number mismatch.&quot;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                <Throw DisplayName="Report mismatched student JSON" Exception="[New InvalidOperationException(&quot;Saved student JSON does not match the student and module in the extract. Lectio ID or class mismatch.&quot;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_1" />
               </Sequence>
             </If.Then>
           </If>
-          <Assign sap2010:Annotation.AnnotationText="Students saved before Elev (LectioID) was added get it here; it is stored with the next save." DisplayName="Refresh Elev (LectioID) from the extract" sap2010:WorkflowViewState.IdRef="Assign_9">
+          <Assign sap2010:Annotation.AnnotationText="Same value as in the file (the file is found by Lectio ID)." DisplayName="Refresh Elev (LectioID) from the extract" sap2010:WorkflowViewState.IdRef="Assign_9">
             <Assign.To>
               <OutArgument x:TypeArguments="x:String">[student.StudentId]</OutArgument>
             </Assign.To>

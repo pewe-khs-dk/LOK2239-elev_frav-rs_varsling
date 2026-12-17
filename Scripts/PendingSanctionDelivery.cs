@@ -65,9 +65,9 @@ namespace LOK2239
                 ? File.ReadAllLines(PrintedLogPath()).Where(line => line.Contains(';')).Select(line => line.Substring(line.IndexOf(';') + 1)).ToHashSet()
                 : new HashSet<string>();
 
-        // Key from CPR and class (read by column name).
+        // Key from Lectio ID and class (read by column name).
         private static string PrintedKey(DataRow row, string pendingState) =>
-            pendingState + ";" + StudentPersistence.Hash(ExtractColumns.Text(row, ExtractColumns.Cpr) + "|" + ExtractColumns.Text(row, ExtractColumns.ClassName));
+            pendingState + ";" + StudentPersistence.Hash(ExtractColumns.StudentIdOf(row) + "|" + ExtractColumns.Text(row, ExtractColumns.ClassName));
 
         // Students listed here (column 'Elev navn') get no letter; everything else about them is processed as normal.
         public const string ExclusionListFileName = "Fremmøde - elever der udelades.xlsx";

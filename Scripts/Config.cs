@@ -18,6 +18,7 @@ namespace LOK2239
         public string Letter1Name;
         public string Letter2Name;
         public string Letter3Name;
+        public string StudentNoteText;
     }
     
     public static class Config

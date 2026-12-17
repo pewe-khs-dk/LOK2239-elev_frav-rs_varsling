@@ -43,10 +43,10 @@ namespace LOK2239
             var index = new Dictionary<string, DataRow>(StringComparer.Ordinal);
             foreach (DataRow row in source.Rows)
             {
-                string cpr = Convert.ToString(row[C.Cpr]);
+                string studentId = C.StudentIdOf(row);
                 string className = Convert.ToString(row[C.ClassName]);
-                if (string.IsNullOrWhiteSpace(cpr) && string.IsNullOrWhiteSpace(className)) continue;
-                string key = IdentityKey(cpr, className);
+                if (string.IsNullOrEmpty(studentId) || string.IsNullOrWhiteSpace(className)) continue;
+                string key = IdentityKey(studentId, className);
                 if (!index.TryAdd(key, row)) index[key] = null; // A duplicate must never choose an arbitrary source row.
             }
             return index;
@@ -58,10 +58,10 @@ namespace LOK2239
             if (!student.SanctionPeriodHeldModuleCount.HasValue || !student.SanctionPeriodAbsenceModuleCount.HasValue
                 || !student.SanctionYearModuleCount.HasValue)
                 throw new InvalidOperationException("Pending student has no complete sanction-period export snapshot. Manual backfill is required.");
-            if (!sourceIndex.TryGetValue(IdentityKey(student.StudentCpr, student.ClassName), out DataRow sourceRow))
-                throw new InvalidOperationException("Pending student has no matching CPR and class in the enriched extract.");
+            if (!sourceIndex.TryGetValue(IdentityKey(student.StudentId, student.ClassName), out DataRow sourceRow))
+                throw new InvalidOperationException("Pending student has no matching Lectio ID and class in the enriched extract.");
             if (sourceRow == null)
-                throw new InvalidOperationException("Pending student has multiple matching CPR and class rows in the enriched extract.");
+                throw new InvalidOperationException("Pending student has multiple matching Lectio ID and class rows in the enriched extract.");
 
             var danish = CultureInfo.GetCultureInfo("da-DK");
             DataRow row = table.NewRow();
@@ -79,7 +79,7 @@ namespace LOK2239
             row[LetterDate] = DateTime.Today.ToString("dd-MM-yyyy", danish);
             // The date the numbers were counted (the sanction date), also when a letter is re-sent on a later run.
             row[CountDate] = (student.LastSanctionDate ?? DateOnly.FromDateTime(DateTime.Today)).ToString("d. MMMM yyyy", danish);
-            row[C.StudentId] = C.StudentIdOf(sourceRow) ?? student.StudentId ?? "";
+            row[C.StudentId] = student.StudentId;
             return row.ItemArray;
         }
 
@@ -91,6 +91,6 @@ namespace LOK2239
                 ? minutes : Convert.ChangeType(minutes, columnType, CultureInfo.InvariantCulture);
         }
 
-        private static string IdentityKey(string cpr, string className) => JsonConvert.SerializeObject(new[] { cpr, className });
+        private static string IdentityKey(string studentId, string className) => JsonConvert.SerializeObject(new[] { studentId?.Trim(), className });
     }
 }
