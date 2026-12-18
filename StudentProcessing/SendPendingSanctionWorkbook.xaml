@@ -264,7 +264,7 @@
                                   <OutArgument x:TypeArguments="x:String">[mergedPath]</OutArgument>
                                 </Assign.To>
                                 <Assign.Value>
-                                  <InArgument x:TypeArguments="x:String">[Path.Combine(mergedLettersFolder, in_PendingState &amp; "_" &amp; runDate &amp; "_batch" &amp; (batchIndex + 1).ToString("00") &amp; "of" &amp; imsBatches.Count.ToString("00") &amp; ".docx")]</InArgument>
+                                  <InArgument x:TypeArguments="x:String">[Path.Combine(mergedLettersFolder, LOK2239.PendingSanctionDelivery.MergedLetterFileName(in_PendingState, batchIndex + 1, imsBatches.Count, runDate))]</InArgument>
                                 </Assign.Value>
                               </Assign>
                               <InvokeMethod sap2010:Annotation.AnnotationText="Word mail merge of this batch's workbook rows into one document. UiPath Word activities have no mail merge, so this uses Word itself (Word must be installed)." DisplayName="Merge batch rows into one Word document" MethodName="MergeLetters" TargetType="l:PendingSanctionDelivery" sap2010:WorkflowViewState.IdRef="InvokeMethod_3">

@@ -131,6 +131,21 @@ namespace LOK2239
         public static string MergedLettersFolder(string workbookPath) =>
             Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(workbookPath)), "MergedLetters");
 
+        // Merged Word document for one IMS batch, readable for office staff, e.g. "Brev 1_batch_01_af_02_dato_2026_12_18_kl_143012.docx".
+        // runStamp is "yyyy-MM-dd_HHmmss"; the time keeps a second run on the same day from overwriting the first run's letters.
+        public static string MergedLetterFileName(string pendingState, int batchNumber, int batchCount, string runStamp)
+        {
+            string letter = pendingState switch
+            {
+                nameof(StudentState.Letter1Pending) => "Brev 1",
+                nameof(StudentState.Letter2Pending) => "Brev 2",
+                nameof(StudentState.Letter3Pending) => "Brev 3",
+                _ => pendingState,
+            };
+            string[] dateAndTime = runStamp.Split('_');
+            return $"{letter}_batch_{batchNumber:00}_af_{batchCount:00}_dato_{dateAndTime[0].Replace('-', '_')}_kl_{dateAndTime[1]}.docx";
+        }
+
         // Danish reason for the SME mail when a batch fails. Any other failure is reported as an IMS print failure;
         // the details are in the error mail and the log.
         public static string NotSentReason(Exception failure, string templatePath) =>
