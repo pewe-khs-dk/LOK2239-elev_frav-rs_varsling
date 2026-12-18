@@ -169,7 +169,7 @@
       <AssemblyReference>WindowsBase</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="SendEmail" sap:VirtualizedContainerService.HintSize="1777,1719" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="SendEmail" sap:VirtualizedContainerService.HintSize="1781,1719" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -190,10 +190,10 @@
             </Assign.To>
             <Assign.Value>
               <InArgument x:TypeArguments="x:String" xml:space="preserve">["&lt;b style='color:red;'&gt;Dette er en testkørsel, ingen ændringer er udført, og ingen breve er afsendt.&lt;/b&gt;&lt;br&gt;" &amp;
-"Er du ikke tilfreds med resultatet, kan du kontakte IT og bede dem om at afbryde den endelige kørsel (udføres om 7 dage).&lt;br&gt;" &amp;
+"Er du ikke tilfreds med resultatet, kan du kontakte IT og bede dem om at afbryde den endelige kørsel (udføres om 7 dage).&lt;br&gt;&lt;br&gt;" &amp;
 "Bemærk at resultatet af den endelige kørsel kan indeholde forskelle, da der er nogle dage imellem kørslerne.&lt;br&gt;&lt;br&gt;"  &amp;
  "Denne e-mail er sendt til " &amp; LOK2239.Config.Values.EmailAddressOnPreview &amp;
-"&lt;br&gt;----------------------------------------------------------------------------&lt;br&gt;&lt;br&gt;" &amp;
+"&lt;br&gt;----------------------------------------------------------------------------------------------------------&lt;br&gt;&lt;br&gt;" &amp;
 in_Body]</InArgument>
             </Assign.Value>
           </Assign>

@@ -50,7 +50,8 @@ namespace LOK2239
             Heading(html, "Elever der udelades");
             Bullets(html, excludedStudents.Select(Encode).ToList(), MissingFileText(PendingSanctionDelivery.ExclusionListPath()));
 
-            Heading(html, "Afsendte breve");
+            // Preview sends nothing: the letters of this run would be sent in a Full run.
+            Heading(html, ExecutionMode.IsPreview ? "Elever der ville modtage brev" : "Afsendte breve");
             if (sentLetters.Count == 0) html.Append("<p style=\"margin:0\"><i>(ingen)</i></p>");
             else SentLettersTable(html);
 
@@ -122,7 +123,7 @@ namespace LOK2239
         {
             string status = letter.Type == StudentActionType.LetterExcluded
                 ? "<span style=\"color:#b35900\"><b>Udeladt</b></span> (udeladelsesliste)"
-                : isLatest ? "<span style=\"color:#2e7d32\"><b>Afsendt</b></span>" : "<b>Afsendt</b>";
+                : isLatest ? $"<span style=\"color:#2e7d32\"><b>{(ExecutionMode.IsPreview ? "Afsendes" : "Afsendt")}</b></span>" : "<b>Afsendt</b>"; // Earlier letters were really sent.
             return $"<div style=\"color:{(isLatest ? "#222" : "#888")}\">{status} {StudentActionText.Date(letter)}<br>" +
                    $"Fravær: {Encode(StudentActionText.Percentage(letter))}<br>" +
                    $"Moduler: {Encode(StudentActionText.Modules(letter))}<br>" +

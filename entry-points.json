@@ -10,8 +10,8 @@
         "properties": {
           "in_ExecutionMode": {
             "type": "string",
-            "x-default-expression": "\"Full\"",
-            "default": "Full"
+            "x-default-expression": "\"Preview\"",
+            "default": "Preview"
           },
           "in_DebugLimitNumberOfAbsentStudents": {
             "type": "integer",
