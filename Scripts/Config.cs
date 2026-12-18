@@ -20,6 +20,7 @@ namespace LOK2239
         public string Letter3Name;
         public string StudentNoteTextName;
         public string StudentNoteText;
+        public string StudentNoteInitials;
     }
     
     public static class Config
@@ -64,6 +65,7 @@ namespace LOK2239
             if (string.IsNullOrEmpty(Values.Letter2Name)) throw new System.Exception($"Missing value {nameof(Values.Letter2Name)} from config JSON");
             if (string.IsNullOrEmpty(Values.Letter3Name)) throw new System.Exception($"Missing value {nameof(Values.Letter3Name)} from config JSON");
             if (string.IsNullOrEmpty(Values.StudentNoteTextName)) throw new System.Exception($"Missing value {nameof(Values.StudentNoteTextName)} from config JSON");
+            if (string.IsNullOrEmpty(Values.StudentNoteInitials)) throw new System.Exception($"Missing value {nameof(Values.StudentNoteInitials)} from config JSON");
         }
     }
 }
