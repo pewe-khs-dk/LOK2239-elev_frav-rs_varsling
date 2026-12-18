@@ -79,6 +79,8 @@ namespace LOK2239
         {
             if (!exclusionList.Columns.Contains(ExclusionNameColumn))
                 throw new InvalidOperationException($"{ExclusionListFileName} has no column '{ExclusionNameColumn}'.");
+            // The SME mail lists every name on the list, not only students whose letter is held back.
+            SmeReport.SetExclusionListNames(exclusionList.Rows.Cast<DataRow>().Select(row => Convert.ToString(row[ExclusionNameColumn])));
             return exclusionList.Rows.Cast<DataRow>().Select(row => NormalizeName(Convert.ToString(row[ExclusionNameColumn])))
                 .Where(name => name.Length > 0).Distinct().ToList();
         }
@@ -130,6 +132,12 @@ namespace LOK2239
         // ...\_yyyy_MM_dd\PendingSanctions\x.xlsx -> ...\_yyyy_MM_dd\MergedLetters
         public static string MergedLettersFolder(string workbookPath) =>
             Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(workbookPath)), "MergedLetters");
+
+        // Where the merged Word letters are saved for people: Preview letters to verify, Full run letters to send.
+        // <LetterFolder>\Genererede breve\Preview\yyyy_MM_dd or <LetterFolder>\Genererede breve\til afsendelse\yyyy_MM_dd. Created if missing.
+        public static string GeneratedLettersFolder() =>
+            Directory.CreateDirectory(Path.Combine(Config.Values.LetterFolder, "Genererede breve",
+                ExecutionMode.IsPreview ? "Preview" : "til afsendelse", DateTime.Today.ToString("yyyy_MM_dd"))).FullName;
 
         // Merged Word document for one IMS batch, readable for office staff, e.g. "Brev 1_batch_01_af_02_dato_2026_12_18_kl_143012.docx".
         // runStamp is "yyyy-MM-dd_HHmmss"; the time keeps a second run on the same day from overwriting the first run's letters.

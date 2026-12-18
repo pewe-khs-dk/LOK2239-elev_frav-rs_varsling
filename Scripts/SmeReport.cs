@@ -15,7 +15,12 @@ namespace LOK2239
         private static readonly StudentState[] LetterColumns =
             { StudentState.Letter1Sent, StudentState.Letter2Sent, StudentState.Letter3Sent, StudentState.StudievejlederMailSent };
 
-        private static readonly List<string> excludedStudents = new();
+        private static readonly List<string> excludedStudents = new();   // Listed students whose letter was held back this run.
+        private static List<string> exclusionListNames = new();          // All names in the student exclusion list, as written there.
+
+        public static void SetExclusionListNames(IEnumerable<string> names) =>
+            exclusionListNames = names.Select(name => name.Trim()).Where(name => name.Length > 0)
+                .Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(name => name, StringComparer.CurrentCultureIgnoreCase).ToList();
         private static readonly List<(string Name, string ClassName, List<StudentAction> Letters)> sentLetters = new();
 
         // Navn column of a pending workbook row.
@@ -48,7 +53,13 @@ namespace LOK2239
                 .ToList(), MissingFileText(ClassExclusions.FilePath()));
 
             Heading(html, "Elever der udelades");
-            Bullets(html, excludedStudents.Select(Encode).ToList(), MissingFileText(PendingSanctionDelivery.ExclusionListPath()));
+            // Everyone on the list; students whose letter was actually held back in this run are marked.
+            string heldBack = ExecutionMode.IsPreview ? "brev ville blive udeladt i denne kørsel" : "brev udeladt i denne kørsel";
+            Bullets(html, exclusionListNames
+                .Select(name => excludedStudents.Any(skipped => SameName(skipped, name))
+                    ? $"<b>{Encode(name)}</b> <span style=\"color:#b35900\">({heldBack})</span>"
+                    : Encode(name))
+                .ToList(), MissingFileText(PendingSanctionDelivery.ExclusionListPath()));
 
             // Preview sends nothing: the letters of this run would be sent in a Full run.
             Heading(html, ExecutionMode.IsPreview ? "Elever der ville modtage brev" : "Afsendte breve");
@@ -147,5 +158,10 @@ namespace LOK2239
         }
 
         private static string Encode(string text) => WebUtility.HtmlEncode(text ?? "");
+
+        // Same rule as the exclusion list match: case-insensitive, extra spaces ignored.
+        private static bool SameName(string a, string b) =>
+            string.Equals(string.Join(" ", (a ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries)),
+                          string.Join(" ", (b ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries)), StringComparison.OrdinalIgnoreCase);
     }
 }
