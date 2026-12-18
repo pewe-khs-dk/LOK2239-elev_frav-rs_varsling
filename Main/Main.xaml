@@ -98,7 +98,7 @@
       <AssemblyReference>LOK2239 elev_fraværs_varsling.Core</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Flowchart sap2010:Annotation.AnnotationText="When running from Orchestrator set ExecutionMode to 'Full' to do a Prod run and to 'Preview' (default) when running a preview run that will only mail to EmailAddressOnPreview what would have been done." DisplayName="MainFlowChart" sap:VirtualizedContainerService.HintSize="1783,843" sap2010:WorkflowViewState.IdRef="Flowchart_1">
+  <Flowchart sap2010:Annotation.AnnotationText="When running from Orchestrator set ExecutionMode to 'Full' to do a Prod run and to 'Preview' (default) when running a preview run that will only mail to EmailAddressOnPreview what would have been done." DisplayName="MainFlowChart" sap:VirtualizedContainerService.HintSize="1787,843" sap2010:WorkflowViewState.IdRef="Flowchart_1">
     <Flowchart.Variables>
       <Variable x:TypeArguments="x:String" Name="fullExtractPath" />
       <Variable x:TypeArguments="x:String" Name="fullExtractWithPercentagesPath" />
@@ -114,9 +114,9 @@
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <Flowchart.StartNode>
-      <x:Reference>__ReferenceID13</x:Reference>
+      <x:Reference>__ReferenceID15</x:Reference>
     </Flowchart.StartNode>
-    <FlowStep x:Name="__ReferenceID13" sap2010:WorkflowViewState.IdRef="FlowStep_1">
+    <FlowStep x:Name="__ReferenceID15" sap2010:WorkflowViewState.IdRef="FlowStep_1">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <av:Point x:Key="ShapeLocation">245,155</av:Point>
@@ -159,12 +159,12 @@
         <ui:LogMessage DisplayName="Log data folder for this run" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Info" Message="[If(LOK2239.ExecutionMode.IsPreview, &quot;Preview: working on a copy of the data in &quot;, &quot;Full run: working on data in &quot;) &amp; runFolder]" />
       </Sequence>
       <FlowStep.Next>
-        <FlowStep x:Name="__ReferenceID10">
+        <FlowStep x:Name="__ReferenceID10" sap2010:WorkflowViewState.IdRef="FlowStep_14">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <av:Point x:Key="ShapeLocation">465,155</av:Point>
               <av:Size x:Key="ShapeSize">110,70</av:Size>
-              <av:PointCollection x:Key="ConnectorLocation">520,225 520,295</av:PointCollection>
+              <av:PointCollection x:Key="ConnectorLocation">575,190 760,190 760,230</av:PointCollection>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
           <ui:LogMessage DisplayName="Log Config Info" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="LogMessage_10" Message="[&quot;ExecutionMode: &quot; &amp; in_ExecutionMode &amp; &quot;, Config JSON: &quot; &amp; Newtonsoft.Json.JsonConvert.SerializeObject(Config.Values)]">
@@ -175,175 +175,226 @@
             </sap:WorkflowViewStateService.ViewState>
           </ui:LogMessage>
           <FlowStep.Next>
-            <FlowDecision x:Name="__ReferenceID14" Condition="[LOK2239.SchoolYear.IsSummerBreak(DateTime.Today)]" DisplayName="Summer break?" sap2010:Annotation.AnnotationText="No run between 1 June and 9 August (LOK2239.SchoolYear): Lectio may still report last year&apos;s absence after the school-year folder switch on 15 July. Only the SME mail is sent." sap2010:WorkflowViewState.IdRef="FlowDecision_1">
+            <FlowDecision x:Name="__ReferenceID13" sap2010:Annotation.AnnotationText="No run between 1 June and 9 August (LOK2239.SchoolYear): Lectio may still report last year's absence after the school-year folder switch on 15 July. Only the SME mail is sent." Condition="[LOK2239.SchoolYear.IsSummerBreak(DateTime.Today)]" DisplayName="Summer break?" sap:VirtualizedContainerService.HintSize="60,60" sap2010:WorkflowViewState.IdRef="FlowDecision_1">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                  <av:Point x:Key="ShapeLocation">485,240</av:Point>
-                  <av:Size x:Key="ShapeSize">70,40</av:Size>
+                  <av:Point x:Key="ShapeLocation">730,230</av:Point>
+                  <av:Size x:Key="ShapeSize">60,60</av:Size>
+                  <av:PointCollection x:Key="TrueConnector">730,260 699.9999999999999,260 699.9999999999999,170 1125,170</av:PointCollection>
+                  <av:PointCollection x:Key="FalseConnector">790,260 819.9999999999999,260 819.9999999999999,330 585,330</av:PointCollection>
+                  <x:Boolean x:Key="IsAnnotationDocked">False</x:Boolean>
+                  <x:String x:Key="FalseLabel">No</x:String>
+                  <x:String x:Key="TrueLabel">Yes</x:String>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
               <FlowDecision.True>
-                <FlowStep x:Name="__ReferenceID15" sap2010:WorkflowViewState.IdRef="FlowStep_13">
+                <FlowStep x:Name="__ReferenceID14" sap2010:WorkflowViewState.IdRef="FlowStep_13">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                      <av:Point x:Key="ShapeLocation">665,225</av:Point>
+                      <av:Point x:Key="ShapeLocation">1125,135</av:Point>
                       <av:Size x:Key="ShapeSize">110,70</av:Size>
+                      <av:PointCollection x:Key="ConnectorLocation">1180,205 1180,715</av:PointCollection>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
                   <ui:LogMessage DisplayName="Log summer break" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="LogMessage_12" Level="Warn" Message="[LOK2239.SchoolYear.SummerBreakText]" />
                   <FlowStep.Next>
-                    <x:Reference>__ReferenceID9</x:Reference>
+                    <FlowStep x:Name="__ReferenceID0" sap2010:WorkflowViewState.IdRef="FlowStep_1">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <av:Point x:Key="ShapeLocation">1125,715</av:Point>
+                          <av:Size x:Key="ShapeSize">110,70</av:Size>
+                          <av:Point x:Key="AnnotationLocation">1245,825</av:Point>
+                          <av:Size x:Key="AnnotationSize">230,70</av:Size>
+                          <av:PointCollection x:Key="ConnectorLocation">1235,750 1335,750</av:PointCollection>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <Sequence sap2010:Annotation.AnnotationText="Send the run summary for the system owner (EmailAddressSME)." DisplayName="Send SME mail" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="Sequence_23">
+                        <Sequence.Variables>
+                          <Variable x:TypeArguments="x:String" Name="EmailBody" />
+                          <Variable x:TypeArguments="x:String" Name="EmailSubject" />
+                        </Sequence.Variables>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:LogMessage DisplayName="Log sending SME mail" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;Sending SME mail to &quot; &amp; LOK2239.Config.Values.EmailAddressSME]" />
+                        <Assign DisplayName="Set SME mail subject" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[EmailSubject]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">["LOK2239 elev_fraværs_varsling, kørsel " &amp; DateTime.Today.ToString("dd-MM-yyyy") &amp; If(LOK2239.ExecutionMode.IsPreview, " (test)", "")]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign DisplayName="Build SME mail body (HTML)" sap2010:WorkflowViewState.IdRef="Assign_2">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[EmailBody]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[LOK2239.SmeReport.BuildHtml()]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Send SME mail" sap:VirtualizedContainerService.HintSize="616,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_10" UnSafe="False" WorkflowFileName="Shared\SendEmail.xaml">
+                          <ui:InvokeWorkflowFile.Arguments>
+                            <InArgument x:TypeArguments="x:String" x:Key="in_Recipient">[LOK2239.Config.Values.EmailAddressSME]</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="in_Body">[EmailBody]</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="in_Subject">[EmailSubject]</InArgument>
+                          </ui:InvokeWorkflowFile.Arguments>
+                        </ui:InvokeWorkflowFile>
+                      </Sequence>
+                      <FlowStep.Next>
+                        <FlowStep x:Name="__ReferenceID8" sap2010:WorkflowViewState.IdRef="FlowStep_9">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <av:Point x:Key="ShapeLocation">1335,715</av:Point>
+                              <av:Size x:Key="ShapeSize">110,70</av:Size>
+                              <av:Point x:Key="AnnotationLocation">1410,568</av:Point>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Send an error mail if any errors were added to Errors list." DisplayName="Send error mail if errors" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="Main\SendErrorMail.xaml">
+                            <ui:InvokeWorkflowFile.Arguments>
+                              <scg:Dictionary x:TypeArguments="x:String, Argument" />
+                            </ui:InvokeWorkflowFile.Arguments>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:InvokeWorkflowFile>
+                        </FlowStep>
+                      </FlowStep.Next>
+                    </FlowStep>
                   </FlowStep.Next>
                 </FlowStep>
               </FlowDecision.True>
               <FlowDecision.False>
-            <FlowStep x:Name="__ReferenceID3" sap2010:WorkflowViewState.IdRef="FlowStep_5">
-              <sap:WorkflowViewStateService.ViewState>
-                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                  <av:Point x:Key="ShapeLocation">465,335</av:Point>
-                  <av:Size x:Key="ShapeSize">110,70</av:Size>
-                  <av:PointCollection x:Key="ConnectorLocation">465,330 355,330</av:PointCollection>
-                  <av:Point x:Key="AnnotationLocation">775,10</av:Point>
-                  <av:Size x:Key="AnnotationSize">230,60</av:Size>
-                </scg:Dictionary>
-              </sap:WorkflowViewStateService.ViewState>
-              <Sequence sap2010:Annotation.AnnotationText="Verify the current user has write access to the local persistence folder." DisplayName="Check persistence folder" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="Sequence_3">
-                <sap:WorkflowViewStateService.ViewState>
-                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
-                  </scg:Dictionary>
-                </sap:WorkflowViewStateService.ViewState>
-                <ui:LogMessage DisplayName="Log persistence check" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Verifying write access to the persistence folder.&quot;]" />
-                <ui:InvokeCode Code="System.IO.Directory.CreateDirectory(in_PersistenceFolder)&#xA;System.IO.File.WriteAllText(System.IO.Path.Combine(in_PersistenceFolder, &quot;WriteAccessCheck.txt&quot;), &quot;Write access rights confirmed&quot;)" ContinueOnError="False" DisplayName="Verify file access rights" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
-                  <ui:InvokeCode.Arguments>
-                    <InArgument x:TypeArguments="x:String" x:Key="in_PersistenceFolder">[LOK2239.Config.Values.PersistenceFolder]</InArgument>
-                  </ui:InvokeCode.Arguments>
-                </ui:InvokeCode>
-              </Sequence>
-              <FlowStep.Next>
-                <FlowStep x:Name="__ReferenceID4" sap2010:WorkflowViewState.IdRef="FlowStep_2">
+                <FlowStep x:Name="__ReferenceID4" sap2010:WorkflowViewState.IdRef="FlowStep_5">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                      <av:Point x:Key="ShapeLocation">245,295</av:Point>
+                      <av:Point x:Key="ShapeLocation">475,295</av:Point>
                       <av:Size x:Key="ShapeSize">110,70</av:Size>
-                      <av:PointCollection x:Key="ConnectorLocation">300,365 300,435</av:PointCollection>
+                      <av:PointCollection x:Key="ConnectorLocation">475,330 355,330</av:PointCollection>
+                      <av:Point x:Key="AnnotationLocation">775,10</av:Point>
+                      <av:Size x:Key="AnnotationSize">230,60</av:Size>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Sequence DisplayName="Open Lectio" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <Sequence sap2010:Annotation.AnnotationText="Verify the current user has write access to the local persistence folder." DisplayName="Check persistence folder" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="Sequence_3">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <ui:LogMessage DisplayName="Log Lectio launch" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Opening Lectio for institution &quot; &amp; LOK2239.Config.Values.InstitutionId &amp; &quot;.&quot;]" />
-                    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Never]" DisplayName="Open Lectio url" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.Always]" OutUiElement="[GlobalVariablesNamespace.GlobalVariables.global_browser]" ScopeGuid="97946e01-5cb2-4ff7-ab9d-a739d612a7bc" Version="V2">
-                      <uix:NApplicationCard.Body>
-                        <ActivityAction x:TypeArguments="x:Object">
-                          <ActivityAction.Argument>
-                            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
-                          </ActivityAction.Argument>
-                          <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_1" />
-                        </ActivityAction>
-                      </uix:NApplicationCard.Body>
-                      <uix:NApplicationCard.OCREngine>
-                        <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
-                          <ActivityFunc.Argument>
-                            <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
-                          </ActivityFunc.Argument>
-                        </ActivityFunc>
-                      </uix:NApplicationCard.OCREngine>
-                      <uix:NApplicationCard.TargetApp>
-                        <uix:TargetApp Area="2552, -8, 2576, 1408" BrowserType="Chrome" ContentHash="4VmJLj2MXEmSa0OP2vSNjw" InformativeScreenshot="9906d477c592d0df734d8902be4ef88d.jpg" Reference="NUbU06k9zkCovTu0v1CPmA/5inoANt9PkitI6bea7kT6A" Selector="&lt;html app='chrome.exe' url='*lectio.dk/lectio/*' /&gt;" Url="[&quot;https://www.lectio.dk/lectio/&quot; &amp; LOK2239.Config.Values.InstitutionId &amp; &quot;/login.aspx?type=brugernavn&quot;]" Version="V3" />
-                      </uix:NApplicationCard.TargetApp>
-                    </uix:NApplicationCard>
+                    <ui:LogMessage DisplayName="Log persistence check" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Verifying write access to the persistence folder.&quot;]" />
+                    <ui:InvokeCode Code="System.IO.Directory.CreateDirectory(in_PersistenceFolder)&#xA;System.IO.File.WriteAllText(System.IO.Path.Combine(in_PersistenceFolder, &quot;WriteAccessCheck.txt&quot;), &quot;Write access rights confirmed&quot;)" ContinueOnError="False" DisplayName="Verify file access rights" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+                      <ui:InvokeCode.Arguments>
+                        <InArgument x:TypeArguments="x:String" x:Key="in_PersistenceFolder">[LOK2239.Config.Values.PersistenceFolder]</InArgument>
+                      </ui:InvokeCode.Arguments>
+                    </ui:InvokeCode>
                   </Sequence>
                   <FlowStep.Next>
-                    <FlowStep x:Name="__ReferenceID5" sap2010:WorkflowViewState.IdRef="FlowStep_3">
+                    <FlowStep x:Name="__ReferenceID5" sap2010:WorkflowViewState.IdRef="FlowStep_2">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                          <av:Point x:Key="ShapeLocation">245,435</av:Point>
+                          <av:Point x:Key="ShapeLocation">245,295</av:Point>
                           <av:Size x:Key="ShapeSize">110,70</av:Size>
-                          <av:PointCollection x:Key="ConnectorLocation">300,505 300,575</av:PointCollection>
+                          <av:PointCollection x:Key="ConnectorLocation">300,365 300,435</av:PointCollection>
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
-                      <Sequence DisplayName="Ensure logged out" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                      <Sequence DisplayName="Open Lectio" sap2010:WorkflowViewState.IdRef="Sequence_4">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <ui:LogMessage DisplayName="Log logout check" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;Checking the Lectio login state and logging out if necessary.&quot;]" />
-                        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Ensure we are logged out before logging in." DisplayName="Ensure logged out" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Main\EnsureLoggedOut.xaml">
-                          <ui:InvokeWorkflowFile.Arguments>
-                            <scg:Dictionary x:TypeArguments="x:String, Argument" />
-                          </ui:InvokeWorkflowFile.Arguments>
-                          <sap:WorkflowViewStateService.ViewState>
-                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
-                            </scg:Dictionary>
-                          </sap:WorkflowViewStateService.ViewState>
-                        </ui:InvokeWorkflowFile>
+                        <ui:LogMessage DisplayName="Log Lectio launch" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Opening Lectio for institution &quot; &amp; LOK2239.Config.Values.InstitutionId &amp; &quot;.&quot;]" />
+                        <uix:NApplicationCard AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Never]" DisplayName="Open Lectio url" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.Always]" OutUiElement="[GlobalVariablesNamespace.GlobalVariables.global_browser]" ScopeGuid="97946e01-5cb2-4ff7-ab9d-a739d612a7bc" Version="V2">
+                          <uix:NApplicationCard.Body>
+                            <ActivityAction x:TypeArguments="x:Object">
+                              <ActivityAction.Argument>
+                                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                              </ActivityAction.Argument>
+                              <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_1" />
+                            </ActivityAction>
+                          </uix:NApplicationCard.Body>
+                          <uix:NApplicationCard.OCREngine>
+                            <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                              <ActivityFunc.Argument>
+                                <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                              </ActivityFunc.Argument>
+                            </ActivityFunc>
+                          </uix:NApplicationCard.OCREngine>
+                          <uix:NApplicationCard.TargetApp>
+                            <uix:TargetApp Area="2552, -8, 2576, 1408" BrowserType="Chrome" ContentHash="4VmJLj2MXEmSa0OP2vSNjw" InformativeScreenshot="9906d477c592d0df734d8902be4ef88d.jpg" Reference="NUbU06k9zkCovTu0v1CPmA/5inoANt9PkitI6bea7kT6A" Selector="&lt;html app='chrome.exe' url='*lectio.dk/lectio/*' /&gt;" Url="[&quot;https://www.lectio.dk/lectio/&quot; &amp; LOK2239.Config.Values.InstitutionId &amp; &quot;/login.aspx?type=brugernavn&quot;]" Version="V3" />
+                          </uix:NApplicationCard.TargetApp>
+                        </uix:NApplicationCard>
                       </Sequence>
                       <FlowStep.Next>
-                        <FlowStep x:Name="__ReferenceID6" sap2010:WorkflowViewState.IdRef="FlowStep_4">
+                        <FlowStep x:Name="__ReferenceID6" sap2010:WorkflowViewState.IdRef="FlowStep_3">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                              <av:Point x:Key="ShapeLocation">245,575</av:Point>
+                              <av:Point x:Key="ShapeLocation">245,435</av:Point>
                               <av:Size x:Key="ShapeSize">110,70</av:Size>
-                              <av:PointCollection x:Key="ConnectorLocation">355,610 465,610</av:PointCollection>
+                              <av:PointCollection x:Key="ConnectorLocation">300,505 300,575</av:PointCollection>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <Sequence DisplayName="Log in to Lectio" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                          <Sequence DisplayName="Ensure logged out" sap2010:WorkflowViewState.IdRef="Sequence_5">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
-                            <ui:LogMessage DisplayName="Log login start" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Logging in to Lectio.&quot;]" />
-                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Log in" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Main\DoLogin.xaml">
+                            <ui:LogMessage DisplayName="Log logout check" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;Checking the Lectio login state and logging out if necessary.&quot;]" />
+                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Ensure we are logged out before logging in." DisplayName="Ensure logged out" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Main\EnsureLoggedOut.xaml">
                               <ui:InvokeWorkflowFile.Arguments>
                                 <scg:Dictionary x:TypeArguments="x:String, Argument" />
                               </ui:InvokeWorkflowFile.Arguments>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
                             </ui:InvokeWorkflowFile>
                           </Sequence>
                           <FlowStep.Next>
-                            <FlowStep x:Name="__ReferenceID0" sap2010:WorkflowViewState.IdRef="FlowStep_6">
+                            <FlowStep x:Name="__ReferenceID7" sap2010:WorkflowViewState.IdRef="FlowStep_4">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                  <av:Point x:Key="ShapeLocation">465,575</av:Point>
+                                  <av:Point x:Key="ShapeLocation">245,575</av:Point>
                                   <av:Size x:Key="ShapeSize">110,70</av:Size>
-                                  <av:PointCollection x:Key="ConnectorLocation">575,610 685,610</av:PointCollection>
-                                  <av:Point x:Key="AnnotationLocation">460,430</av:Point>
-                                  <av:Size x:Key="AnnotationSize">380,80</av:Size>
+                                  <av:PointCollection x:Key="ConnectorLocation">355,610 465,610</av:PointCollection>
                                 </scg:Dictionary>
                               </sap:WorkflowViewStateService.ViewState>
-                              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Download a full absence Excel report for all classes/students. Result is file [FullExtract_{yyyy_mn_dd}.xlsx].&#xA;&#xA;Report name: [Fravær opgjort pr hold til bekymringsskrivelser]" DisplayName="Download absence report" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" UnSafe="False" WorkflowFileName="Main\DownloadFullExtract.xaml">
-                                <ui:InvokeWorkflowFile.Arguments>
-                                  <InArgument x:TypeArguments="x:String" x:Key="in_PersistenceFolder">[LOK2239.Config.Values.PersistenceFolder]</InArgument>
-                                  <OutArgument x:TypeArguments="x:String" x:Key="out_ExtractFilePath">[fullExtractPath]</OutArgument>
-                                </ui:InvokeWorkflowFile.Arguments>
+                              <Sequence DisplayName="Log in to Lectio" sap2010:WorkflowViewState.IdRef="Sequence_6">
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                   </scg:Dictionary>
                                 </sap:WorkflowViewStateService.ViewState>
-                              </ui:InvokeWorkflowFile>
+                                <ui:LogMessage DisplayName="Log login start" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Logging in to Lectio.&quot;]" />
+                                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Log in" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Main\DoLogin.xaml">
+                                  <ui:InvokeWorkflowFile.Arguments>
+                                    <scg:Dictionary x:TypeArguments="x:String, Argument" />
+                                  </ui:InvokeWorkflowFile.Arguments>
+                                </ui:InvokeWorkflowFile>
+                              </Sequence>
                               <FlowStep.Next>
-                                <FlowStep x:Name="__ReferenceID1" sap2010:WorkflowViewState.IdRef="FlowStep_7">
+                                <FlowStep x:Name="__ReferenceID1" sap2010:WorkflowViewState.IdRef="FlowStep_6">
                                   <sap:WorkflowViewStateService.ViewState>
                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                      <av:Point x:Key="ShapeLocation">685,575</av:Point>
+                                      <av:Point x:Key="ShapeLocation">465,575</av:Point>
                                       <av:Size x:Key="ShapeSize">110,70</av:Size>
-                                      <av:PointCollection x:Key="ConnectorLocation">795,610 905,610</av:PointCollection>
-                                      <av:Point x:Key="AnnotationLocation">410,700</av:Point>
-                                      <av:Size x:Key="AnnotationSize">240,100</av:Size>
+                                      <av:PointCollection x:Key="ConnectorLocation">575,610 685,610</av:PointCollection>
+                                      <av:Point x:Key="AnnotationLocation">460,430</av:Point>
+                                      <av:Size x:Key="AnnotationSize">380,80</av:Size>
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
-                                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Calculate and add extra columns with percentages in the Excel report.&#xA;&#xA;Outputs file [FullExtract_{yyyy_mn_dd}_filtered_with_percentages.xlsx]." DisplayName="Update report with percentages" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_8" UnSafe="False" WorkflowFileName="Main\AddFullExtractPercentages.xaml">
+                                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Download a full absence Excel report for all classes/students. Result is file [FullExtract_{yyyy_mn_dd}.xlsx].&#xA;&#xA;Report name: [Fravær opgjort pr hold til bekymringsskrivelser]" DisplayName="Download absence report" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" UnSafe="False" WorkflowFileName="Main\DownloadFullExtract.xaml">
                                     <ui:InvokeWorkflowFile.Arguments>
-                                      <InArgument x:TypeArguments="x:String" x:Key="in_ExtractFilePath">[fullExtractPath]</InArgument>
-                                      <OutArgument x:TypeArguments="x:String" x:Key="out_ProcessedFilePath">[fullExtractWithPercentagesPath]</OutArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="in_PersistenceFolder">[LOK2239.Config.Values.PersistenceFolder]</InArgument>
+                                      <OutArgument x:TypeArguments="x:String" x:Key="out_ExtractFilePath">[fullExtractPath]</OutArgument>
                                     </ui:InvokeWorkflowFile.Arguments>
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -352,78 +403,79 @@
                                     </sap:WorkflowViewStateService.ViewState>
                                   </ui:InvokeWorkflowFile>
                                   <FlowStep.Next>
-                                    <FlowStep x:Name="__ReferenceID2" sap2010:WorkflowViewState.IdRef="FlowStep_8">
+                                    <FlowStep x:Name="__ReferenceID2" sap2010:WorkflowViewState.IdRef="FlowStep_7">
                                       <sap:WorkflowViewStateService.ViewState>
                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                          <av:Point x:Key="ShapeLocation">905,575</av:Point>
+                                          <av:Point x:Key="ShapeLocation">685,575</av:Point>
                                           <av:Size x:Key="ShapeSize">110,70</av:Size>
-                                          <av:Point x:Key="AnnotationLocation">905,410</av:Point>
-                                          <av:Size x:Key="AnnotationSize">250,100</av:Size>
-                                          <av:PointCollection x:Key="ConnectorLocation">960,645 960,725</av:PointCollection>
+                                          <av:PointCollection x:Key="ConnectorLocation">795,610 905,610</av:PointCollection>
+                                          <av:Point x:Key="AnnotationLocation">410,700</av:Point>
+                                          <av:Size x:Key="AnnotationSize">240,100</av:Size>
                                         </scg:Dictionary>
                                       </sap:WorkflowViewStateService.ViewState>
-                                      <Sequence sap2010:Annotation.AnnotationText="Write an Excel file with all class/students for each pending sanction type.&#xA;[Letter1Pending, Letter2Pending, Letter3Pending, StudieVejlederPending]" DisplayName="Write Excel for pending states" sap:VirtualizedContainerService.HintSize="650,527" sap2010:WorkflowViewState.IdRef="Sequence_26">
+                                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Calculate and add extra columns with percentages in the Excel report.&#xA;&#xA;Outputs file [FullExtract_{yyyy_mn_dd}_filtered_with_percentages.xlsx]." DisplayName="Update report with percentages" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_8" UnSafe="False" WorkflowFileName="Main\AddFullExtractPercentages.xaml">
+                                        <ui:InvokeWorkflowFile.Arguments>
+                                          <InArgument x:TypeArguments="x:String" x:Key="in_ExtractFilePath">[fullExtractPath]</InArgument>
+                                          <OutArgument x:TypeArguments="x:String" x:Key="out_ProcessedFilePath">[fullExtractWithPercentagesPath]</OutArgument>
+                                        </ui:InvokeWorkflowFile.Arguments>
                                         <sap:WorkflowViewStateService.ViewState>
                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                             <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
                                           </scg:Dictionary>
                                         </sap:WorkflowViewStateService.ViewState>
-                                        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Main processing loop. Processes each class/student in the Excel file.&#xA;&#xA;See [ProcessFullExtractStudent.xaml]." DisplayName="Process all class/student" sap:VirtualizedContainerService.HintSize="616,254" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_9" UnSafe="False" WorkflowFileName="StudentProcessing\ProcessFullExtractStudents.xaml">
-                                          <ui:InvokeWorkflowFile.Arguments>
-                                            <InArgument x:TypeArguments="x:String" x:Key="in_ExtractFilePath">[fullExtractWithPercentagesPath]</InArgument>
-                                            <InArgument x:TypeArguments="x:String" x:Key="in_PersistenceFolder">[LOK2239.Config.Values.PersistenceFolder]</InArgument>
-                                          </ui:InvokeWorkflowFile.Arguments>
-                                          <sap:WorkflowViewStateService.ViewState>
-                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
-                                            </scg:Dictionary>
-                                          </sap:WorkflowViewStateService.ViewState>
-                                        </ui:InvokeWorkflowFile>
-                                        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Export the four pending sanction workbooks" sap:VirtualizedContainerService.HintSize="616,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_11" UnSafe="False" WorkflowFileName="StudentProcessing\ExportPendingSanctions.xaml">
-                                          <ui:InvokeWorkflowFile.Arguments>
-                                            <InArgument x:TypeArguments="x:String" x:Key="in_ExtractFilePath">[fullExtractWithPercentagesPath]</InArgument>
-                                            <InArgument x:TypeArguments="x:String" x:Key="in_PersistenceFolder">[LOK2239.Config.Values.PersistenceFolder]</InArgument>
-                                            <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_WorkbookPaths">[pendingWorkbookPaths]</OutArgument>
-                                          </ui:InvokeWorkflowFile.Arguments>
-                                        </ui:InvokeWorkflowFile>
-                                      </Sequence>
+                                      </ui:InvokeWorkflowFile>
                                       <FlowStep.Next>
-                                        <FlowStep x:Name="__ReferenceID11" sap2010:WorkflowViewState.IdRef="FlowStep_11">
+                                        <FlowStep x:Name="__ReferenceID3" sap2010:WorkflowViewState.IdRef="FlowStep_8">
                                           <sap:WorkflowViewStateService.ViewState>
                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                              <av:Point x:Key="ShapeLocation">905,725</av:Point>
+                                              <av:Point x:Key="ShapeLocation">905,575</av:Point>
                                               <av:Size x:Key="ShapeSize">110,70</av:Size>
-                                              <av:PointCollection x:Key="ConnectorLocation">960,795 960,875</av:PointCollection>
-                                              <av:Point x:Key="AnnotationLocation">685,805</av:Point>
-                                              <av:Size x:Key="AnnotationSize">190,70</av:Size>
+                                              <av:Point x:Key="AnnotationLocation">905,410</av:Point>
+                                              <av:Size x:Key="AnnotationSize">250,100</av:Size>
+                                              <av:PointCollection x:Key="ConnectorLocation">960,645 960,725</av:PointCollection>
                                             </scg:Dictionary>
                                           </sap:WorkflowViewStateService.ViewState>
-                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Send batched merged letters via IMS." DisplayName="Send IMS letters" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_12" UnSafe="False" WorkflowFileName="StudentProcessing\SendPendingSanctions.xaml">
-                                            <ui:InvokeWorkflowFile.Arguments>
-                                              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_WorkbookPaths">[pendingWorkbookPaths]</InArgument>
-                                              <InArgument x:TypeArguments="x:String" x:Key="in_PersistenceFolder">[LOK2239.Config.Values.PersistenceFolder]</InArgument>
-                                            </ui:InvokeWorkflowFile.Arguments>
+                                          <Sequence sap2010:Annotation.AnnotationText="Write an Excel file with all class/students for each pending sanction type.&#xA;[Letter1Pending, Letter2Pending, Letter3Pending, StudieVejlederPending]" DisplayName="Write Excel for pending states" sap:VirtualizedContainerService.HintSize="650,527" sap2010:WorkflowViewState.IdRef="Sequence_26">
                                             <sap:WorkflowViewStateService.ViewState>
                                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                 <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
                                               </scg:Dictionary>
                                             </sap:WorkflowViewStateService.ViewState>
-                                          </ui:InvokeWorkflowFile>
-                                          <FlowStep.Next>
-                                            <FlowStep x:Name="__ReferenceID12" sap2010:WorkflowViewState.IdRef="FlowStep_12">
+                                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Main processing loop. Processes each class/student in the Excel file.&#xA;&#xA;See [ProcessFullExtractStudent.xaml]." DisplayName="Process all class/student" sap:VirtualizedContainerService.HintSize="616,254" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_9" UnSafe="False" WorkflowFileName="StudentProcessing\ProcessFullExtractStudents.xaml">
+                                              <ui:InvokeWorkflowFile.Arguments>
+                                                <InArgument x:TypeArguments="x:String" x:Key="in_ExtractFilePath">[fullExtractWithPercentagesPath]</InArgument>
+                                                <InArgument x:TypeArguments="x:String" x:Key="in_PersistenceFolder">[LOK2239.Config.Values.PersistenceFolder]</InArgument>
+                                              </ui:InvokeWorkflowFile.Arguments>
                                               <sap:WorkflowViewStateService.ViewState>
                                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                  <av:Point x:Key="ShapeLocation">905,875</av:Point>
-                                                  <av:Size x:Key="ShapeSize">110,70</av:Size>
-                                                  <av:PointCollection x:Key="ConnectorLocation">1015,910 1045,910 1045,1035 1180,1035 1180,1005</av:PointCollection>
-                                                  <av:Point x:Key="AnnotationLocation">760,980</av:Point>
-                                                  <av:Size x:Key="AnnotationSize">170,50</av:Size>
+                                                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
                                                 </scg:Dictionary>
                                               </sap:WorkflowViewStateService.ViewState>
-                                              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Add a comment to each student receiving a letter." DisplayName="Add student notes" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_13" UnSafe="False" WorkflowFileName="StudentProcessing\AddLetterNotes.xaml">
+                                            </ui:InvokeWorkflowFile>
+                                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Export the four pending sanction workbooks" sap:VirtualizedContainerService.HintSize="616,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_11" UnSafe="False" WorkflowFileName="StudentProcessing\ExportPendingSanctions.xaml">
+                                              <ui:InvokeWorkflowFile.Arguments>
+                                                <InArgument x:TypeArguments="x:String" x:Key="in_ExtractFilePath">[fullExtractWithPercentagesPath]</InArgument>
+                                                <InArgument x:TypeArguments="x:String" x:Key="in_PersistenceFolder">[LOK2239.Config.Values.PersistenceFolder]</InArgument>
+                                                <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_WorkbookPaths">[pendingWorkbookPaths]</OutArgument>
+                                              </ui:InvokeWorkflowFile.Arguments>
+                                            </ui:InvokeWorkflowFile>
+                                          </Sequence>
+                                          <FlowStep.Next>
+                                            <FlowStep x:Name="__ReferenceID11" sap2010:WorkflowViewState.IdRef="FlowStep_11">
+                                              <sap:WorkflowViewStateService.ViewState>
+                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                  <av:Point x:Key="ShapeLocation">905,725</av:Point>
+                                                  <av:Size x:Key="ShapeSize">110,70</av:Size>
+                                                  <av:PointCollection x:Key="ConnectorLocation">960,795 960,875</av:PointCollection>
+                                                  <av:Point x:Key="AnnotationLocation">680,810</av:Point>
+                                                  <av:Size x:Key="AnnotationSize">200,60</av:Size>
+                                                </scg:Dictionary>
+                                              </sap:WorkflowViewStateService.ViewState>
+                                              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Note: currently only creating batched letters, not sending." DisplayName="Create IMS letters" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_12" UnSafe="False" WorkflowFileName="StudentProcessing\SendPendingSanctions.xaml">
                                                 <ui:InvokeWorkflowFile.Arguments>
-                                                  <scg:Dictionary x:TypeArguments="x:String, Argument" />
+                                                  <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_WorkbookPaths">[pendingWorkbookPaths]</InArgument>
+                                                  <InArgument x:TypeArguments="x:String" x:Key="in_PersistenceFolder">[LOK2239.Config.Values.PersistenceFolder]</InArgument>
                                                 </ui:InvokeWorkflowFile.Arguments>
                                                 <sap:WorkflowViewStateService.ViewState>
                                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -432,101 +484,57 @@
                                                 </sap:WorkflowViewStateService.ViewState>
                                               </ui:InvokeWorkflowFile>
                                               <FlowStep.Next>
-                                                <FlowStep x:Name="__ReferenceID8" sap2010:WorkflowViewState.IdRef="FlowStep_10">
+                                                <FlowStep x:Name="__ReferenceID12" sap2010:WorkflowViewState.IdRef="FlowStep_12">
                                                   <sap:WorkflowViewStateService.ViewState>
                                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                      <av:Point x:Key="ShapeLocation">1125,935</av:Point>
+                                                      <av:Point x:Key="ShapeLocation">905,875</av:Point>
                                                       <av:Size x:Key="ShapeSize">110,70</av:Size>
-                                                      <av:PointCollection x:Key="ConnectorLocation">1180,935 1180,785</av:PointCollection>
+                                                      <av:PointCollection x:Key="ConnectorLocation">1015,910 1045,910 1045,1035 1180,1035 1180,1005</av:PointCollection>
+                                                      <av:Point x:Key="AnnotationLocation">760,980</av:Point>
+                                                      <av:Size x:Key="AnnotationSize">170,50</av:Size>
                                                     </scg:Dictionary>
                                                   </sap:WorkflowViewStateService.ViewState>
-                                                  <uix:NApplicationCard AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Always]" DisplayName="Close browser" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" InUiElement="[global_browser]" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.Never]" ScopeGuid="ec34f5b5-b531-4642-9425-064bcdd26d71" Version="V2">
-                                                    <uix:NApplicationCard.Body>
-                                                      <ActivityAction x:TypeArguments="x:Object">
-                                                        <ActivityAction.Argument>
-                                                          <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
-                                                        </ActivityAction.Argument>
-                                                        <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_22" />
-                                                      </ActivityAction>
-                                                    </uix:NApplicationCard.Body>
-                                                    <uix:NApplicationCard.OCREngine>
-                                                      <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
-                                                        <ActivityFunc.Argument>
-                                                          <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
-                                                        </ActivityFunc.Argument>
-                                                      </ActivityFunc>
-                                                    </uix:NApplicationCard.OCREngine>
-                                                    <uix:NApplicationCard.TargetApp>
-                                                      <uix:TargetApp Area="0, 0, 0, 0" Version="V3" />
-                                                    </uix:NApplicationCard.TargetApp>
-                                                  </uix:NApplicationCard>
+                                                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Add a comment to each student receiving a letter." DisplayName="Add student notes" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_13" UnSafe="False" WorkflowFileName="StudentProcessing\AddLetterNotes.xaml">
+                                                    <ui:InvokeWorkflowFile.Arguments>
+                                                      <scg:Dictionary x:TypeArguments="x:String, Argument" />
+                                                    </ui:InvokeWorkflowFile.Arguments>
+                                                    <sap:WorkflowViewStateService.ViewState>
+                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                      </scg:Dictionary>
+                                                    </sap:WorkflowViewStateService.ViewState>
+                                                  </ui:InvokeWorkflowFile>
                                                   <FlowStep.Next>
-                                                    <FlowStep x:Name="__ReferenceID9" sap2010:WorkflowViewState.IdRef="FlowStep_1">
+                                                    <FlowStep x:Name="__ReferenceID9" sap2010:WorkflowViewState.IdRef="FlowStep_10">
                                                       <sap:WorkflowViewStateService.ViewState>
                                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                          <av:Point x:Key="ShapeLocation">1125,715</av:Point>
+                                                          <av:Point x:Key="ShapeLocation">1125,935</av:Point>
                                                           <av:Size x:Key="ShapeSize">110,70</av:Size>
-                                                          <av:Point x:Key="AnnotationLocation">1245,825</av:Point>
-                                                          <av:Size x:Key="AnnotationSize">230,70</av:Size>
-                                                          <av:PointCollection x:Key="ConnectorLocation">1235,750 1335,750</av:PointCollection>
+                                                          <av:PointCollection x:Key="ConnectorLocation">1180,935 1180,785</av:PointCollection>
                                                         </scg:Dictionary>
                                                       </sap:WorkflowViewStateService.ViewState>
-                                                      <Sequence sap2010:Annotation.AnnotationText="Send the run summary for the system owner (EmailAddressSME)." DisplayName="Send SME mail" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="Sequence_23">
-                                                        <Sequence.Variables>
-                                                          <Variable x:TypeArguments="x:String" Name="EmailBody" />
-                                                          <Variable x:TypeArguments="x:String" Name="EmailSubject" />
-                                                        </Sequence.Variables>
-                                                        <sap:WorkflowViewStateService.ViewState>
-                                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
-                                                          </scg:Dictionary>
-                                                        </sap:WorkflowViewStateService.ViewState>
-                                                        <ui:LogMessage DisplayName="Log sending SME mail" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;Sending SME mail to &quot; &amp; LOK2239.Config.Values.EmailAddressSME]" />
-                                                        <Assign DisplayName="Set SME mail subject" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_1">
-                                                          <Assign.To>
-                                                            <OutArgument x:TypeArguments="x:String">[EmailSubject]</OutArgument>
-                                                          </Assign.To>
-                                                          <Assign.Value>
-                                                            <InArgument x:TypeArguments="x:String">["LOK2239 elev_fraværs_varsling, kørsel " &amp; DateTime.Today.ToString("dd-MM-yyyy") &amp; If(LOK2239.ExecutionMode.IsPreview, " (test)", "")]</InArgument>
-                                                          </Assign.Value>
-                                                        </Assign>
-                                                        <Assign DisplayName="Build SME mail body (HTML)" sap2010:WorkflowViewState.IdRef="Assign_2">
-                                                          <Assign.To>
-                                                            <OutArgument x:TypeArguments="x:String">[EmailBody]</OutArgument>
-                                                          </Assign.To>
-                                                          <Assign.Value>
-                                                            <InArgument x:TypeArguments="x:String">[LOK2239.SmeReport.BuildHtml()]</InArgument>
-                                                          </Assign.Value>
-                                                        </Assign>
-                                                        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Send SME mail" sap:VirtualizedContainerService.HintSize="616,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_10" UnSafe="False" WorkflowFileName="Shared\SendEmail.xaml">
-                                                          <ui:InvokeWorkflowFile.Arguments>
-                                                            <InArgument x:TypeArguments="x:String" x:Key="in_Recipient">[LOK2239.Config.Values.EmailAddressSME]</InArgument>
-                                                            <InArgument x:TypeArguments="x:String" x:Key="in_Body">[EmailBody]</InArgument>
-                                                            <InArgument x:TypeArguments="x:String" x:Key="in_Subject">[EmailSubject]</InArgument>
-                                                          </ui:InvokeWorkflowFile.Arguments>
-                                                        </ui:InvokeWorkflowFile>
-                                                      </Sequence>
+                                                      <uix:NApplicationCard AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Always]" DisplayName="Close browser" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" InUiElement="[global_browser]" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.Never]" ScopeGuid="ec34f5b5-b531-4642-9425-064bcdd26d71" Version="V2">
+                                                        <uix:NApplicationCard.Body>
+                                                          <ActivityAction x:TypeArguments="x:Object">
+                                                            <ActivityAction.Argument>
+                                                              <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                                            </ActivityAction.Argument>
+                                                            <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_22" />
+                                                          </ActivityAction>
+                                                        </uix:NApplicationCard.Body>
+                                                        <uix:NApplicationCard.OCREngine>
+                                                          <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                                                            <ActivityFunc.Argument>
+                                                              <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                                                            </ActivityFunc.Argument>
+                                                          </ActivityFunc>
+                                                        </uix:NApplicationCard.OCREngine>
+                                                        <uix:NApplicationCard.TargetApp>
+                                                          <uix:TargetApp Area="0, 0, 0, 0" Version="V3" />
+                                                        </uix:NApplicationCard.TargetApp>
+                                                      </uix:NApplicationCard>
                                                       <FlowStep.Next>
-                                                        <FlowStep x:Name="__ReferenceID7" sap2010:WorkflowViewState.IdRef="FlowStep_9">
-                                                          <sap:WorkflowViewStateService.ViewState>
-                                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                              <av:Point x:Key="ShapeLocation">1335,715</av:Point>
-                                                              <av:Size x:Key="ShapeSize">110,70</av:Size>
-                                                              <av:Point x:Key="AnnotationLocation">1410,568</av:Point>
-                                                            </scg:Dictionary>
-                                                          </sap:WorkflowViewStateService.ViewState>
-                                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Send an error mail if any errors are added to Messages list." DisplayName="Send error mail if errors" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="Main\SendErrorMail.xaml">
-                                                            <ui:InvokeWorkflowFile.Arguments>
-                                                              <scg:Dictionary x:TypeArguments="x:String, Argument" />
-                                                            </ui:InvokeWorkflowFile.Arguments>
-                                                            <sap:WorkflowViewStateService.ViewState>
-                                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
-                                                              </scg:Dictionary>
-                                                            </sap:WorkflowViewStateService.ViewState>
-                                                          </ui:InvokeWorkflowFile>
-                                                        </FlowStep>
+                                                        <x:Reference>__ReferenceID0</x:Reference>
                                                       </FlowStep.Next>
                                                     </FlowStep>
                                                   </FlowStep.Next>
@@ -547,15 +555,12 @@
                     </FlowStep>
                   </FlowStep.Next>
                 </FlowStep>
-              </FlowStep.Next>
-            </FlowStep>
               </FlowDecision.False>
             </FlowDecision>
           </FlowStep.Next>
         </FlowStep>
       </FlowStep.Next>
     </FlowStep>
-    <x:Reference>__ReferenceID0</x:Reference>
     <x:Reference>__ReferenceID1</x:Reference>
     <x:Reference>__ReferenceID2</x:Reference>
     <x:Reference>__ReferenceID3</x:Reference>
@@ -565,10 +570,11 @@
     <x:Reference>__ReferenceID7</x:Reference>
     <x:Reference>__ReferenceID8</x:Reference>
     <x:Reference>__ReferenceID9</x:Reference>
+    <x:Reference>__ReferenceID0</x:Reference>
     <x:Reference>__ReferenceID10</x:Reference>
     <x:Reference>__ReferenceID11</x:Reference>
     <x:Reference>__ReferenceID12</x:Reference>
+    <x:Reference>__ReferenceID13</x:Reference>
     <x:Reference>__ReferenceID14</x:Reference>
-    <x:Reference>__ReferenceID15</x:Reference>
   </Flowchart>
 </Activity>
