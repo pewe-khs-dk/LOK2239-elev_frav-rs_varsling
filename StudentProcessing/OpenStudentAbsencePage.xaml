@@ -88,7 +88,7 @@
       <AssemblyReference>WindowsBase</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Opens the student's absence page in Lectio, where a note about the letter will be added later. Nothing is changed on the page yet. Failures are reported but never stop the run." DisplayName="Open the student's absence page in Lectio" sap:VirtualizedContainerService.HintSize="1781,3860" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Opens the student's absence page in Lectio, where a note about the letter will be added later. Nothing is changed on the page yet. Failures are reported but never stop the run." DisplayName="Open the student's absence page in Lectio" sap:VirtualizedContainerService.HintSize="1781,4145" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="studentId" />
       <Variable x:TypeArguments="x:String" Name="studentLabel" />
@@ -99,7 +99,7 @@
         <x:Boolean x:Key="IsAnnotationDocked">False</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:MultipleAssign DisplayName="Read student ID and name" sap:VirtualizedContainerService.HintSize="490,180" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+    <ui:MultipleAssign DisplayName="Read student ID and name" sap:VirtualizedContainerService.HintSize="760,180" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
       <ui:MultipleAssign.AssignOperations>
         <scg:List x:TypeArguments="ui:AssignOperation" Capacity="2">
           <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
@@ -121,44 +121,56 @@
         </scg:List>
       </ui:MultipleAssign.AssignOperations>
     </ui:MultipleAssign>
-    <If Condition="[String.IsNullOrEmpty(studentId)]" DisplayName="Student has no Lectio ID?" sap:VirtualizedContainerService.HintSize="490,3657" sap2010:WorkflowViewState.IdRef="If_1">
+    <If Condition="[String.IsNullOrEmpty(studentId)]" DisplayName="Student has no Lectio ID?" sap:VirtualizedContainerService.HintSize="760,3942" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Then>
-        <Sequence DisplayName="Report missing Lectio ID" sap:VirtualizedContainerService.HintSize="488,394" sap2010:WorkflowViewState.IdRef="Sequence_2">
+        <Sequence DisplayName="Report missing Lectio ID" sap:VirtualizedContainerService.HintSize="758,394" sap2010:WorkflowViewState.IdRef="Sequence_2">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:LogMessage DisplayName="Log missing Lectio ID" sap:VirtualizedContainerService.HintSize="454,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Warn" Message="[studentLabel &amp; &quot; has no Lectio ID; absence page not opened.&quot;]" />
-          <InvokeMethod DisplayName="Add missing Lectio ID to Errors" sap:VirtualizedContainerService.HintSize="454,159" sap2010:WorkflowViewState.IdRef="InvokeMethod_1" MethodName="Add" TargetType="l:Errors">
+          <ui:LogMessage DisplayName="Log missing Lectio ID" sap:VirtualizedContainerService.HintSize="724,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Warn" Message="[studentLabel &amp; &quot; has no Lectio ID; absence page not opened.&quot;]" />
+          <InvokeMethod DisplayName="Add missing Lectio ID to Errors" sap:VirtualizedContainerService.HintSize="724,159" sap2010:WorkflowViewState.IdRef="InvokeMethod_1" MethodName="Add" TargetType="l:Errors">
             <InArgument x:TypeArguments="x:String">[studentLabel &amp; " has no Lectio ID; absence page not opened."]</InArgument>
           </InvokeMethod>
         </Sequence>
       </If.Then>
       <If.Else>
-        <TryCatch DisplayName="Report failures without stopping the run" sap:VirtualizedContainerService.HintSize="488,3079" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+        <TryCatch DisplayName="Report failures without stopping the run" sap:VirtualizedContainerService.HintSize="758,3364" sap2010:WorkflowViewState.IdRef="TryCatch_1">
           <TryCatch.Try>
-            <Sequence DisplayName="Go to the absence page" sap:VirtualizedContainerService.HintSize="486,2486" sap2010:WorkflowViewState.IdRef="Sequence_3">
+            <Sequence DisplayName="Go to the absence page" sap:VirtualizedContainerService.HintSize="756,2771" sap2010:WorkflowViewState.IdRef="Sequence_3">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <ui:LogMessage DisplayName="Log absence page" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[studentLabel &amp; &quot; Opening absence page: &quot; &amp; LOK2239.LectioUrls.StudentAbsencePage(studentId)]" />
-              <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use logged-in Lectio browser" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="452,2251" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InUiElement="[GlobalVariablesNamespace.GlobalVariables.global_browser]" InteractionMode="DebuggerApi" OpenMode="Never" ScopeGuid="5e0f6b2a-6f43-4d8e-9b0c-2f7f1f6a9c31" Version="V2">
+              <ui:LogMessage DisplayName="Log absence page" sap:VirtualizedContainerService.HintSize="722,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[studentLabel &amp; &quot; Opening absence page: &quot; &amp; LOK2239.LectioUrls.StudentAbsencePage(studentId)]" />
+              <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use logged-in Lectio browser" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="722,2536" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InUiElement="[GlobalVariablesNamespace.GlobalVariables.global_browser]" InteractionMode="DebuggerApi" OpenMode="Never" ScopeGuid="5e0f6b2a-6f43-4d8e-9b0c-2f7f1f6a9c31" Version="V2">
                 <uix:NApplicationCard.Body>
                   <ActivityAction x:TypeArguments="x:Object">
                     <ActivityAction.Argument>
                       <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
                     </ActivityAction.Argument>
-                    <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,2129" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                    <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="720,2414" sap2010:WorkflowViewState.IdRef="Sequence_4">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
-                      <uix:NGoToUrl DisplayName="Open the student's absence page" sap:VirtualizedContainerService.HintSize="416,123" sap2010:WorkflowViewState.IdRef="NGoToUrl_1" ScopeIdentifier="5e0f6b2a-6f43-4d8e-9b0c-2f7f1f6a9c31" Url="[LOK2239.LectioUrls.StudentAbsencePage(studentId)]" Version="V5" />
-                      <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click '+ Tilføj' to add a new note" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,266" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="5e0f6b2a-6f43-4d8e-9b0c-2f7f1f6a9c31" Version="V5">
+                      <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="686,285" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+                        <ui:CommentOut.Body>
+                          <Sequence DisplayName="Ignored activities" sap:VirtualizedContainerService.HintSize="650,174" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <uix:NGoToUrl DisplayName="Open the student's absence page" sap:VirtualizedContainerService.HintSize="616,114" sap2010:WorkflowViewState.IdRef="NGoToUrl_1" ScopeIdentifier="5e0f6b2a-6f43-4d8e-9b0c-2f7f1f6a9c31" Url="[LOK2239.LectioUrls.StudentAbsencePage(studentId)]" Version="V5" />
+                          </Sequence>
+                        </ui:CommentOut.Body>
+                      </ui:CommentOut>
+                      <uix:NGoToUrl DisplayName="Go To URL - lectio.dk" sap:VirtualizedContainerService.HintSize="686,123" sap2010:WorkflowViewState.IdRef="NGoToUrl_2" ScopeIdentifier="5e0f6b2a-6f43-4d8e-9b0c-2f7f1f6a9c31" Url="https://www.lectio.dk/lectio/131/subnav/fravaerelev.aspx?elevid=84492825406" Version="V5" />
+                      <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click '+ Tilføj' to add a new note" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="686,266" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="5e0f6b2a-6f43-4d8e-9b0c-2f7f1f6a9c31" Version="V5">
                         <uix:NClick.Target>
                           <uix:TargetAnchorable BrowserURL="lectio.dk/lectio/2131/subnav/fravaerelev.aspx" DesignTimeRectangle="800, 1237, 75, 30" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='s_m_Content_Content_ElevUpdatePanel_FravaerOversigt_TilfoejDefaultRowBtn' tag='A' /&gt;" Guid="a3600387-7a13-4bb8-a588-f6319b996beb" InformativeScreenshot="9dccf1d801f5a2203f5ac601be34b9c4.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' url='*/fravaerelev.aspx*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                         </uix:NClick.Target>
@@ -170,7 +182,7 @@
                           </uix:VerifyExecutionOptions>
                         </uix:NClick.VerifyOptions>
                       </uix:NClick>
-                      <uix:NTypeInto ActivateBefore="True" sap2010:Annotation.AnnotationText="Column 'Initialer' in the row added by '+ Tilføj'. Config: StudentNoteInitials." ClickBeforeMode="Single" DisplayName="Type initials in 'Initialer' column" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,246" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="Simulate" ScopeIdentifier="5e0f6b2a-6f43-4d8e-9b0c-2f7f1f6a9c31" Text="[LOK2239.Config.Values.StudentNoteInitials]" Version="V5">
+                      <uix:NTypeInto ActivateBefore="True" sap2010:Annotation.AnnotationText="Column 'Initialer' in the row added by '+ Tilføj'. Config: StudentNoteInitials." ClickBeforeMode="Single" DisplayName="Type initials in 'Initialer' column" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="686,246" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="HardwareEvents" DelayBetweenKeys="[0.1]" ScopeIdentifier="5e0f6b2a-6f43-4d8e-9b0c-2f7f1f6a9c31" Text="[LOK2239.Config.Values.StudentNoteInitials]" Version="V5">
                         <uix:NTypeInto.Target>
                           <uix:TargetAnchorable BrowserURL="lectio.dk/lectio/2131/subnav/fravaerelev.aspx" DesignTimeRectangle="904, 1188, 50, 21" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='s_m_Content_Content_ElevUpdatePanel_FravaerOversigt_SFTabWarningGV' tag='TABLE' /&gt;&lt;webctrl name='*$winitialsDd$inp' tag='INPUT' /&gt;" Guid="037bad59-2cd6-4ffe-b63a-69a89bdf4281" InformativeScreenshot="67066433d3b5c71095d6a930312315bf.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' url='*/fravaerelev.aspx*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                         </uix:NTypeInto.Target>
@@ -180,8 +192,13 @@
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
                       </uix:NTypeInto>
-                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_5" Message="[&quot;Type note&quot;]" />
-                      <uix:NTypeInto ActivateBefore="True" sap2010:Annotation.AnnotationText="Column 'Elevnote' in the row added by '+ Tilføj'. Config: StudentNote1/2/3TextName, chosen by the letter the student got." ClickBeforeMode="Single" DisplayName="Type note in 'Elevnote' column" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,246" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="Simulate" ScopeIdentifier="5e0f6b2a-6f43-4d8e-9b0c-2f7f1f6a9c31" Text="[LOK2239.Config.StudentNoteText(in_Recipient.State)]" Version="V5">
+                      <uix:NClick ActivateBefore="True" sap2010:Annotation.AnnotationText="Lectio only accepts initials picked from the search list that opens while typing. Clicks the list entry containing StudentNoteInitials (config)." ClickType="Single" DisplayName="Click the matching teacher in the Initialer search list" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="5e0f6b2a-6f43-4d8e-9b0c-2f7f1f6a9c31" Version="V5">
+                        <uix:NClick.Target>
+                          <uix:TargetAnchorable ElementVisibilityArgument="Interactive" FullSelectorArgument="[&quot;&lt;webctrl id='s_m_Content_Content_ElevUpdatePanel_FravaerOversigt_SFTabWarningGV' tag='TABLE' /&gt;&lt;webctrl tag='LI' aaname='*&quot; &amp; LOK2239.Config.Values.StudentNoteInitials &amp; &quot;*' /&gt;&quot;]" Guid="4f6c2d1e-8a3b-4c5d-9e7f-1a2b3c4d5e6f" ScopeSelectorArgument="&lt;html app='chrome.exe' url='*/fravaerelev.aspx*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                        </uix:NClick.Target>
+                      </uix:NClick>
+                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="686,175" sap2010:WorkflowViewState.IdRef="LogMessage_5" Message="[&quot;Type note&quot;]" />
+                      <uix:NTypeInto ActivateBefore="True" sap2010:Annotation.AnnotationText="Column 'Elevnote' in the row added by '+ Tilføj'. Config: StudentNote1/2/3TextName, chosen by the letter the student got." ClickBeforeMode="None" DisplayName="Type note in 'Elevnote' column" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="686,246" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="Simulate" ScopeIdentifier="5e0f6b2a-6f43-4d8e-9b0c-2f7f1f6a9c31" Text="[LOK2239.Config.StudentNoteText(in_Recipient.State)]" Version="V5">
                         <uix:NTypeInto.Target>
                           <uix:TargetAnchorable BrowserURL="lectio.dk/lectio/2131/subnav/fravaerelev.aspx" DesignTimeRectangle="1057, 1187, 239, 32" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl id='s_m_Content_Content_ElevUpdatePanel_FravaerOversigt_SFTabWarningGV' tag='TABLE' matching:id='fuzzy' fuzzylevel:id='0.0' /&gt;&lt;webctrl type='' tag='TEXTAREA' class='resize-y ls-control-textbox-multiline' aaname='' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="e239d74f-4312-4649-88cf-89aea1b81695" InformativeScreenshot="cff7cf19875ff65ee2b32703447513e5.jpg" IsResponsive="True" ScopeSelectorArgument="&lt;html app='chrome.exe' url='*/fravaerelev.aspx*' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
                             <uix:TargetAnchorable.Anchors>
@@ -197,8 +214,8 @@
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
                       </uix:NTypeInto>
-                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_6" Message="[&quot;Select Andet&quot;]" />
-                      <uix:NSelectItem sap2010:Annotation.AnnotationText="Dropdown 'Type' in the row added by '+ Tilføj'." DisplayName="Select 'Andet' in 'Type' column dropdown" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,195" sap2010:WorkflowViewState.IdRef="NSelectItem_1" Item="Andet" ScopeIdentifier="5e0f6b2a-6f43-4d8e-9b0c-2f7f1f6a9c31" Version="V5">
+                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="686,175" sap2010:WorkflowViewState.IdRef="LogMessage_6" Message="[&quot;Select Andet&quot;]" />
+                      <uix:NSelectItem sap2010:Annotation.AnnotationText="Dropdown 'Type' in the row added by '+ Tilføj'." DisplayName="Select 'Andet' in 'Type' column dropdown" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="686,195" sap2010:WorkflowViewState.IdRef="NSelectItem_1" Item="Andet" ScopeIdentifier="5e0f6b2a-6f43-4d8e-9b0c-2f7f1f6a9c31" Version="V5">
                         <uix:NSelectItem.Items>
                           <scg:List x:TypeArguments="x:String" Capacity="11">
                             <x:String>Samtale</x:String>
@@ -229,14 +246,16 @@
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
                       </uix:NSelectItem>
-                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_7" Message="[&quot;Click Delete&quot;]" />
-                      <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Slet note'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,194" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="5e0f6b2a-6f43-4d8e-9b0c-2f7f1f6a9c31" Version="V5">
+                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="686,175" sap2010:WorkflowViewState.IdRef="LogMessage_7" Message="[&quot;Save note&quot;]" />
+                      <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Gem' to save the note" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="686,194" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="5e0f6b2a-6f43-4d8e-9b0c-2f7f1f6a9c31" Version="V5">
                         <uix:NClick.Target>
                           <uix:TargetAnchorable BrowserURL="lectio.dk/lectio/2131/subnav/fravaerelev.aspx" DesignTimeRectangle="1720, 1284, 53, 30" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='s_m_Content_Content_ElevUpdatePanel_FravaerOversigt_GemBtn' tag='A' /&gt;" Guid="80a4a98b-954f-45e9-b2d8-79d706b6bea7" InformativeScreenshot="7874f0739fc3a6afef82e26a3d02179f.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' url='*/fravaerelev.aspx*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                         </uix:NClick.Target>
                       </uix:NClick>
-                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_4" Message="[&quot;Note added and removed, url: &quot; &amp; LOK2239.LectioUrls.StudentAbsencePage(studentId)]" />
-                      <ui:Comment DisplayName="TODO save note" sap:VirtualizedContainerService.HintSize="416,99" sap2010:WorkflowViewState.IdRef="Comment_1" Text="TODO: save the new row (if Lectio needs a save click). (Preview never gets here.)" />
+                      <InvokeMethod sap2010:Annotation.AnnotationText="Clears the pending note in the student JSON, so a re-run never adds this note again." DisplayName="Record the saved note on the student" MethodName="MarkNoteAdded" TargetType="l:LetterRecipients" sap2010:WorkflowViewState.IdRef="InvokeMethod_3">
+                        <InArgument x:TypeArguments="l:LetterRecipient">[in_Recipient]</InArgument>
+                      </InvokeMethod>
+                      <ui:LogMessage DisplayName="Log saved note" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[in_Recipient.Label &amp; &quot; Lectio note saved: &quot; &amp; LOK2239.LectioUrls.StudentAbsencePage(studentId)]" />
                     </Sequence>
                   </ActivityAction>
                 </uix:NApplicationCard.Body>

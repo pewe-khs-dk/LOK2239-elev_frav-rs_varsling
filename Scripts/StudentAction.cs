@@ -7,6 +7,7 @@ namespace LOK2239
         AbsenceViolation, // An absence check found a violation and a letter became pending.
         LetterSent,       // The pending letter was sent.
         LetterExcluded,   // The pending letter was not sent because the student was on the exclusion list.
+        LectioNoteAdded,  // The note about the sent letter was saved on the student's absence page in Lectio.
     }
 
     // One event in a student's history. Kept in the student JSON so each entry can later be formatted as a Danish sentence on its own.
@@ -33,8 +34,18 @@ namespace LOK2239
         }
 
         // Call after the sent state is set on the student.
-        public static void RecordLetter(ClassStudent student, bool excluded) =>
+        // A sent (not excluded) letter also needs a note in Lectio; that step runs after the whole letter stage.
+        public static void RecordLetter(ClassStudent student, bool excluded)
+        {
             student.Actions.Add(Create(student, excluded ? StudentActionType.LetterExcluded : StudentActionType.LetterSent));
+            student.LectioNotePendingFor = excluded ? null : student.State;
+        }
+
+        public static void RecordLectioNote(ClassStudent student)
+        {
+            student.Actions.Add(Create(student, StudentActionType.LectioNoteAdded));
+            student.LectioNotePendingFor = null;
+        }
 
         private static StudentAction Create(ClassStudent student, StudentActionType type) => new()
         {

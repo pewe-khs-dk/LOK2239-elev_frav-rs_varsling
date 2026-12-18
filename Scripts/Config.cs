@@ -52,10 +52,7 @@ namespace LOK2239
             }
 
             // Add current school year (ex 2026-2027) to persistence path.
-            DateTime midJuly = new DateTime(DateTime.Now.Year, 7, 15);
-            var today = DateOnly.FromDateTime(DateTime.UtcNow);
-            string schoolYear = DateTime.UtcNow > midJuly ? $"{today.Year}-{today.Year + 1}" : $"{today.Year - 1}-{today.Year}";
-            Values.PersistenceFolder = Path.Combine(Values.PersistenceFolder, schoolYear);
+            Values.PersistenceFolder = Path.Combine(Values.PersistenceFolder, SchoolYear.FolderName(DateTime.Today));
             
             if (string.IsNullOrEmpty(Values.InstitutionId)) throw new System.Exception($"Missing value {nameof(Values.InstitutionId)} from config JSON");
             if (string.IsNullOrEmpty(Values.EmailAddressSME)) throw new System.Exception($"Missing value {nameof(Values.EmailAddressSME)} from config JSON");

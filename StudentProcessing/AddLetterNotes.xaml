@@ -28,22 +28,23 @@
       <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Runs after the whole letter stage. For every student who got a letter in this run: open the student's absence page in Lectio (later: add a note). Skipped completely in Preview." DisplayName="Lectio note for every student who got a letter" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Runs after the whole letter stage. For every student whose sent letter has no Lectio note yet (this run or an earlier stopped run): add the note on the absence page. Skipped completely in Preview." DisplayName="Lectio note for every student who got a letter" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
+    <InvokeMethod sap2010:Annotation.AnnotationText="Reads all saved students with a sent letter whose note is still missing, from this and earlier (stopped) runs." DisplayName="Find students waiting for a Lectio note" MethodName="Load" TargetType="l:LetterRecipients" sap2010:WorkflowViewState.IdRef="InvokeMethod_1" />
     <If Condition="[LOK2239.ExecutionMode.IsPreview]" DisplayName="Preview run?" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Then>
         <Sequence DisplayName="Skip Lectio in Preview" sap2010:WorkflowViewState.IdRef="Sequence_2">
-          <ui:LogMessage DisplayName="Log skipped Lectio notes" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Preview: Lectio absence pages not opened and no notes added for &quot; &amp; LOK2239.LetterRecipients.List.Count.ToString() &amp; &quot; student(s) who got a letter.&quot;]" />
+          <ui:LogMessage DisplayName="Log skipped Lectio notes" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Preview: Lectio absence pages not opened and no notes added for &quot; &amp; LOK2239.LetterRecipients.List.Count.ToString() &amp; &quot; student(s) waiting for a note.&quot;]" />
         </Sequence>
       </If.Then>
       <If.Else>
         <Sequence DisplayName="Open each student's absence page" sap2010:WorkflowViewState.IdRef="Sequence_3">
-          <ui:LogMessage DisplayName="Log Lectio note count" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Opening Lectio absence pages for &quot; &amp; LOK2239.LetterRecipients.List.Count.ToString() &amp; &quot; student(s) who got a letter.&quot;]" />
-          <ui:ForEach x:TypeArguments="l:LetterRecipient" CurrentIndex="{x:Null}" DisplayName="For each student who got a letter" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[LOK2239.LetterRecipients.List]">
+          <ui:LogMessage DisplayName="Log Lectio note count" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Adding Lectio notes for &quot; &amp; LOK2239.LetterRecipients.List.Count.ToString() &amp; &quot; student(s) waiting for a note.&quot;]" />
+          <ui:ForEach x:TypeArguments="l:LetterRecipient" CurrentIndex="{x:Null}" DisplayName="For each student waiting for a note" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[LOK2239.LetterRecipients.List]">
             <ui:ForEach.Body>
               <ActivityAction x:TypeArguments="l:LetterRecipient">
                 <ActivityAction.Argument>

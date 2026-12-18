@@ -175,10 +175,32 @@
             </sap:WorkflowViewStateService.ViewState>
           </ui:LogMessage>
           <FlowStep.Next>
+            <FlowDecision x:Name="__ReferenceID14" Condition="[LOK2239.SchoolYear.IsSummerBreak(DateTime.Today)]" DisplayName="Summer break?" sap2010:Annotation.AnnotationText="No run between 1 June and 9 August (LOK2239.SchoolYear): Lectio may still report last year&apos;s absence after the school-year folder switch on 15 July. Only the SME mail is sent." sap2010:WorkflowViewState.IdRef="FlowDecision_1">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <av:Point x:Key="ShapeLocation">485,240</av:Point>
+                  <av:Size x:Key="ShapeSize">70,40</av:Size>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <FlowDecision.True>
+                <FlowStep x:Name="__ReferenceID15" sap2010:WorkflowViewState.IdRef="FlowStep_13">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <av:Point x:Key="ShapeLocation">665,225</av:Point>
+                      <av:Size x:Key="ShapeSize">110,70</av:Size>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log summer break" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="LogMessage_12" Level="Warn" Message="[LOK2239.SchoolYear.SummerBreakText]" />
+                  <FlowStep.Next>
+                    <x:Reference>__ReferenceID9</x:Reference>
+                  </FlowStep.Next>
+                </FlowStep>
+              </FlowDecision.True>
+              <FlowDecision.False>
             <FlowStep x:Name="__ReferenceID3" sap2010:WorkflowViewState.IdRef="FlowStep_5">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                  <av:Point x:Key="ShapeLocation">465,295</av:Point>
+                  <av:Point x:Key="ShapeLocation">465,335</av:Point>
                   <av:Size x:Key="ShapeSize">110,70</av:Size>
                   <av:PointCollection x:Key="ConnectorLocation">465,330 355,330</av:PointCollection>
                   <av:Point x:Key="AnnotationLocation">775,10</av:Point>
@@ -527,6 +549,8 @@
                 </FlowStep>
               </FlowStep.Next>
             </FlowStep>
+              </FlowDecision.False>
+            </FlowDecision>
           </FlowStep.Next>
         </FlowStep>
       </FlowStep.Next>
@@ -544,5 +568,7 @@
     <x:Reference>__ReferenceID10</x:Reference>
     <x:Reference>__ReferenceID11</x:Reference>
     <x:Reference>__ReferenceID12</x:Reference>
+    <x:Reference>__ReferenceID14</x:Reference>
+    <x:Reference>__ReferenceID15</x:Reference>
   </Flowchart>
 </Activity>

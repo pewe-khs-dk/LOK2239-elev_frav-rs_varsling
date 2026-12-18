@@ -44,6 +44,8 @@ Finds students with too much absence (Lectio extract) and sends warning letters:
 - IMS printing not implemented (must throw on failure, must not print in Preview).
 - Studievejleder mail not implemented (students stay StudievejlederMailPending).
 - Robot needs Word + ACE OLEDB; letter templates must have merge fields and no stored data source.
+- No run 1 June–9 August (`SchoolYear.IsSummerBreak`, only the SME mail is sent): the school-year folder switches on 15 July and Lectio may still report last year's absence.
+- Lectio notes that failed before 15 July are not retried in the new school year (new folder).
 
 ## Conventions
 

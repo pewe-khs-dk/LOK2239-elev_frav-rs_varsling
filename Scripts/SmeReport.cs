@@ -32,6 +32,8 @@ namespace LOK2239
         public static string BuildHtml()
         {
             var html = new StringBuilder("<div style=\"font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#222\">");
+            if (SchoolYear.IsSummerBreak(DateTime.Today))
+                html.Append($"<p style=\"margin:0 0 8px 0\"><b>{Encode(SchoolYear.SummerBreakText)}</b></p>");
 
             Heading(html, "Hold der udelades");
             // All periods from the list; active ones (today inside the period) are marked and excluded from processing.

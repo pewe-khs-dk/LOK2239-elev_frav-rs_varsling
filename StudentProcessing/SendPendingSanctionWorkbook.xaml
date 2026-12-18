@@ -71,7 +71,7 @@
               <OutArgument x:TypeArguments="x:String">[runDate]</OutArgument>
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
-              <InArgument x:TypeArguments="x:String">[DateTime.Today.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+              <InArgument x:TypeArguments="x:String">[DateTime.Now.ToString("yyyy-MM-dd_HHmmss", System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
         </scg:List>
@@ -298,10 +298,6 @@
                                                 <InArgument x:TypeArguments="x:String" x:Key="in_PersistenceFolder">[in_PersistenceFolder]</InArgument>
                                               </ui:InvokeWorkflowFile.Arguments>
                                             </ui:InvokeWorkflowFile>
-                                            <InvokeMethod sap2010:Annotation.AnnotationText="Their Lectio absence pages are handled after the whole letter stage (Main: AddLetterNotes)." DisplayName="Remember student for the Lectio note step" MethodName="Add" TargetType="l:LetterRecipients" sap2010:WorkflowViewState.IdRef="InvokeMethod_11">
-                                              <InArgument x:TypeArguments="sd:DataRow">[sentRow]</InArgument>
-                                              <InArgument x:TypeArguments="x:String">[in_PendingState]</InArgument>
-                                            </InvokeMethod>
                                           </Sequence>
                                         </TryCatch.Try>
                                         <TryCatch.Catches>
