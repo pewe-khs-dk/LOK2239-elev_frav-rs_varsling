@@ -34,11 +34,25 @@ namespace LOK2239
         public static void AddStateChange(ClassStudent student) =>
             sentLetters.Add((student.StudentName?.Trim(), student.ClassName, StudentActionText.SentActions(student)));
 
+        // Set when the run reused the report already in the Downloads folder instead of downloading it (debug switch).
+        private static DateTime? reusedReportTime;
+
+        public static void SetReusedReport(string filePath) => reusedReportTime = File.GetLastWriteTime(filePath);
+
         public static string BuildHtml()
         {
             var html = new StringBuilder("<div style=\"font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#222\">");
+            if (reusedReportTime is DateTime reused)
+                html.Append("<p style=\"margin:0 0 8px 0;color:#b35900\"><b>OBS: Rapporten er ikke hentet fra Lectio i denne kørsel. " +
+                            $"Genbrugt fil fra Overførsler (gemt {reused:dd-MM-yyyy HH:mm}).</b></p>");
             if (SchoolYear.IsSummerBreak(DateTime.Today))
                 html.Append($"<p style=\"margin:0 0 8px 0\"><b>{Encode(SchoolYear.SummerBreakText)}</b></p>");
+            else if (ExecutionMode.IsPreview)
+                html.Append($"<p style=\"margin:0 0 8px 0\">De flettede breve til kontrol kan findes i '<b>{Encode(PendingSanctionDelivery.GeneratedLettersDisplayPath())}</b></br>'.");
+            else
+                html.Append("<p style=\"margin:0 0 8px 0\">Elev varsling ved for meget fravær er udført. Elev noter er tilføjet automatisk.</p>" +
+                            $"<p style=\"margin:0 0 8px 0\">De endelige flettede breve kan findes i '<b>{Encode(PendingSanctionDelivery.GeneratedLettersDisplayPath())}</b>' " +
+                            "og skal manuelt afsendes med IMS. <b>Ingen breve er automatisk afsendt.</b></p>");
 
             Heading(html, "Hold der udelades");
             // All periods from the list; active ones (today inside the period) are marked and excluded from processing.

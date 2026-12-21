@@ -134,13 +134,27 @@ namespace LOK2239
             Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(workbookPath)), "MergedLetters");
 
         // Where the merged Word letters are saved for people: Preview letters to verify, Full run letters to send.
-        // <LetterFolder>\Genererede breve\Preview\yyyy_MM_dd or <LetterFolder>\Genererede breve\til afsendelse\yyyy_MM_dd. Created if missing.
+        // <LetterFolder>\Genererede breve\Preview|Til afsendelse\yyyy_MM_dd\kl HH_mm_ss. Created if missing.
+        // One folder per run: the time is taken once (first use) and reused for every letter of the run, so a run that
+        // takes several minutes still writes all its letters into the same folder. A second run gets its own folder.
         public static string GeneratedLettersFolder() =>
-            Directory.CreateDirectory(Path.Combine(Config.Values.LetterFolder, "Genererede breve",
-                ExecutionMode.IsPreview ? "Preview" : "til afsendelse", DateTime.Today.ToString("yyyy_MM_dd"))).FullName;
+            Directory.CreateDirectory(Path.Combine(Config.Values.LetterFolder, GeneratedLettersSubfolder())).FullName;
 
-        // Merged Word document for one IMS batch, readable for office staff, e.g. "Brev 1_batch_01_af_02_dato_2026_12_18_kl_143012.docx".
-        // runStamp is "yyyy-MM-dd_HHmmss"; the time keeps a second run on the same day from overwriting the first run's letters.
+        // "...\<last part of LetterFolder>\Genererede breve\Til afsendelse\yyyy_MM_dd\kl HH_mm_ss", for the SME mail.
+        public static string GeneratedLettersDisplayPath() =>
+            Path.Combine("...", Path.GetFileName(Config.Values.LetterFolder.TrimEnd('\\', '/')), GeneratedLettersSubfolder());
+
+        private static DateTime? generatedLettersTime;
+
+        private static string GeneratedLettersSubfolder()
+        {
+            DateTime time = generatedLettersTime ??= DateTime.Now;
+            return Path.Combine("Genererede breve", ExecutionMode.IsPreview ? "Preview" : "Til afsendelse",
+                time.ToString("yyyy_MM_dd"), "kl " + time.ToString("HH_mm_ss"));
+        }
+
+        // Merged Word document for one IMS batch, readable for office staff, e.g. "Brev 1_batch_01_af_02_dato_2026_12_18.docx".
+        // runStamp is "yyyy-MM-dd_HHmmss"; only the date is used (the run's time is the folder name).
         public static string MergedLetterFileName(string pendingState, int batchNumber, int batchCount, string runStamp)
         {
             string letter = pendingState switch
@@ -150,8 +164,8 @@ namespace LOK2239
                 nameof(StudentState.Letter3Pending) => "Brev 3",
                 _ => pendingState,
             };
-            string[] dateAndTime = runStamp.Split('_');
-            return $"{letter}_batch_{batchNumber:00}_af_{batchCount:00}_dato_{dateAndTime[0].Replace('-', '_')}_kl_{dateAndTime[1]}.docx";
+            string date = runStamp.Split('_')[0].Replace('-', '_');
+            return $"{letter}_batch_{batchNumber:00}_af_{batchCount:00}_dato_{date}.docx";
         }
 
         // Danish reason for the SME mail when a batch fails. Any other failure is reported as an IMS print failure;

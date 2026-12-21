@@ -10,8 +10,8 @@
         "properties": {
           "in_ExecutionMode": {
             "type": "string",
-            "x-default-expression": "\"Preview\"",
-            "default": "Preview"
+            "x-default-expression": "\"Full\"",
+            "default": "Full"
           },
           "in_DebugLimitNumberOfAbsentStudents": {
             "type": "integer",
@@ -19,6 +19,14 @@
             "maximum": 2147483647,
             "x-default-expression": "10",
             "default": 10
+          },
+          "in_DebugReuseDownloadedReport": {
+            "type": "boolean",
+            "x-default-expression": "True",
+            "default": true
+          },
+          "argument1": {
+            "type": "string"
           }
         },
         "required": []

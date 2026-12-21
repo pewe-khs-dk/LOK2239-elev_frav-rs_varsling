@@ -1,7 +1,8 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Main_DownloadFullExtract" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="Main_DownloadFullExtract" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:l="clr-namespace:LOK2239;assembly=LOK2239 elev_fraværs_varsling.Core" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="in_PersistenceFolder" Type="InArgument(x:String)" />
     <x:Property Name="out_ExtractFilePath" Type="OutArgument(x:String)" />
+    <x:Property Name="in_ReuseDownloadedReport" Type="InArgument(x:Boolean)" />
   </x:Members>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
@@ -60,6 +61,30 @@
       </sap:WorkflowViewStateService.ViewState>
     </Assign>
     <ui:CreateDirectory ContinueOnError="{x:Null}" DisplayName="Ensure Downloads folder exists" sap:VirtualizedContainerService.HintSize="488,123" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Output="{x:Null}" Path="[downloadFolder]" />
+    <If sap2010:Annotation.AnnotationText="Debug switch for when the Lectio download does not work: use the report already in the Downloads folder. It is copied, not moved, so it can be reused again." Condition="[in_ReuseDownloadedReport]" DisplayName="Reuse report already in Downloads?" sap2010:WorkflowViewState.IdRef="If_2">
+      <If.Then>
+        <Sequence DisplayName="Use the report already in Downloads" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <Assign DisplayName="Point to the report in Downloads" sap2010:WorkflowViewState.IdRef="Assign_4">
+            <Assign.To>
+              <OutArgument x:TypeArguments="si:FileInfo">[downloadedFile]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="si:FileInfo">[New System.IO.FileInfo(System.IO.Path.Combine(downloadFolder, "Fravær opgjort pr hold til bekymringsskrivelser.xlsx"))]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <If Condition="[Not downloadedFile.Exists]" DisplayName="Report missing in Downloads?" sap2010:WorkflowViewState.IdRef="If_3">
+            <If.Then>
+              <Throw DisplayName="Stop: report missing in Downloads" Exception="[New System.IO.FileNotFoundException(&quot;Reuse of the downloaded report is on, but '&quot; &amp; downloadedFile.Name &amp; &quot;' was not found in &quot; &amp; downloadFolder, downloadedFile.FullName)]" sap2010:WorkflowViewState.IdRef="Throw_2" />
+            </If.Then>
+          </If>
+          <ui:LogMessage DisplayName="Log reused report" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Warn" Message="[&quot;Not downloading from Lectio: reusing &quot; &amp; downloadedFile.FullName &amp; &quot; (saved &quot; &amp; downloadedFile.LastWriteTime.ToString(&quot;yyyy-MM-dd HH:mm&quot;) &amp; &quot;).&quot;]" />
+          <InvokeMethod DisplayName="Note the reused report for the SME mail" MethodName="SetReusedReport" TargetType="l:SmeReport" sap2010:WorkflowViewState.IdRef="InvokeMethod_1">
+            <InArgument x:TypeArguments="x:String">[downloadedFile.FullName]</InArgument>
+          </InvokeMethod>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Download the report from Lectio" sap2010:WorkflowViewState.IdRef="Sequence_6">
     <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Clear earlier matching report downloads" sap:VirtualizedContainerService.HintSize="488,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" Level="{x:Null}" LogEntry="{x:Null}" LogExit="{x:Null}" Timeout="{x:Null}" UnSafe="False" WorkflowFileName="Main\ClearReportDownloads.xaml">
       <ui:InvokeWorkflowFile.Arguments>
         <InArgument x:TypeArguments="x:String" x:Key="in_DownloadFolder">[downloadFolder]</InArgument>
@@ -123,6 +148,9 @@
         </Sequence>
       </If.Then>
     </If>
+        </Sequence>
+      </If.Else>
+    </If>
     <Assign DisplayName="Capture the report date for its folder and file name" sap2010:WorkflowViewState.IdRef="Assign_3">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[reportDate]</OutArgument>
@@ -140,7 +168,14 @@
         <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(in_PersistenceFolder, "_" &amp; reportDate.Replace("-", "_"), "FullExtract_" &amp; reportDate &amp; ".xlsx")]</InArgument>
       </Assign.Value>
     </Assign>
+    <If Condition="[in_ReuseDownloadedReport]" DisplayName="Keep the file in Downloads?" sap2010:WorkflowViewState.IdRef="If_4">
+      <If.Then>
+        <ui:CopyFile ContinueOnError="{x:Null}" Destination="[out_ExtractFilePath]" DisplayName="Copy the reused report as today's full extract" sap2010:WorkflowViewState.IdRef="CopyFile_1" Overwrite="True" Path="[downloadedFile.FullName]" />
+      </If.Then>
+      <If.Else>
     <ui:MoveFile ContinueOnError="{x:Null}" Destination="[out_ExtractFilePath]" DestinationResource="{x:Null}" DisplayName="Store today's full extract" sap:VirtualizedContainerService.HintSize="488,193" sap2010:WorkflowViewState.IdRef="MoveFile_1" Overwrite="True" Path="[downloadedFile.FullName]" PathResource="{x:Null}" />
+      </If.Else>
+    </If>
     <ui:LogMessage DisplayName="Log saved full extract" sap:VirtualizedContainerService.HintSize="488,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Full absence extract saved to &quot; &amp; out_ExtractFilePath]" />
   </Sequence>
 </Activity>
