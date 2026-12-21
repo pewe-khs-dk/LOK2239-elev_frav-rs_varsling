@@ -102,12 +102,7 @@
     <If Condition="[String.IsNullOrEmpty(templatePath)]" DisplayName="Pending state has no letter template?" sap2010:WorkflowViewState.IdRef="If_2">
       <If.Then>
         <Sequence DisplayName="Leave students without a letter pending" sap2010:WorkflowViewState.IdRef="Sequence_12">
-          <ui:LogMessage DisplayName="Log missing letter template" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Warn" Message="[in_PendingState &amp; &quot;: no letter template, nothing merged or printed. Students stay pending.&quot;]" />
-          <InvokeMethod DisplayName="Report students without a letter template in the SME mail" sap2010:WorkflowViewState.IdRef="InvokeMethod_7" MethodName="AddNotSent" TargetType="l:SmeReport">
-            <InArgument x:TypeArguments="x:String">[in_PendingState]</InArgument>
-            <InArgument x:TypeArguments="sd:DataRow[]">[dt_Students.Select()]</InArgument>
-            <InArgument x:TypeArguments="x:String">["ingen brevskabelon"]</InArgument>
-          </InvokeMethod>
+          <ui:LogMessage DisplayName="Log missing letter template" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[in_PendingState &amp; &quot;: no letter or mail is sent for this state; students stay pending (not reported in the SME mail).&quot;]" />
         </Sequence>
       </If.Then>
       <If.Else>

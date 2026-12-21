@@ -10,15 +10,15 @@
         "properties": {
           "in_ExecutionMode": {
             "type": "string",
-            "x-default-expression": "\"Full\"",
-            "default": "Full"
+            "x-default-expression": "\"Preview\"",
+            "default": "Preview"
           },
           "in_DebugLimitNumberOfAbsentStudents": {
             "type": "integer",
             "minimum": -2147483648,
             "maximum": 2147483647,
-            "x-default-expression": "10",
-            "default": 10
+            "x-default-expression": "999999",
+            "default": 999999
           },
           "in_DebugReuseDownloadedReport": {
             "type": "boolean",

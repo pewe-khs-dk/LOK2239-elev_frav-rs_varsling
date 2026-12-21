@@ -58,6 +58,7 @@ namespace LOK2239
         // Call right after the note is saved in Lectio.
         public static void MarkNoteAdded(LetterRecipient recipient)
         {
+            if (ExecutionMode.IsPreview) throw new InvalidOperationException("Preview run: Lectio notes must never be added.");
             ClassStudent student = StudentPersistence.FromJson(File.ReadAllText(recipient.FilePath));
             StudentActions.RecordLectioNote(student);
             // Same as WriteStudentJson.xaml: write a temporary file first, so a stop never leaves a half-written student.

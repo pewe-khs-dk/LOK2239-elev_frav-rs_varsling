@@ -63,6 +63,9 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
+          <If sap2010:Annotation.AnnotationText="StudievejlederMailPending is the end state for now (no studievejleder mail yet): the student silently stays there." Condition="[in_Student.State &lt;&gt; LOK2239.StudentState.StudievejlederMailPending]" DisplayName="Unresolved letter (not the studievejleder end state)?" sap2010:WorkflowViewState.IdRef="If_5">
+            <If.Then>
+              <Sequence DisplayName="Warn about the unresolved letter" sap2010:WorkflowViewState.IdRef="Sequence_12">
           <Assign DisplayName="Describe unresolved sanction" sap:VirtualizedContainerService.HintSize="560,175" sap2010:WorkflowViewState.IdRef="Assign_2">
             <Assign.To>
               <OutArgument x:TypeArguments="x:String">[pendingMessage]</OutArgument>
@@ -72,6 +75,9 @@
             </Assign.Value>
           </Assign>
           <ui:LogMessage sap2010:Annotation.AnnotationText="Not added to Errors: the pending letter is retried later in this run, and letters that still fail are listed under &quot;Ikke afsendte breve&quot; in the SME mail." DisplayName="Warn about previously pending sanction" sap:VirtualizedContainerService.HintSize="560,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Warn" Message="[pendingMessage]" />
+              </Sequence>
+            </If.Then>
+          </If>
         </Sequence>
       </If.Then>
       <If.Else>

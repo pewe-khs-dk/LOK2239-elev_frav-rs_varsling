@@ -99,6 +99,11 @@
         <x:Boolean x:Key="IsAnnotationDocked">False</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
+    <If sap2010:Annotation.AnnotationText="Second safety net: AddLetterNotes already skips this file in Preview. This also stops a direct run of this file from Studio (the mode is Preview until Main starts a Full run)." Condition="[LOK2239.ExecutionMode.IsPreview]" DisplayName="Preview run? Never add a note" sap2010:WorkflowViewState.IdRef="If_90">
+      <If.Then>
+        <Throw DisplayName="Stop: no Lectio notes in Preview" Exception="[New InvalidOperationException(&quot;Preview run: Lectio notes must never be added.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_90" />
+      </If.Then>
+    </If>
     <ui:MultipleAssign DisplayName="Read student ID and name" sap:VirtualizedContainerService.HintSize="490,180" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
       <ui:MultipleAssign.AssignOperations>
         <scg:List x:TypeArguments="ui:AssignOperation" Capacity="2">
