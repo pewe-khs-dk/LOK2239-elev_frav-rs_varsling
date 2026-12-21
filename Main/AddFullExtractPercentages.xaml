@@ -126,5 +126,7 @@
       </sap:WorkflowViewStateService.ViewState>
     </ui:ExcelApplicationScope>
     <ui:LogMessage DisplayName="Log workbook with percentages saved" sap:VirtualizedContainerService.HintSize="684,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Saved full absence extract with percentages for &quot; &amp; dtFilteredRows.Rows.Count.ToString() &amp; &quot; rows: &quot; &amp; out_ProcessedFilePath]" />
+    <ui:CopyFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" sap2010:Annotation.AnnotationText="For the person checking the letters: same folder as this run's merged letters (Genererede breve\Preview or Til afsendelse\date\time)." Destination="[System.IO.Path.Combine(LOK2239.PendingSanctionDelivery.GeneratedLettersFolder(), &quot;Fuldt udtræk med procenter.xlsx&quot;)]" DisplayName="Copy extract with percentages to the letters folder" sap2010:WorkflowViewState.IdRef="CopyFile_2" Overwrite="True" Path="[out_ProcessedFilePath]" />
+    <ui:LogMessage DisplayName="Log extract copied to the letters folder" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Extract with percentages copied to &quot; &amp; LOK2239.PendingSanctionDelivery.GeneratedLettersFolder()]" />
   </Sequence>
 </Activity>
