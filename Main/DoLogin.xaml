@@ -145,6 +145,7 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
+            <uix:NGoToUrl DisplayName="Open the Lectio login page" sap2010:WorkflowViewState.IdRef="NGoToUrl_90" ScopeIdentifier="37bbe0a2-56cf-4b8d-891f-ede6ee518278" Url="[loginUrl]" Version="V5" />
             <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_3" Message="[&quot;Getting Lectio credentials&quot;]" />
             <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="LOK2239 LectioCredentials" CacheStrategy="None" DisplayName="Get Credential" sap:VirtualizedContainerService.HintSize="416,176" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[lectioSecurePassword]" Username="[lectioUserName]" />
             <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_4" Message="[&quot;Logging in with username &quot; &amp; lectioUserName]" />

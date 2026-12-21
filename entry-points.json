@@ -24,9 +24,6 @@
             "type": "boolean",
             "x-default-expression": "True",
             "default": true
-          },
-          "argument1": {
-            "type": "string"
           }
         },
         "required": []
