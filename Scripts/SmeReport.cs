@@ -50,7 +50,7 @@ namespace LOK2239
             else if (ExecutionMode.IsPreview)
                 html.Append($"<p style=\"margin:0 0 8px 0\">De flettede breve til kontrol kan findes i '<b>{Encode(PendingSanctionDelivery.GeneratedLettersDisplayPath())}</b></br>'.");
             else
-                html.Append("<p style=\"margin:0 0 8px 0\">Breve til afsendelse er klar. Elev noter er tilføjet automatisk.</p>" +
+                html.Append("<p style=\"margin:0 0 8px 0\">Breve til afsendelse er klar. <b style=\"color:#b35900\">Elev noter er tilføjet automatisk.</b></p>" +
                             $"<p style=\"margin:0 0 8px 0\">De flettede breve kan findes i '<b>{Encode(PendingSanctionDelivery.GeneratedLettersDisplayPath())}</b>' " +
                             "og skal manuelt afsendes med IMS. <b style=\"color:#b35900\">Ingen breve er automatisk afsendt.</b></p>");
 
