@@ -22,8 +22,8 @@
           },
           "in_DebugReuseDownloadedReport": {
             "type": "boolean",
-            "x-default-expression": "True",
-            "default": true
+            "x-default-expression": "False",
+            "default": false
           }
         },
         "required": []

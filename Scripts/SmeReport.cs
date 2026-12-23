@@ -50,9 +50,9 @@ namespace LOK2239
             else if (ExecutionMode.IsPreview)
                 html.Append($"<p style=\"margin:0 0 8px 0\">De flettede breve til kontrol kan findes i '<b>{Encode(PendingSanctionDelivery.GeneratedLettersDisplayPath())}</b></br>'.");
             else
-                html.Append("<p style=\"margin:0 0 8px 0\">Elev varsling ved for meget fravær er udført. Elev noter er tilføjet automatisk.</p>" +
-                            $"<p style=\"margin:0 0 8px 0\">De endelige flettede breve kan findes i '<b>{Encode(PendingSanctionDelivery.GeneratedLettersDisplayPath())}</b>' " +
-                            "og skal manuelt afsendes med IMS. <b>Ingen breve er automatisk afsendt.</b></p>");
+                html.Append("<p style=\"margin:0 0 8px 0\">Breve til afsendelse er klar. Elev noter er tilføjet automatisk.</p>" +
+                            $"<p style=\"margin:0 0 8px 0\">De flettede breve kan findes i '<b>{Encode(PendingSanctionDelivery.GeneratedLettersDisplayPath())}</b>' " +
+                            "og skal manuelt afsendes med IMS. <b style=\"color:#b35900\">Ingen breve er automatisk afsendt.</b></p>");
 
             Heading(html, "Hold der udelades");
             // All periods from the list; active ones (today inside the period) are marked and excluded from processing.
@@ -76,7 +76,7 @@ namespace LOK2239
                 .ToList(), MissingFileText(PendingSanctionDelivery.ExclusionListPath()));
 
             // Preview sends nothing: the letters of this run would be sent in a Full run.
-            Heading(html, ExecutionMode.IsPreview ? "Elever der ville modtage brev" : "Afsendte breve");
+            Heading(html, ExecutionMode.IsPreview ? "Elever der ville modtage brev" : "Elever med breve til afsendelse");
             if (sentLetters.Count == 0) html.Append("<p style=\"margin:0\"><i>(ingen)</i></p>");
             else SentLettersTable(html);
 
@@ -148,7 +148,9 @@ namespace LOK2239
         {
             string status = letter.Type == StudentActionType.LetterExcluded
                 ? "<span style=\"color:#b35900\"><b>Udeladt</b></span> (udeladelsesliste)"
-                : isLatest ? $"<span style=\"color:#2e7d32\"><b>{(ExecutionMode.IsPreview ? "Afsendes" : "Afsendt")}</b></span>" : "<b>Afsendt</b>"; // Earlier letters were really sent.
+                : !isLatest ? "<b>Afsendt</b>" // Earlier letters were really sent.
+                : ExecutionMode.IsPreview ? "<span style=\"color:#b35900\"><b>Preview</b></span>"
+                : "<span style=\"color:#2e7d32\"><b>Klar til afsendelse</b></span>";
             return $"<div style=\"color:{(isLatest ? "#222" : "#888")}\">{status} {StudentActionText.Date(letter)}<br>" +
                    $"Fravær: {Encode(StudentActionText.Percentage(letter))}<br>" +
                    $"Moduler: {Encode(StudentActionText.Modules(letter))}<br>" +
